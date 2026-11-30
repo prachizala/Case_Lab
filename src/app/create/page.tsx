@@ -246,6 +246,7 @@ function CreateCaseContent() {
   const [pageTarget, setPageTarget] = useState<5 | 10>(5);
   const [keywords, setKeywords] = useState<string[]>(["Strategy", "Decision-Making", "Operations"]);
   const [keywordInput, setKeywordInput] = useState<string>("");
+  const [customTopicInput, setCustomTopicInput] = useState<string>("");
 
   // CE Case Pack Configuration State
   const [department, setDepartment] = useState<string>("finance");
@@ -490,20 +491,37 @@ function CreateCaseContent() {
     }
   }, [currentUser]);
 
-  const handleAddKeyword = () => {
-    const trimmed = keywordInput.trim();
-    if (trimmed && !keywords.includes(trimmed) && keywords.length < 8) {
-      setKeywords([...keywords, trimmed]);
-      setKeywordInput("");
+  const handleAddKeyword = (value?: string) => {
+    const raw = (typeof value === "string" ? value : keywordInput).trim();
+    if (!raw) return;
+
+    // Support comma, semicolon or newline splitting
+    const tokens = raw.split(/[,;\n]+/).map((t) => t.trim()).filter(Boolean);
+    const updated = [...keywords];
+    for (const token of tokens) {
+      if (!updated.includes(token) && updated.length < 8) {
+        updated.push(token);
+      }
     }
+    setKeywords(updated);
+    setKeywordInput("");
   };
 
   const handleRemoveKeyword = (kwToRemove: string) => {
-    if (keywords.length <= 3) {
-      alert("At least 3 keywords are required for institutional repository indexing.");
-      return;
-    }
     setKeywords(keywords.filter((k) => k !== kwToRemove));
+  };
+
+  const handleClearKeywords = () => {
+    setKeywords([]);
+  };
+
+  const handleAddCustomTopic = (topicToAdd?: string) => {
+    const raw = (typeof topicToAdd === "string" ? topicToAdd : customTopicInput).trim();
+    if (!raw) return;
+    if (!selectedTopics.includes(raw)) {
+      setSelectedTopics((prev) => [...prev, raw]);
+    }
+    setCustomTopicInput("");
   };
 
   const handleVerifyOtp = async (e: React.FormEvent) => {
@@ -921,7 +939,7 @@ function CreateCaseContent() {
           course_id: selectedCourseId || currentUser?.course_id || null,
           case_category_id: selectedCategoryId || null,
           page_target: pageTarget,
-          keywords: keywords.length >= 3 ? keywords : ["Management", "Strategy", "Operations"],
+          keywords: keywords.length >= 1 ? keywords : ["Management"],
         }),
       });
       if (!res.ok) throw new Error("Failed to save CE Case Pack");
@@ -947,6 +965,25 @@ function CreateCaseContent() {
   // Generate Case handler
   const handleGenerate = async (forceRetry = false) => {
     setGenerationError(null);
+
+    // Validate keywords bounds: min 1, max 8 keywords
+    if (type !== "ce_pack") {
+      if (keywords.length < 1) {
+        setGenerationError({
+          message: "Please provide at least 1 keyword (maximum 8 allowed) for indexing.",
+          retryable: false,
+        });
+        return;
+      }
+      if (keywords.length > 8) {
+        setGenerationError({
+          message: "Maximum 8 keywords allowed. Please remove excess keywords.",
+          retryable: false,
+        });
+        return;
+      }
+    }
+
     setIsGenerating(true);
     setGenerationStep(1);
     setGeneratedCase(null);
@@ -1135,7 +1172,7 @@ function CreateCaseContent() {
         course_id: selectedCourseId || currentUser?.course_id || null,
         case_category_id: selectedCategoryId || null,
         page_target: pageTarget,
-        keywords: keywords.length >= 3 ? keywords : ["Management", "Strategy", "Operations"],
+        keywords: keywords.length >= 1 ? keywords : ["Management"],
         simulateBadJson: forceRetry ? false : simulateBadJson,
       };
 
@@ -1644,6 +1681,33 @@ function CreateCaseContent() {
                         </div>
                       ))}
                     </div>
+
+                    {/* Custom Topic/Concept Option ("khud likhne ka option") */}
+                    <div className="pt-2">
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          value={customTopicInput}
+                          placeholder="Type custom topic or concept (e.g. Green Bonds, Valuation, ESG)..."
+                          onChange={(e) => setCustomTopicInput(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                              e.preventDefault();
+                              handleAddCustomTopic();
+                            }
+                          }}
+                          className="flex-1 px-3 py-1.5 rounded-lg border border-border bg-surface text-xs text-text placeholder:text-muted/60 focus:outline-none focus:border-accent"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleAddCustomTopic()}
+                          disabled={!customTopicInput.trim()}
+                          className="px-3 py-1.5 rounded-lg bg-accent text-accent-text text-xs font-semibold hover:bg-accent-hover disabled:opacity-40 transition-all cursor-pointer"
+                        >
+                          + Add Topic
+                        </button>
+                      </div>
+                    </div>
                   </div>
 
                   {/* CE Pack Controls: Answer Key Toggle & Target Length */}
@@ -1852,29 +1916,53 @@ function CreateCaseContent() {
                   </div>
                 </div>
 
-                {/* Keywords Chips (3 to 8 chips) */}
+                {/* Keywords Chips (1 to 8 chips) */}
                 <div className="space-y-2 pt-1">
                   <div className="flex items-center justify-between text-[11px]">
                     <label className="font-semibold text-text flex items-center gap-1.5">
                       <Tag className="w-3.5 h-3.5 text-accent" />
-                      <span>Keywords & Indexing Tags (Required: 3 to 8)</span>
+                      <span>Keywords & Indexing Tags (1 to 8 keywords)</span>
                     </label>
-                    <span className={`font-mono text-[10px] ${keywords.length >= 3 && keywords.length <= 8 ? "text-success font-bold" : "text-danger"}`}>
-                      {keywords.length} of 8 keywords ({keywords.length < 3 ? `Add ${3 - keywords.length} more` : "Valid"})
-                    </span>
+                    <div className="flex items-center gap-2">
+                      {keywords.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={handleClearKeywords}
+                          className="text-[10px] text-muted hover:text-danger underline transition-colors"
+                          title="Clear all keywords to write your own"
+                        >
+                          Clear all
+                        </button>
+                      )}
+                      <span
+                        className={`font-mono text-[10px] ${
+                          keywords.length >= 1 && keywords.length <= 8
+                            ? "text-success font-bold"
+                            : "text-danger font-bold"
+                        }`}
+                      >
+                        {keywords.length} of 8 keywords (
+                        {keywords.length === 0
+                          ? "Add at least 1 keyword"
+                          : keywords.length <= 8
+                          ? "Valid"
+                          : "Max 8 keywords exceeded"}
+                        )
+                      </span>
+                    </div>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-xl border border-border bg-surface min-h-10">
                     {keywords.map((kw) => (
                       <span
                         key={kw}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary-soft text-text text-xs border border-border font-medium"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary-soft text-text text-xs border border-border font-medium shadow-xs"
                       >
                         <span>{kw}</span>
                         <button
                           type="button"
                           onClick={() => handleRemoveKeyword(kw)}
-                          className="text-muted hover:text-danger ml-0.5"
+                          className="text-muted hover:text-danger ml-0.5 p-0.5 rounded hover:bg-surface transition-colors"
                           title="Remove keyword"
                         >
                           <X className="w-3 h-3" />
@@ -1882,31 +1970,63 @@ function CreateCaseContent() {
                       </span>
                     ))}
                     {keywords.length < 8 && (
-                      <div className="flex items-center gap-1 flex-1 min-w-[140px]">
+                      <div className="flex items-center gap-1.5 flex-1 min-w-[170px]">
                         <input
                           type="text"
                           value={keywordInput}
-                          placeholder={keywords.length < 3 ? "Type tag & hit Enter..." : "Add tag..."}
-                          onChange={(e) => setKeywordInput(e.target.value)}
+                          placeholder={
+                            keywords.length === 0
+                              ? "Type custom keyword & hit Enter or comma..."
+                              : "Add custom keyword (hit Enter or comma)..."
+                          }
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            if (val.includes(",")) {
+                              handleAddKeyword(val);
+                            } else {
+                              setKeywordInput(val);
+                            }
+                          }}
                           onKeyDown={(e) => {
-                            if (e.key === "Enter") {
+                            if (e.key === "Enter" || e.key === ",") {
                               e.preventDefault();
                               handleAddKeyword();
                             }
                           }}
                           className="flex-1 bg-transparent border-none text-xs text-text placeholder:text-muted/60 focus:outline-none p-1"
                         />
-                        {keywordInput.trim() && (
-                          <button
-                            type="button"
-                            onClick={handleAddKeyword}
-                            className="px-2 py-0.5 rounded bg-accent text-accent-text text-[10px] font-bold"
-                          >
-                            Add
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleAddKeyword()}
+                          disabled={!keywordInput.trim()}
+                          className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all ${
+                            keywordInput.trim()
+                              ? "bg-accent text-accent-text hover:bg-accent-hover shadow-xs cursor-pointer"
+                              : "bg-surface-raised text-muted/40 border border-border/50 cursor-not-allowed"
+                          }`}
+                        >
+                          + Add
+                        </button>
                       </div>
                     )}
+                  </div>
+
+                  {/* Quick suggestion tags to make custom keyword adding super fast */}
+                  <div className="flex items-center gap-1.5 flex-wrap pt-0.5 text-[10px] text-muted">
+                    <span>Quick suggestions:</span>
+                    {["Strategy", "Decision-Making", "Operations", "Finance", "Governance", "Marketing", "Supply Chain", "AI & Technology"]
+                      .filter((tag) => !keywords.includes(tag))
+                      .slice(0, 5)
+                      .map((tag) => (
+                        <button
+                          key={tag}
+                          type="button"
+                          onClick={() => handleAddKeyword(tag)}
+                          className="px-2 py-0.5 rounded-full bg-surface-raised hover:bg-primary-soft hover:text-text border border-border transition-colors cursor-pointer"
+                        >
+                          + {tag}
+                        </button>
+                      ))}
                   </div>
                 </div>
               </div>
@@ -2011,6 +2131,33 @@ function CreateCaseContent() {
                         </div>
                       </div>
                     ))}
+                  </div>
+
+                  {/* Custom Topic/Concept Option ("khud likhne ka option") */}
+                  <div className="pt-1.5">
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={customTopicInput}
+                        placeholder={`Add custom ${domain} topic / concept (hit Enter)...`}
+                        onChange={(e) => setCustomTopicInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            handleAddCustomTopic();
+                          }
+                        }}
+                        className="flex-1 px-3 py-1.5 rounded-lg border border-border bg-surface text-xs text-text placeholder:text-muted/60 focus:outline-none focus:border-accent"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleAddCustomTopic()}
+                        disabled={!customTopicInput.trim()}
+                        className="px-3 py-1.5 rounded-lg bg-accent text-accent-text text-xs font-semibold hover:bg-accent-hover disabled:opacity-40 transition-all cursor-pointer"
+                      >
+                        + Add Topic
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
