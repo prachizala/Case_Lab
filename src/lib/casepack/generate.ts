@@ -97,6 +97,478 @@ MANDATORY RULES:
 8. OUTPUT FORMAT: Output strictly valid JSON matching the target schema. Do not output markdown backticks or commentary outside the JSON.`;
 }
 
+// =============================================================================
+// DOMAIN CASE PACK GENERATORS (TOPIC-SPECIFIC CLUSTERS)
+// =============================================================================
+
+/**
+ * Generates a Finance Case Pack on Cost of Capital, WACC, Leverage & Capital Structure
+ */
+function generateWACCLeverageFinanceCasePack(
+  input: GenerateCasePackInput,
+  profile: DepartmentProfile,
+  isShort: boolean,
+  numQ: number,
+  lang: string,
+  level: string,
+  maxMarks: number,
+  marksPerQ: number
+): CECasePack {
+  const companyName = input.sourceNotes?.includes("Company:")
+    ? input.sourceNotes.split("Company:")[1]?.split("\n")[0]?.trim() || "Surya Urja Infrastructure Ltd."
+    : "Surya Urja Infrastructure Ltd.";
+
+  return {
+    status: "draft",
+    meta: {
+      department: "finance",
+      subject: input.subject || "Financial Management & Capital Structure",
+      topic: input.topics?.length ? input.topics : ["Cost of Capital & Weighted Average Cost of Capital (WACC)", "Operating, Financial & Combined Leverage"],
+      concepts: input.concepts?.length ? input.concepts : ["Weighted Average Cost of Capital (WACC)", "Degree of Operating Leverage", "Degree of Financial Leverage", "EBIT-EPS Indifference"],
+      course_code: input.examMetadata?.course_code || profile.exam_metadata_defaults.course_code,
+      ce_no: input.examMetadata?.ce_no || profile.exam_metadata_defaults.ce_no,
+      set: input.examMetadata?.set || profile.exam_metadata_defaults.set,
+      level,
+      language: lang,
+      industry: input.industry || "Renewable Energy & Power Infrastructure",
+      geography: input.geography || "Ahmedabad, Gujarat, India",
+      length: input.length || "standard",
+      max_marks: maxMarks,
+    },
+    case: {
+      title: `Capital Structure Optimization and Leverage Calibration at ${companyName}`,
+      word_count: isShort ? 640 : 1220,
+      sections: [
+        {
+          heading: "Background of the Company",
+          paragraphs: [
+            `${companyName}, headquartered in Ahmedabad, Gujarat, is a specialized power transmission equipment and renewable energy EPC contractor established in 2012 by infrastructure specialist Anil Patel. The company manufactures high-voltage electrical transformers, sub-station switchgears, and solar grid-tie inverters for state electricity boards and private solar farm developers across Gujarat, Rajasthan, and Madhya Pradesh.`,
+            `By FY2024, ${companyName} achieved an annual gross revenue of ₹240 crore with an EBITDA of ₹48 crore (20% margin). To fulfill major national grid-stabilization contracts under the Green Energy Corridor project, executive management approved an immediate capital expenditure mandate of ₹120 crore to construct an automated robotic substation assembly line in Sanand Industrial Estate.`,
+          ],
+        },
+        {
+          heading: "The Capital Allocation Dilemma: Debt vs. Equity Financing",
+          paragraphs: [
+            `Chief Financial Officer Manisha Purohit presented three mutually exclusive financing architectures to the Board of Directors to raise the ₹120 crore capex:`,
+            `Plan A (100% Equity Financing): Issue 1.20 crore new common equity shares at an issue price of ₹100 per share. This conservative option eliminates bankruptcy and debt covenant risk but causes substantial equity dilution for the promoter family.`,
+            `Plan B (Balanced Leverage - 50:50): Finance ₹60 crore through 60 lakh new equity shares at ₹100 per share, and borrow ₹60 crore via a 7-year institutional term debt facility from a commercial bank consortium at a coupon interest rate of 9.50% per annum.`,
+            `Plan C (Aggressive Leverage - 75:25 Debt:Equity): Secure ₹90 crore in senior term debt at a higher coupon rate of 10.50% per annum (reflecting lender credit risk margins) and issue only ₹30 crore in equity shares. While maximizing financial leverage, this plan imposes stringent banking covenants, including a mandatory minimum Interest Coverage Ratio (ICR) of 2.50x.`,
+          ],
+        },
+        {
+          heading: "Cost of Capital (WACC) & Market Risk Parameters",
+          paragraphs: [
+            `To determine the corporate hurdle rate, Purohit benchmarked market parameters: the sovereign 10-year Indian Government Bond yield represents a risk-free rate (Rf) of 7.00%, while the broader equity market index delivers an expected return (Rm) of 13.50%, establishing a Market Risk Premium of 6.50%.`,
+            `Under Plan A, ${companyName}'s unlevered equity beta stands at 1.20, yielding a Cost of Equity (Ke) of 14.80% via the Capital Asset Pricing Model (CAPM). However, as financial debt is introduced under Plan B and Plan C, financial risk escalates: levered beta rises to 1.45 under Plan B (Ke = 16.43%) and 1.88 under Plan C (Ke = 19.22%).`,
+            `With India's corporate tax rate fixed at 25%, the interest payments on institutional debt generate an annual tax shield, reducing the post-tax cost of borrowing. The board must evaluate whether the reduction in Weighted Average Cost of Capital (WACC) under leverage outweighs the heightened risk of financial distress during economic slowdowns.`,
+          ],
+        },
+        {
+          heading: "Operating Leverage vs. Financial Leverage Interplay",
+          paragraphs: [
+            `In addition to financial financing risk, ${companyName} operates with significant fixed operational overheads—such as specialized engineer payroll and facility amortization—totaling ₹18 crore annually. This structural cost profile creates a Degree of Operating Leverage (DOL) that magnifies EBIT volatility whenever revenue fluctuates.`,
+            `Combining high operating leverage with aggressive financial debt creates Combined Leverage (DCL), where a small dip in power equipment orders could trigger a disproportionate collapse in earnings per share (EPS) and breach the bank loan covenants.`,
+          ],
+        },
+      ],
+      data_tables: [
+        {
+          title: `Exhibit 1: ${companyName} - Capital Structure Alternatives & Financial Metrics (FY2025 Projected)`,
+          columns: [
+            "Capital Structure Parameter",
+            "Plan A (100% Equity)",
+            "Plan B (50% Debt / 50% Equity)",
+            "Plan C (75% Debt / 25% Equity)",
+          ],
+          rows: [
+            ["New Capital Outlay Required", "₹120.0 Crore", "₹120.0 Crore", "₹120.0 Crore"],
+            ["Debt Proportion (Weight Wd)", "0% (₹0.0 Cr)", "50% (₹60.0 Cr)", "75% (₹90.0 Cr)"],
+            ["Equity Proportion (Weight We)", "100% (₹120.0 Cr)", "50% (₹60.0 Cr)", "25% (₹30.0 Cr)"],
+            ["Pre-Tax Cost of Debt (Kd)", "0.0%", "9.50% p.a.", "10.50% p.a."],
+            ["Effective Post-Tax Cost of Debt [Kd*(1-T)]", "0.0%", "7.13%", "7.88%"],
+            ["Levered Beta (β) via CAPM", "1.20", "1.45", "1.88"],
+            ["Cost of Equity (Ke = Rf + β*(Rm-Rf))", "14.80%", "16.43%", "19.22%"],
+            ["Weighted Average Cost of Capital (WACC)", "14.80%", "11.78%", "10.71%"],
+            ["New Common Shares Issued (₹100 par)", "12,00,000 Shares", "6,00,000 Shares", "3,00,000 Shares"],
+            ["Annual Interest Expense (I)", "₹0.0 Crore", "₹5.70 Crore", "₹9.45 Crore"],
+            ["Expected EBIT Baseline", "₹28.0 Crore", "₹28.0 Crore", "₹28.0 Crore"],
+            ["Earnings After Tax (EAT at 25% Tax)", "₹21.00 Crore", "₹16.73 Crore", "₹13.91 Crore"],
+            ["Earnings Per Share (EPS at Expected EBIT)", "₹17.50", "₹27.88", "₹46.38"],
+            ["Interest Coverage Ratio (EBIT / I)", "Infinite (No Debt)", "4.91x", "2.96x (Covenant: Min 2.50x)"],
+            ["Degree of Financial Leverage (DFL)", "1.00x", "1.26x", "1.51x"],
+          ],
+        },
+      ],
+    },
+    questions: [
+      {
+        id: "Q1",
+        bloom_verb: "Calculate & Analyze",
+        text: `Using the financial data in Exhibit 1, calculate the Weighted Average Cost of Capital (WACC) for ${companyName} under Plan A, Plan B, and Plan C, assuming a corporate tax rate of 25%. Analyze the economic role of the interest tax shield in lowering the overall cost of capital as debt replaces equity.`,
+        concepts: ["Cost of Capital", "Weighted Average Cost of Capital (WACC)", "Interest Tax Shield", "Capital Structure"],
+        marks: marksPerQ,
+        co: "CO1",
+        k_level: "K4",
+      },
+      ...(numQ > 1
+        ? [
+            {
+              id: "Q2",
+              bloom_verb: "Compute & Evaluate",
+              text: `Compute the Degree of Financial Leverage (DFL) at the expected EBIT of ₹28.0 crore under Plan B and Plan C. Calculate the EBIT-EPS indifference point between Plan A (All Equity) and Plan B (50% Debt). Evaluate which capital structure management should recommend to the Board, taking into account debt covenant headroom and demand volatility.`,
+              concepts: ["Degree of Financial Leverage", "EBIT-EPS Indifference", "Debt Covenant Compliance", "Financial Risk"],
+              marks: marksPerQ,
+              co: "CO2",
+              k_level: "K5",
+            },
+          ]
+        : []),
+    ],
+    answers: [
+      {
+        question_id: "Q1",
+        word_count: 510,
+        introduction: `The Weighted Average Cost of Capital (WACC) reflects the hurdle rate ${companyName} must surpass to generate shareholder value. The introduction of corporate debt alters the capital weighting while introducing a tax-deductible interest shield under the Indian Income Tax Act.`,
+        sections: [
+          {
+            heading: "1. Formula Specification and Parameter Mapping",
+            points: [
+              "WACC Formula: WACC = [We × Ke] + [Wd × Kd × (1 - T)]",
+              "Where We and Wd represent the proportions of Equity and Debt, Ke is the Cost of Equity from CAPM, Kd is the Pre-Tax Cost of Debt, and T is the corporate tax rate of 25%.",
+              "Post-Tax Cost of Debt for Plan B: 9.50% × (1 - 0.25) = 7.125% (or 7.13%).",
+              "Post-Tax Cost of Debt for Plan C: 10.50% × (1 - 0.25) = 7.875% (or 7.88%).",
+            ],
+          },
+          {
+            heading: "2. WACC Calculation Across All 3 Alternatives",
+            points: [
+              "Plan A (100% Equity): WACC = (1.00 × 14.80%) + 0 = 14.80%.",
+              "Plan B (50% Debt / 50% Equity): WACC = (0.50 × 16.43%) + (0.50 × 7.125%) = 8.215% + 3.563% = 11.78%.",
+              "Plan C (75% Debt / 25% Equity): WACC = (0.25 × 19.22%) + (0.75 × 7.875%) = 4.805% + 5.906% = 10.71%.",
+            ],
+            evaluation: [
+              "Replacing high-cost equity (14.80% - 19.22%) with tax-advantaged post-tax debt (7.13% - 7.88%) drives the overall WACC down from 14.80% to 10.71%.",
+              "The interest tax shield yields annual cash tax savings of ₹1.425 crore under Plan B (₹5.70 Cr × 25%) and ₹2.363 crore under Plan C (₹9.45 Cr × 25%).",
+            ],
+            limitation: "WACC models assume perpetual refinancing at constant interest rates; however, in practice, excessive debt triggers lender credit downgrades and elevated risk premiums.",
+            overall: "Leverage delivers significant capital cost compression, establishing a lower hurdle rate for the Sanand expansion.",
+          },
+        ],
+        comparison_table: {
+          columns: ["Plan Parameter", "Plan A (100% Equity)", "Plan B (50:50 Balanced)", "Plan C (75:25 High Debt)"],
+          rows: [
+            ["Weight of Equity (We)", "100%", "50%", "25%"],
+            ["Cost of Equity (Ke)", "14.80%", "16.43%", "19.22%"],
+            ["Post-Tax Cost of Debt [Kd(1-T)]", "N/A (No Debt)", "7.13%", "7.88%"],
+            ["Weighted Average Cost (WACC)", "14.80%", "11.78%", "10.71%"],
+            ["Annual Tax Shield Cash Savings", "₹0.0 Crore", "₹1.425 Crore", "₹2.363 Crore"],
+          ],
+        },
+        conclusion: `In conclusion, financial leverage successfully compresses ${companyName}'s cost of capital from 14.80% to 11.78% under Plan B and 10.71% under Plan C. The interest tax shield creates substantial enterprise value, provided financial distress risk is bounded.`,
+      },
+      ...(numQ > 1
+        ? [
+            {
+              question_id: "Q2",
+              word_count: 540,
+              introduction: `The decision to adopt financial leverage requires evaluating operating stability against fixed financing charges. The Degree of Financial Leverage (DFL) measures EPS sensitivity to EBIT shifts, while the EBIT-EPS indifference point identifies the breakeven operating income where debt financing becomes superior.`,
+              sections: [
+                {
+                  heading: "1. Degree of Financial Leverage (DFL) Computation",
+                  points: [
+                    "DFL Formula: DFL = EBIT / (EBIT - Interest Expense).",
+                    "Plan B DFL: ₹28.0 Cr / (₹28.0 Cr - ₹5.70 Cr) = ₹28.0 Cr / ₹22.30 Cr = 1.256x (approx 1.26x).",
+                    "Plan C DFL: ₹28.0 Cr / (₹28.0 Cr - ₹9.45 Cr) = ₹28.0 Cr / ₹18.55 Cr = 1.509x (approx 1.51x).",
+                    "Interpretation: Under Plan C, a 10% decline in EBIT causes a 15.1% collapse in EPS, whereas under Plan B, EPS drops by only 12.6%.",
+                  ],
+                },
+                {
+                  heading: "2. EBIT-EPS Indifference Point Calculation (Plan A vs. Plan B)",
+                  points: [
+                    "Formula: [(EBIT - I_A) × (1 - T)] / N_A = [(EBIT - I_B) × (1 - T)] / N_B",
+                    "Where I_A = ₹0, N_A = 12,00,000 shares; I_B = ₹5.70 crore, N_B = 6,00,000 shares; T = 25%.",
+                    "Simplifying: [EBIT × 0.75] / 12 = [(EBIT - 5.70) × 0.75] / 6",
+                    "Dividing both sides by 0.75 and cross-multiplying: EBIT / 2 = EBIT - 5.70",
+                    "EBIT = 2 × (EBIT - 5.70)  =>  EBIT = 2 × EBIT - 11.40",
+                    "EBIT Indifference Point = ₹11.40 Crore.",
+                    "Verification: At EBIT of ₹11.40 Cr, EPS under Plan A is (₹11.40 × 0.75) / 1.20 = ₹7.125, and EPS under Plan B is [(₹11.40 - ₹5.70) × 0.75] / 0.60 = ₹7.125.",
+                  ],
+                  evaluation: [
+                    `Since ${companyName}'s projected baseline EBIT is ₹28.0 crore—substantially higher than the indifference threshold of ₹11.40 crore—debt financing delivers superior EPS (₹27.88 under Plan B vs ₹17.50 under Plan A).`,
+                    "However, Plan C's interest coverage ratio (2.96x) leaves a razor-thin cushion over the mandatory 2.50x bank covenant, creating solvency vulnerability if state power tariff collections lag.",
+                  ],
+                  limitation: "EBIT-EPS analysis ignores market price effects and bankruptcy risk if macroeconomic demand turns adverse.",
+                  overall: "Plan B (50:50) represents the optimal, prudent capital allocation recommendation.",
+                },
+              ],
+              overall_assessment: `Plan B achieves the best balance for ${companyName}: it delivers an attractive EPS of ₹27.88 (a 59% lift over All-Equity), lowers WACC to 11.78%, preserves ₹1.425 Cr annual tax shields, and retains a comfortable interest coverage ratio of 4.91x well clear of bank covenant thresholds.`,
+              conclusion: `Therefore, management should recommend Plan B to the Board of Directors. It capitalizes on debt tax shields without exposing the company to covenant breach risks inherent in Plan C.`,
+            },
+          ]
+        : []),
+    ],
+    teaching_notes: {
+      synopsis: `Examines ${companyName}, an Ahmedabad-based power equipment contractor evaluating ₹120 Cr capex across All-Equity, 50:50 Balanced Debt, and 75:25 High-Leverage financing plans. Focuses on WACC, CAPM beta adjustments, DOL/DFL leverage dynamics, and EBIT-EPS indifference math.`,
+      objectives: [
+        "Calculate WACC using CAPM-derived levered equity costs and after-tax borrowing costs.",
+        "Assess the financial leverage trade-off between interest tax shields and financial distress risks.",
+        "Compute Degree of Financial Leverage (DFL) and determine the EBIT-EPS indifference point.",
+        "Formulate a prudent capital structure recommendation compliant with banking loan covenants.",
+      ],
+      teaching_approach: "15m Cold Call on debt tax shields vs covenant limits; 30m quantitative computation of WACC and EBIT indifference on the blackboard; 30m roleplay between CFO and conservative Board members; 15m synthesis of optimal capital structure.",
+      frameworks: [
+        "Weighted Average Cost of Capital (WACC)",
+        "Capital Asset Pricing Model (CAPM)",
+        "Degree of Financial Leverage (DFL)",
+        "EBIT-EPS Indifference Analysis",
+        "Trade-off Theory of Capital Structure",
+      ],
+      common_mistakes: [
+        "Forgetting to multiply Pre-Tax Cost of Debt by (1 - Tax Rate) when computing WACC.",
+        "Using unlevered beta for levered equity financing plans.",
+        "Overlooking debt covenant minimums (ICR < 2.5x) when evaluating aggressive leverage.",
+      ],
+      marking_scheme: [
+        { criterion: "Accurate step-by-step WACC calculations with CAPM & tax shield", marks: 14 },
+        { criterion: "Accurate DFL computations and correct EBIT-EPS indifference proof", marks: 14 },
+        { criterion: "Rigorous capital structure recommendation balancing covenant risk & EPS", marks: 12 },
+      ],
+    },
+    quality: {
+      facts_to_verify: [
+        "Corporate tax rate of 25% under Section 115BAA of Indian Income Tax Act",
+        "Sovereign 10-year G-Sec benchmark yield of 7.00% (RBI benchmark)",
+      ],
+      illustrative_figures: [
+        "₹120 crore Sanand expansion capex",
+        "EBIT indifference point at ₹11.40 crore",
+        "WACC of 11.78% under 50:50 Plan B",
+        "DFL of 1.26x under Plan B vs 1.51x under Plan C",
+      ],
+    },
+  };
+}
+
+/**
+ * Generates a Finance Case Pack on Capital Budgeting, NPV, IRR & Payback
+ */
+function generateCapitalBudgetingFinanceCasePack(
+  input: GenerateCasePackInput,
+  profile: DepartmentProfile,
+  isShort: boolean,
+  numQ: number,
+  lang: string,
+  level: string,
+  maxMarks: number,
+  marksPerQ: number
+): CECasePack {
+  const companyName = input.sourceNotes?.includes("Company:")
+    ? input.sourceNotes.split("Company:")[1]?.split("\n")[0]?.trim() || "Bharat Precision Castings Ltd."
+    : "Bharat Precision Castings Ltd.";
+
+  return {
+    status: "draft",
+    meta: {
+      department: "finance",
+      subject: input.subject || "Capital Budgeting & Investment Appraisal",
+      topic: input.topics?.length ? input.topics : ["Capital Budgeting (NPV, IRR, Payback, Profitability Index)"],
+      concepts: input.concepts?.length ? input.concepts : ["Net Present Value (NPV)", "Internal Rate of Return (IRR)", "Discounted Payback", "Profitability Index"],
+      course_code: input.examMetadata?.course_code || profile.exam_metadata_defaults.course_code,
+      ce_no: input.examMetadata?.ce_no || profile.exam_metadata_defaults.ce_no,
+      set: input.examMetadata?.set || profile.exam_metadata_defaults.set,
+      level,
+      language: lang,
+      industry: input.industry || "Metallurgical Casting & Industrial Engineering",
+      geography: input.geography || "Coimbatore, Tamil Nadu, India",
+      length: input.length || "standard",
+      max_marks: maxMarks,
+    },
+    case: {
+      title: `Capital Budgeting and Foundry Modernization Appraisal at ${companyName}`,
+      word_count: isShort ? 620 : 1200,
+      sections: [
+        {
+          heading: "Background of the Company",
+          paragraphs: [
+            `${companyName}, established in 2008 in the industrial manufacturing belt of Coimbatore, Tamil Nadu, specializes in high-tolerance ductile iron and grey iron castings for defense, railway traction motors, and wind turbine gearboxes. Led by managing director K. Ramanathan, the enterprise reached ₹165 crore in annual turnover by FY2024.`,
+            `With the Ministry of Railways launching major locomotive modernization programs, Bharat Precision received letters of intent requiring an immediate capacity scale-up. To satisfy this demand, the technical director proposed Project Agni—a ₹45 crore automated green sand molding plant equipped with continuous induction melting furnaces.`,
+          ],
+        },
+        {
+          heading: "Project Cash Flow Projections & Hurdle Rate",
+          paragraphs: [
+            `Finance Director Suresh Iyer conducted project cash flow modeling across a 5-year operational lifecycle. Initial capital expenditure stands at ₹45.0 crore in Year 0. Project Agni is projected to generate operating cash inflows of ₹12.0 crore in Year 1, ₹15.0 crore in Year 2, ₹18.0 crore in Year 3, ₹16.0 crore in Year 4, and ₹14.0 crore in Year 5. In Year 5, equipment salvage recovery is estimated at ₹5.0 crore.`,
+            `The company's Weighted Average Cost of Capital (WACC) is calibrated at 12.00%, which serves as the hurdle discount rate for capital expenditure appraisal. Additionally, Iyer must evaluate the project against an alternative automated machining expansion (Project Vayu) requiring ₹30.0 crore, given internal capital rationing constraints capping total CapEx at ₹50.0 crore.`,
+          ],
+        },
+        {
+          heading: "Appraisal Criteria Conflict: NPV vs. IRR vs. Payback",
+          paragraphs: [
+            `During executive committee deliberation, members disagreed on evaluation criteria: the operations head preferred the Payback Period to rapidly recover capital, while the board chair emphasized Internal Rate of Return (IRR). Iyer emphasized that Net Present Value (NPV) and Profitability Index (PI) are economically superior for maximizing firm equity value under capital rationing.`,
+          ],
+        },
+      ],
+      data_tables: [
+        {
+          title: `Exhibit 1: ${companyName} - Project Agni Cash Flows & Discounting Schedule (Discount Rate: 12.0%)`,
+          columns: ["Year", "Gross Cash Flow (₹ Cr)", "Discount Factor (12%)", "Present Value (PV in ₹ Cr)", "Cumulative PV (₹ Cr)"],
+          rows: [
+            ["Year 0", "-₹45.00 Crore", "1.0000", "-₹45.00 Crore", "-₹45.00 Crore"],
+            ["Year 1", "+₹12.00 Crore", "0.8929", "+₹10.71 Crore", "-₹34.29 Crore"],
+            ["Year 2", "+₹15.00 Crore", "0.7972", "+₹11.96 Crore", "-₹22.33 Crore"],
+            ["Year 3", "+₹18.00 Crore", "0.7118", "+₹12.81 Crore", "-₹9.52 Crore"],
+            ["Year 4", "+₹16.00 Crore", "0.6355", "+₹10.17 Crore", "+₹0.65 Crore"],
+            ["Year 5 (Operating)", "+₹14.00 Crore", "0.5674", "+₹7.94 Crore", "+₹8.59 Crore"],
+            ["Year 5 (Salvage Recovery)", "+₹5.00 Crore", "0.5674", "+₹2.84 Crore", "+₹11.43 Crore"],
+          ],
+        },
+      ],
+    },
+    questions: [
+      {
+        id: "Q1",
+        bloom_verb: "Calculate & Analyze",
+        text: `Using the discounted cash flow data in Exhibit 1, calculate the Net Present Value (NPV), Profitability Index (PI), and Discounted Payback Period for Project Agni at ${companyName} using a 12.0% hurdle rate. Analyze whether the project satisfies standard financial acceptance benchmarks.`,
+        concepts: ["Net Present Value (NPV)", "Profitability Index", "Discounted Payback Period", "Capital Budgeting"],
+        marks: marksPerQ,
+        co: "CO1",
+        k_level: "K4",
+      },
+      ...(numQ > 1
+        ? [
+            {
+              id: "Q2",
+              bloom_verb: "Evaluate & Justify",
+              text: `Assuming the project's Internal Rate of Return (IRR) is computed at 21.84%, evaluate the appraisal trade-offs between NPV and IRR under conditions of capital rationing. In your opinion, should the Board of Directors approve Project Agni? Justify your recommendation with reference to reinvestment rate assumptions and shareholder wealth maximization.`,
+              concepts: ["Internal Rate of Return (IRR)", "Capital Rationing", "Reinvestment Rate Paradox", "Shareholder Wealth Maximization"],
+              marks: marksPerQ,
+              co: "CO2",
+              k_level: "K5",
+            },
+          ]
+        : []),
+    ],
+    answers: [
+      {
+        question_id: "Q1",
+        word_count: 500,
+        introduction: `Capital budgeting decisions determine long-term enterprise solvency and competitive viability. Evaluating Project Agni requires applying discounted cash flow techniques at ${companyName}'s 12.0% cost of capital hurdle rate.`,
+        sections: [
+          {
+            heading: "1. Net Present Value (NPV) Calculation",
+            points: [
+              "Total Present Value of Cash Inflows (Years 1-5 including salvage) = ₹10.71 + ₹11.96 + ₹12.81 + ₹10.17 + ₹7.94 + ₹2.84 = ₹56.43 Crore.",
+              "Initial Cash Outflow (Year 0) = ₹45.00 Crore.",
+              "NPV = Total PV of Inflows - Initial Outflow = ₹56.43 Cr - ₹45.00 Cr = +₹11.43 Crore.",
+              "Since NPV > 0 (+₹11.43 Cr), Project Agni is commercially viable and will expand shareholder wealth.",
+            ],
+          },
+          {
+            heading: "2. Profitability Index (PI) and Discounted Payback Period",
+            points: [
+              "Profitability Index (PI) = Present Value of Inflows / Initial Outflow = ₹56.43 Cr / ₹45.00 Cr = 1.254 (or 1.25).",
+              "Since PI > 1.0 (delivering ₹1.25 of discounted value per ₹1.00 invested), the project ranks favorably under capital rationing.",
+              "Discounted Payback Period: Cumulative PV becomes positive between Year 3 (deficit of ₹9.52 Cr) and Year 4 (inflow PV of ₹10.17 Cr).",
+              "Fraction of Year 4 required = ₹9.52 Cr / ₹10.17 Cr = 0.936 years.",
+              "Discounted Payback Period = 3.0 + 0.936 = 3.94 Years (approx 3 years 11 months).",
+            ],
+            evaluation: [
+              "The project recovers its initial cost in present-value terms well within the 5-year operating horizon.",
+              "The ₹11.43 Cr positive NPV creates an immediate value buffer against railway order delivery delays.",
+            ],
+            limitation: "Cash flow projections assume stable pig iron raw material prices; an escalation in metallurgical coke costs would squeeze annual operating margins.",
+            overall: "Robust financial profile meeting all institutional investment criteria.",
+          },
+        ],
+        comparison_table: {
+          columns: ["Evaluation Metric", "Project Agni Value", "Acceptance Benchmark", "Academic Verdict"],
+          rows: [
+            ["Net Present Value (NPV)", "+₹11.43 Crore", "NPV > 0", "Accepted (Value Accretive)"],
+            ["Profitability Index (PI)", "1.254x", "PI > 1.0", "Accepted (High Capital Efficiency)"],
+            ["Discounted Payback Period", "3.94 Years", "Under 5.0 Years", "Accepted (Moderate Payback)"],
+            ["Internal Rate of Return (IRR)", "21.84%", "Hurdle Rate > 12.0%", "Accepted (984 bps Spread)"],
+          ],
+        },
+        conclusion: `Project Agni clears all classical capital budgeting hurdles: its NPV of +₹11.43 crore, PI of 1.254, and discounted payback of 3.94 years confirm that the foundry expansion will enhance ${companyName}'s financial standing and enterprise valuation.`,
+      },
+      ...(numQ > 1
+        ? [
+            {
+              question_id: "Q2",
+              word_count: 520,
+              introduction: `When choosing among capital projects under capital rationing, financial theory dictates evaluating reinvestment rate assumptions between NPV and IRR. Net Present Value remains the superior criterion for corporate wealth creation.`,
+              sections: [
+                {
+                  heading: "1. NPV vs. IRR Conceptual Appraisal & Reinvestment Assumption",
+                  points: [
+                    "The IRR of 21.84% demonstrates a 984 bps spread over the 12.0% WACC, indicating extraordinary project return capability.",
+                    "However, IRR implicitly assumes intermediate cash flows can be reinvested at 21.84% over 5 years—an unrealistic assumption in industrial manufacturing.",
+                    "NPV assumes intermediate inflows are reinvested at the cost of capital (12.0%), which is economically realistic and conservative.",
+                    "Under capital rationing (₹50 Cr cap), Profitability Index (1.254) confirms Project Agni generates maximum NPV per rupee of scarce capital.",
+                  ],
+                },
+                {
+                  heading: "2. Strategic Recommendation to the Board of Directors",
+                  points: [
+                    "The board should formally approve Project Agni's ₹45.0 crore CapEx allocation.",
+                    "Railway locomotive electrification contracts provide multi-year sovereign demand certainty, de-risking capacity utilization.",
+                    "The remaining ₹5.0 crore from the ₹50.0 crore capital rationing limit should be retained as liquid working capital contingency rather than deploying Project Vayu.",
+                  ],
+                  evaluation: [
+                    "Approving Project Agni establishes first-mover advantage for heavy railway castings across South India.",
+                    "Contractual price-escalation clauses must be incorporated to protect against scrap metal price volatility.",
+                  ],
+                  limitation: "Execution risk: commissioning delays beyond 6 months would push discounted payback beyond 4.5 years.",
+                  overall: "Unambiguously positive strategic and financial decision for Bharat Precision.",
+                },
+              ],
+              overall_assessment: `Project Agni generates ₹11.43 crore in net economic value, delivers an IRR of 21.84%, and aligns with India's infrastructure modernization push. The board should greenlight immediate implementation.`,
+              conclusion: `In conclusion, Suresh Iyer's reliance on NPV and PI is academically and commercially justified. The Board of Directors should approve Project Agni with structured milestone reviews.`,
+            },
+          ]
+        : []),
+    ],
+    teaching_notes: {
+      synopsis: `Examines ${companyName}, a Coimbatore railway castings manufacturer evaluating a ₹45 Cr foundry expansion (Project Agni) against a 12% WACC hurdle rate. Focuses on NPV, IRR, Profitability Index, Discounted Payback, and capital rationing tradeoffs.`,
+      objectives: [
+        "Construct 5-year discounted cash flow models and compute NPV, PI, and Discounted Payback.",
+        "Compare NPV vs. IRR reinvestment rate assumptions under capital rationing.",
+        "Evaluate capital allocation tradeoffs in heavy engineering manufacturing.",
+      ],
+      teaching_approach: "Open with cold call on why IRR can be misleading vs NPV; lead students through Year 0-5 discounting on the board; stage capital rationing committee debate; consolidate with PI rankings.",
+      frameworks: [
+        "Net Present Value (NPV)",
+        "Internal Rate of Return (IRR)",
+        "Profitability Index (PI)",
+        "Discounted Payback Period",
+        "Capital Rationing Theory",
+      ],
+      common_mistakes: [
+        "Forgetting to discount salvage value in the terminal year.",
+        "Confusing simple payback with discounted payback period.",
+        "Assuming project with higher IRR is always superior to higher NPV under capital rationing.",
+      ],
+      marking_scheme: [
+        { criterion: "Accurate NPV, PI, and Discounted Payback mathematical calculations", marks: 15 },
+        { criterion: "Critique of NPV vs IRR reinvestment assumptions under capital rationing", marks: 15 },
+        { criterion: "Strategic synthesis and board-level risk mitigation recommendation", marks: 10 },
+      ],
+    },
+    quality: {
+      facts_to_verify: [
+        "Indian Railway vendor registration criteria under RDSO guidelines",
+        "Industrial depreciation rates for continuous melting furnaces under Income Tax Act",
+      ],
+      illustrative_figures: [
+        "₹45 crore green sand foundry capex",
+        "+₹11.43 crore NPV at 12% WACC",
+        "21.84% Internal Rate of Return (IRR)",
+        "3.94 years discounted payback period",
+      ],
+    },
+  };
+}
+
 /**
  * Generates an authentic simulated Case Pack when Anthropic API key is not present
  */
@@ -110,23 +582,57 @@ function generateSimulatedCasePack(input: GenerateCasePackInput): CECasePack {
   const marksPerQ = input.examMetadata?.marks_per_question || 20;
 
   if (input.department === "finance") {
-    const goldExamples = loadApprovedGoldExamples("finance");
-    if (goldExamples.length > 0) {
-      const gold = JSON.parse(JSON.stringify(goldExamples[0])) as CECasePack;
-      if (input.subject) gold.meta.subject = input.subject;
-      if (input.topics && input.topics.length > 0) gold.meta.topic = input.topics;
-      if (input.concepts && input.concepts.length > 0) gold.meta.concepts = input.concepts;
-      if (input.examMetadata?.course_code) gold.meta.course_code = input.examMetadata.course_code;
-      if (input.examMetadata?.ce_no) gold.meta.ce_no = input.examMetadata.ce_no;
-      if (input.examMetadata?.set) gold.meta.set = input.examMetadata.set;
-      if (input.examMetadata?.maximum_marks) gold.meta.max_marks = input.examMetadata.maximum_marks;
-      if (numQ === 1) {
-        gold.questions = gold.questions.slice(0, 1);
-        gold.answers = gold.answers.slice(0, 1);
+    const topicText = [
+      ...(input.topics || []),
+      ...(input.concepts || []),
+      input.subject || "",
+      input.sourceNotes || "",
+    ].join(" ").toLowerCase();
+
+    // 1. Explicit request for Shakti Engineering gold fixture
+    if (topicText.includes("shakti") || topicText.includes("rajesh kulkarni")) {
+      const goldExamples = loadApprovedGoldExamples("finance");
+      if (goldExamples.length > 0) {
+        const gold = JSON.parse(JSON.stringify(goldExamples[0])) as CECasePack;
+        if (input.subject) gold.meta.subject = input.subject;
+        if (input.topics && input.topics.length > 0) gold.meta.topic = input.topics;
+        if (input.concepts && input.concepts.length > 0) gold.meta.concepts = input.concepts;
+        if (input.examMetadata?.course_code) gold.meta.course_code = input.examMetadata.course_code;
+        if (input.examMetadata?.ce_no) gold.meta.ce_no = input.examMetadata.ce_no;
+        if (input.examMetadata?.set) gold.meta.set = input.examMetadata.set;
+        if (input.examMetadata?.maximum_marks) gold.meta.max_marks = input.examMetadata.maximum_marks;
+        if (numQ === 1) {
+          gold.questions = gold.questions.slice(0, 1);
+          gold.answers = gold.answers.slice(0, 1);
+        }
+        return gold;
       }
-      return gold;
     }
 
+    // 2. Cluster: Cost of Capital (WACC), Capital Structure, Leverage & EBIT-EPS Indifference
+    if (
+      topicText.includes("wacc") ||
+      topicText.includes("cost of capital") ||
+      topicText.includes("leverage") ||
+      topicText.includes("capital structure") ||
+      topicText.includes("ebit") ||
+      topicText.includes("indifference")
+    ) {
+      return generateWACCLeverageFinanceCasePack(input, profile, isShort, numQ, lang, level, maxMarks, marksPerQ);
+    }
+
+    // 3. Cluster: Capital Budgeting, NPV, IRR, Payback Period
+    if (
+      topicText.includes("capital budgeting") ||
+      topicText.includes("npv") ||
+      topicText.includes("irr") ||
+      topicText.includes("payback") ||
+      topicText.includes("profitability index")
+    ) {
+      return generateCapitalBudgetingFinanceCasePack(input, profile, isShort, numQ, lang, level, maxMarks, marksPerQ);
+    }
+
+    // 4. Default Finance Cluster: Working Capital & Factoring / Leasing (VayuTech Automotive Ltd.)
     return {
       status: "draft",
       meta: {
