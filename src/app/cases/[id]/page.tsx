@@ -93,6 +93,7 @@ const InteractiveFinancialExhibit = dynamic(
 );
 import { CaseNarrativeView } from "@/components/CaseNarrativeView";
 import { CECasePackView } from "@/components/casepack/CECasePackView";
+import { StrategicProfile } from "@/components/StrategicProfile";
 
 export default function CaseDetailPage({
   params,
@@ -1481,12 +1482,33 @@ ${content.teaching_note.frameworks.map((f) => `#### ${f.name}\n- **Application:*
         )}
 
         {caseStudy.type === "ce_pack" || (content && "case" in (content as any) && "questions" in (content as any)) ? (
-          <CECasePackView
-            casePack={content as any}
-            isStudent={isStudent}
-            caseId={caseId}
-            showExportControls={true}
-          />
+          <div className="space-y-6">
+            <CECasePackView
+              casePack={content as any}
+              isStudent={isStudent}
+              caseId={caseId}
+              showExportControls={true}
+            />
+            {/* Case Summary Below the Case */}
+            <div className="pt-2">
+              <StrategicProfile
+                type={caseStudy.type || "ce_pack"}
+                format={caseStudy.format || "hypothetical"}
+                industry={caseStudy.industry || "General"}
+                functionalFocus={caseStudy.function || "General Management"}
+                domain={caseStudy.function || (content as any)?.department || "Finance"}
+                difficulty={(caseStudy.difficulty as any) || "intermediate"}
+                targetAudience={caseStudy.level || "MBA"}
+                complexity={caseStudy.complexity || 7}
+                learningObjectivesCount={content?.learning_objectives?.length || 3}
+                includeExhibitsCount={content?.exhibits?.length || (content as any)?.case?.exhibits?.length || 2}
+                tone="Academic"
+                bloomsLevel="Evaluate"
+                targetLength="standard"
+                contextRegion="Gujarat / India"
+              />
+            </div>
+          </div>
         ) : (
           <>
             {/* CASE HEADER DOSSIER CARD */}
@@ -2365,6 +2387,26 @@ ${content.teaching_note.frameworks.map((f) => `#### ${f.name}\n- **Application:*
 
           </div> {/* Close Main Sections Container */}
         </div> {/* Close 2-Column Layout */}
+
+        {/* Case Summary Below the Case */}
+        <div className="pt-4">
+          <StrategicProfile
+            type={caseStudy.type}
+            format={caseStudy.format}
+            industry={caseStudy.industry || "General"}
+            functionalFocus={caseStudy.function || "General Management"}
+            domain={caseStudy.function || "Strategy"}
+            difficulty={(caseStudy.difficulty as any) || "intermediate"}
+            targetAudience={caseStudy.level || "MBA"}
+            complexity={caseStudy.complexity || 7}
+            learningObjectivesCount={content?.learning_objectives?.length || 3}
+            includeExhibitsCount={content?.exhibits?.length || 2}
+            tone="Academic"
+            bloomsLevel="Evaluate"
+            targetLength="standard"
+            contextRegion="Gujarat / India"
+          />
+        </div>
           </>
         )}
 

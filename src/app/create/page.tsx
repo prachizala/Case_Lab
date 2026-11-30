@@ -1442,10 +1442,9 @@ function CreateCaseContent() {
           </div>
         )}
 
-        {/* 2-Column Responsive Layout: 8 cols Form / 4 cols Strategic Profile */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* LEFT COLUMN: GENERATION CONFIGURATOR (8 Cols) */}
-          <div className="lg:col-span-8 space-y-6">
+        {/* Full-Width Layout: Configurator & Case with Case Summary Below */}
+        <div className="w-full space-y-8">
+          <div className="w-full space-y-6">
 
             {/* 1. CASE TYPE DROPDOWN & TEMPLATES */}
             <div className="p-5 rounded-2xl border border-border bg-surface shadow-sm space-y-4">
@@ -3309,33 +3308,32 @@ function CreateCaseContent() {
                 )}
               </div>
             )}
-          </div>
-
-          {/* RIGHT COLUMN: STICKY STRATEGIC PROFILE (4 Cols) */}
-          <div className="lg:col-span-4 space-y-6">
-            <StrategicProfile
-              type={type}
-              format={format}
-              industry={activeIndustry}
-              functionalFocus={functionalFocus}
-              domain={domain}
-              difficulty={difficulty}
-              targetAudience={targetAudience}
-              primaryCompany={primaryCompany}
-              centralDilemma={centralDilemma}
-              learningObjectivesCount={learningObjectives.length}
-              includeExhibitsCount={includeExhibits.length}
-              tone={tone}
-              bloomsLevel={bloomsLevel}
-              courseName={selectedCourseName}
-              semester={semester}
-              level={level}
-              contextRegion={locationMarket}
-              complexity={complexity}
-              targetLength={targetLength}
-              sourceNotes={sourceNotes}
-              configuredStepsCount={configuredStepsCount}
-            />
+            {/* 10. CASE SUMMARY SECTION (POSITIONED DIRECTLY BELOW THE CASE) */}
+            <div className="pt-2">
+              <StrategicProfile
+                type={type}
+                format={format}
+                industry={activeIndustry}
+                functionalFocus={functionalFocus}
+                domain={domain}
+                difficulty={difficulty}
+                targetAudience={targetAudience}
+                primaryCompany={primaryCompany}
+                centralDilemma={centralDilemma}
+                learningObjectivesCount={learningObjectives.length}
+                includeExhibitsCount={includeExhibits.length}
+                tone={tone}
+                bloomsLevel={bloomsLevel}
+                courseName={selectedCourseName}
+                semester={semester}
+                level={level}
+                contextRegion={locationMarket}
+                complexity={complexity}
+                targetLength={targetLength}
+                sourceNotes={sourceNotes}
+                configuredStepsCount={configuredStepsCount}
+              />
+            </div>
           </div>
         </div>
 
