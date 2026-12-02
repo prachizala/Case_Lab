@@ -11,28 +11,16 @@ import {
   getDepartmentProfile,
   DepartmentProfile,
 } from "@/config/casepack/departments";
+import {
+  ExtendedCasePackInput,
+  finalizeSimulatedCasePack,
+  generateValuationMAFinanceCasePack,
+  generateRichMarketingCasePack,
+  generateRichHRCasePack,
+  generateRichSpecializedDomainCasePack,
+} from "./domain-packs";
 
-export interface GenerateCasePackInput {
-  department: string;
-  subject?: string;
-  topics?: string[];
-  concepts?: string[];
-  level?: string;
-  language?: string; // Optional for backward compatibility; ignored (always English)
-  industry?: string;
-  geography?: string;
-  length?: "short" | "standard";
-  numQuestions?: number;
-  sourceNotes?: string;
-  examMetadata?: {
-    course_code?: string;
-    ce_no?: string;
-    set?: string;
-    maximum_marks?: number;
-    marks_per_question?: number;
-    date?: string;
-  };
-}
+export type GenerateCasePackInput = ExtendedCasePackInput;
 
 export interface ProgressCallbackData {
   stage: "case" | "answers" | "checks" | "remediation" | "done";
@@ -114,9 +102,10 @@ function generateWACCLeverageFinanceCasePack(
   maxMarks: number,
   marksPerQ: number
 ): CECasePack {
-  const companyName = input.sourceNotes?.includes("Company:")
-    ? input.sourceNotes.split("Company:")[1]?.split("\n")[0]?.trim() || "Surya Urja Infrastructure Ltd."
-    : "Surya Urja Infrastructure Ltd.";
+  const companyName = input.primaryCompany?.trim()
+    || (input.sourceNotes?.includes("Company:")
+      ? input.sourceNotes.split("Company:")[1]?.split("\n")[0]?.trim() || "Surya Urja Infrastructure Ltd."
+      : "Surya Urja Infrastructure Ltd.");
 
   return {
     status: "draft",
@@ -362,9 +351,10 @@ function generateCapitalBudgetingFinanceCasePack(
   maxMarks: number,
   marksPerQ: number
 ): CECasePack {
-  const companyName = input.sourceNotes?.includes("Company:")
-    ? input.sourceNotes.split("Company:")[1]?.split("\n")[0]?.trim() || "Bharat Precision Castings Ltd."
-    : "Bharat Precision Castings Ltd.";
+  const companyName = input.primaryCompany?.trim()
+    || (input.sourceNotes?.includes("Company:")
+      ? input.sourceNotes.split("Company:")[1]?.split("\n")[0]?.trim() || "Bharat Precision Castings Ltd."
+      : "Bharat Precision Castings Ltd.");
 
   return {
     status: "draft",
@@ -388,23 +378,30 @@ function generateCapitalBudgetingFinanceCasePack(
       word_count: isShort ? 620 : 1200,
       sections: [
         {
-          heading: "Background of the Company",
+          heading: "1. Background of the Company & Locomotive Demand Mandate",
           paragraphs: [
-            `${companyName}, established in 2008 in the industrial manufacturing belt of Coimbatore, Tamil Nadu, specializes in high-tolerance ductile iron and grey iron castings for defense, railway traction motors, and wind turbine gearboxes. Led by managing director K. Ramanathan, the enterprise reached ₹165 crore in annual turnover by FY2024.`,
-            `With the Ministry of Railways launching major locomotive modernization programs, Bharat Precision received letters of intent requiring an immediate capacity scale-up. To satisfy this demand, the technical director proposed Project Agni—a ₹45 crore automated green sand molding plant equipped with continuous induction melting furnaces.`,
+            `${companyName}, established in 2008 in ${input.geography || "the industrial manufacturing belt of Coimbatore, Tamil Nadu"}, specializes in high-tolerance ductile iron and grey iron castings for defense, railway traction motors, and wind turbine gearboxes. Led by managing director K. Ramanathan, the enterprise reached ₹165 crore in annual turnover and ₹31.5 crore in EBITDA by FY2024.`,
+            `With the Ministry of Railways launching accelerated Vande Bharat and electric locomotive modernization programs, ${companyName} received multi-year letters of intent requiring an immediate foundry scale-up. To satisfy strict RDSO precision tolerances, the technical director proposed Project Agni—a ₹45.0 crore automated green sand molding plant equipped with continuous induction melting furnaces.`,
           ],
         },
         {
-          heading: "Project Cash Flow Projections & Hurdle Rate",
+          heading: "2. Project Cash Flow Projections, Hurdle Rate & Capital Rationing",
           paragraphs: [
-            `Finance Director Suresh Iyer conducted project cash flow modeling across a 5-year operational lifecycle. Initial capital expenditure stands at ₹45.0 crore in Year 0. Project Agni is projected to generate operating cash inflows of ₹12.0 crore in Year 1, ₹15.0 crore in Year 2, ₹18.0 crore in Year 3, ₹16.0 crore in Year 4, and ₹14.0 crore in Year 5. In Year 5, equipment salvage recovery is estimated at ₹5.0 crore.`,
-            `The company's Weighted Average Cost of Capital (WACC) is calibrated at 12.00%, which serves as the hurdle discount rate for capital expenditure appraisal. Additionally, Iyer must evaluate the project against an alternative automated machining expansion (Project Vayu) requiring ₹30.0 crore, given internal capital rationing constraints capping total CapEx at ₹50.0 crore.`,
+            `Finance Director Suresh Iyer conducted multi-year discounted cash flow (DCF) modeling across a 5-year operational lifecycle (Exhibit 1). Initial capital expenditure stands at ₹45.0 crore in Year 0. Project Agni is projected to generate incremental post-tax operating cash inflows of ₹12.0 crore in Year 1, ₹15.0 crore in Year 2, ₹18.0 crore in Year 3, ₹16.0 crore in Year 4, and ₹14.0 crore in Year 5. At the end of Year 5, net equipment salvage recovery is estimated at ₹5.0 crore.`,
+            `The company's Weighted Average Cost of Capital (WACC) is calibrated at 12.00%, serving as the corporate hurdle discount rate for investment appraisal. Concurrently, internal capital rationing capped total FY25–FY26 CapEx at ₹50.0 crore, forcing Iyer to rank Project Agni (₹45.0 Cr outlay) against an alternative automated CNC machining proposal, Project Vayu (₹30.0 Cr outlay, NPV +₹6.40 Cr).`,
           ],
         },
         {
-          heading: "Appraisal Criteria Conflict: NPV vs. IRR vs. Payback",
+          heading: "3. Executive Appraisal Conflict: NPV vs. IRR vs. Payback Period",
           paragraphs: [
-            `During executive committee deliberation, members disagreed on evaluation criteria: the operations head preferred the Payback Period to rapidly recover capital, while the board chair emphasized Internal Rate of Return (IRR). Iyer emphasized that Net Present Value (NPV) and Profitability Index (PI) are economically superior for maximizing firm equity value under capital rationing.`,
+            `During Tuesday's Capital Allocation Committee deliberation, senior executives split sharply over investment selection criteria:`,
+            `> "With scrap steel volatility rising, capital recovery speed is paramount," insisted Plant Operations Head V. Subramanian. "If simple payback takes more than three years, cash could remain trapped during a freight slowdown."`,
+            `> "Simple payback ignores the time value of money and Year-4 to Year-5 railway inflows," countered Finance Director Suresh Iyer. "When capital is rationed at ₹50 crore, Net Present Value (NPV) and Profitability Index (PI) directly measure rupees of shareholder wealth created per rupee invested, avoiding the unrealistic reinvestment assumptions embedded inside IRR."`,
+          ],
+          bullets: [
+            "Project Agni Initial CapEx: ₹45.0 Crore against ₹50.0 Crore institutional capital ceiling.",
+            "Gross 5-year cumulative inflows + salvage total ₹80.0 Crore (Discounted PV inflows = ₹56.43 Crore at 12% WACC).",
+            "Alternative Project Vayu requires ₹30.0 Crore CapEx with +₹6.40 Crore NPV (PI = 1.213).",
           ],
         },
       ],
@@ -420,6 +417,17 @@ function generateCapitalBudgetingFinanceCasePack(
             ["Year 4", "+₹16.00 Crore", "0.6355", "+₹10.17 Crore", "+₹0.65 Crore"],
             ["Year 5 (Operating)", "+₹14.00 Crore", "0.5674", "+₹7.94 Crore", "+₹8.59 Crore"],
             ["Year 5 (Salvage Recovery)", "+₹5.00 Crore", "0.5674", "+₹2.84 Crore", "+₹11.43 Crore"],
+          ],
+        },
+        {
+          title: "Exhibit 2: Capital Rationing Benchmark — Project Agni vs. Project Vayu (CapEx Ceiling: ₹50.0 Cr)",
+          columns: ["Capital Budgeting Criterion", "Project Agni (Green Sand Foundry)", "Project Vayu (CNC Machining Line)"],
+          rows: [
+            ["Initial Investment Outlay (Year 0)", "₹45.00 Crore", "₹30.00 Crore"],
+            ["Net Present Value (NPV @ 12%)", "+₹11.43 Crore", "+₹6.40 Crore"],
+            ["Internal Rate of Return (IRR)", "21.84%", "20.15%"],
+            ["Profitability Index (PI)", "1.254", "1.213"],
+            ["Discounted Payback Period", "3.94 Years", "3.62 Years"],
           ],
         },
       ],
@@ -618,7 +626,11 @@ function generateSimulatedCasePack(input: GenerateCasePackInput): CECasePack {
       topicText.includes("ebit") ||
       topicText.includes("indifference")
     ) {
-      return generateWACCLeverageFinanceCasePack(input, profile, isShort, numQ, lang, level, maxMarks, marksPerQ);
+      return finalizeSimulatedCasePack(
+        generateWACCLeverageFinanceCasePack(input, profile, isShort, numQ, lang, level, maxMarks, marksPerQ),
+        input,
+        "Surya Urja Infrastructure Ltd."
+      );
     }
 
     // 3. Cluster: Capital Budgeting, NPV, IRR, Payback Period
@@ -629,17 +641,37 @@ function generateSimulatedCasePack(input: GenerateCasePackInput): CECasePack {
       topicText.includes("payback") ||
       topicText.includes("profitability index")
     ) {
-      return generateCapitalBudgetingFinanceCasePack(input, profile, isShort, numQ, lang, level, maxMarks, marksPerQ);
+      return finalizeSimulatedCasePack(
+        generateCapitalBudgetingFinanceCasePack(input, profile, isShort, numQ, lang, level, maxMarks, marksPerQ),
+        input,
+        "Bharat Precision Castings Ltd."
+      );
     }
 
-    // 4. Default Finance Cluster: Working Capital & Factoring / Leasing (VayuTech Automotive Ltd.)
-    return {
+    // 4. Cluster: Corporate Valuation, DCF, Mergers & Acquisitions, Synergy, Fintech, Derivatives
+    if (
+      topicText.includes("valuation") ||
+      topicText.includes("dcf") ||
+      topicText.includes("merger") ||
+      topicText.includes("acquisition") ||
+      topicText.includes("m&a") ||
+      topicText.includes("synergy") ||
+      topicText.includes("fintech") ||
+      topicText.includes("derivative") ||
+      topicText.includes("restructuring")
+    ) {
+      return generateValuationMAFinanceCasePack(input, profile, numQ, lang, level, maxMarks, marksPerQ);
+    }
+
+    // 5. Default Finance Cluster: Working Capital, Factoring, Forfaiting & Equipment Leasing (VayuTech Automotive Ltd.)
+    const vayuCompany = input.primaryCompany?.trim() || "VayuTech Automotive Ltd.";
+    const vayuPack: CECasePack = {
       status: "draft",
       meta: {
         department: "finance",
         subject: input.subject || "Corporate Finance & Financial Services",
-        topic: input.topics?.length ? input.topics : ["Working Capital Management", "Capital Budgeting & Leasing"],
-        concepts: input.concepts?.length ? input.concepts : ["Operating Cycle", "Financial Lease", "Recourse Factoring", "NPV"],
+        topic: input.topics?.length ? input.topics : ["Working Capital Management", "Factoring & Financial Leasing"],
+        concepts: input.concepts?.length ? input.concepts : ["Operating Cycle", "Financial Lease", "Recourse Factoring"],
         course_code: input.examMetadata?.course_code || profile.exam_metadata_defaults.course_code,
         ce_no: input.examMetadata?.ce_no || profile.exam_metadata_defaults.ce_no,
         set: input.examMetadata?.set || profile.exam_metadata_defaults.set,
@@ -651,48 +683,66 @@ function generateSimulatedCasePack(input: GenerateCasePackInput): CECasePack {
         max_marks: maxMarks,
       },
       case: {
-        title: "Capital Allocation and Liquidity Engineering at VayuTech Automotive Ltd.",
-        word_count: isShort ? 620 : 1180,
+        title: `Capital Allocation, Receivables Factoring and Equipment Leasing at ${vayuCompany}`,
+        word_count: isShort ? 620 : 1140,
         sections: [
           {
-            heading: "Background of the Company",
+            heading: "1. Background of the Company & Liquidity Trigger",
             paragraphs: [
-              "VayuTech Automotive Ltd., situated in the Shendra MIDC industrial belt near Aurangabad, Maharashtra, manufactures lightweight aluminum die-cast engine blocks and electric vehicle (EV) battery enclosures. Established in 2014 by metallurgical engineer Devendra Deshmukh, the enterprise grew steadily by serving Tier-1 automotive original equipment manufacturers (OEMs) across Pune, Sanand, and Chennai.",
-              "By 2023, VayuTech recorded gross revenues of ₹112 crore. However, accelerated orders for EV components placed severe strains on the firm's balance sheet, creating an acute dual dilemma: bloated trade credit terms from automotive OEMs locking up working capital, alongside an immediate mandate to fund a ₹16 crore automated high-pressure die-casting cell."
+              `${vayuCompany}, headquartered in ${input.geography || "the Shendra MIDC industrial belt near Aurangabad, Maharashtra"}, manufactures precision aluminum die-cast engine blocks and electric vehicle (EV) battery enclosures. Established in 2014 by metallurgical engineer Devendra Deshmukh, the enterprise scaled rapidly by supplying Tier-1 automotive original equipment manufacturers (OEMs) across Pune, Sanand, and Chennai.`,
+              `By FY2024, ${vayuCompany} recorded gross annual turnover of ₹112.0 crore with an operating EBITDA of ₹19.6 crore (17.5% margin). However, surging export and domestic EV component mandates created an acute twin liquidity strain: 90-day deferred OEM receivable cycles locked up working capital, while an urgent ₹16.0 crore automated high-pressure die-casting line demanded immediate financing.`,
             ],
           },
           {
-            heading: "Working Capital Drag & Receivables Monetization",
+            heading: "2. Working Capital Drag & Receivables Monetization Dilemma",
             paragraphs: [
-              "Under institutional pressure to secure contracts with leading domestic EV manufacturers, VayuTech conceded to 90-day deferred credit windows. By September 2023, trade receivables ballooned to ₹32.5 crore, triggering liquidity shortages that hindered prompt scrap metal procurement and monthly energy disbursements.",
-              "Chief Financial Officer Ritu Singhania analyzed conventional bank cash credit lines versus a factoring facility from a specialized non-banking financial institution. The factor offered immediate liquidity advances against certified OEM delivery challans at 82% of invoice face value with a 1.25% administrative fee. Given the blue-chip credit standing of the OEM buyers, VayuTech executed a recourse factoring arrangement, converting receivables into immediate shop-floor working capital."
+              `Under institutional pressure to retain multi-year contracts with leading EV manufacturers, ${vayuCompany} extended deferred credit windows from 60 days to 90–105 days. By Q2 FY24, outstanding trade receivables ballooned to ₹32.5 crore (pushing Debtor Collection Period from 62 to 94 days), starving raw aluminum ingot procurement and stalling monthly utility disbursements.`,
+              `> "Our working capital bank line is capped at ₹20 crore under legacy collateral limits," warned Chief Financial Officer Ritu Singhania during Tuesday's treasury review. "Even profitable orders will halt our foundry line if OEM receivables aren't converted into operating cash within 48 hours of dispatch."`,
+              `Chief Financial Officer Ritu Singhania evaluated conventional bank cash-credit overdrafts versus an institutional factoring line with a commercial NBFC factor. The factor offered immediate cash advances equal to 82% of certified OEM invoice value within 48 hours of delivery, assumed sales ledger tracking and collection follow-ups, and levied a 1.25% administrative fee plus 10.8% p.a. discounting interest. Because the OEM buyers carried AA-rated credit profiles, ${vayuCompany} considered a recourse factoring structure—where ${vayuCompany} retained ultimate default liability while unlocking ₹26.6 crore in immediate cash.`,
+            ],
+            bullets: [
+              "Immediate 82% cash advance within 48 hours against verified OEM delivery challans.",
+              "Factor manages client receivables ledger administration and overdue reminder follow-up.",
+              "Compresses effective Cash Conversion Cycle from 94 days down to 18 days.",
+              "Recourse clause preserves residual buyer default exposure on VayuTech's balance sheet.",
             ],
           },
           {
-            heading: "Machinery Modernization: Financial Lease vs. Term Debt",
+            heading: "3. Capital Expenditure: 5-Year Financial Lease vs. Bank Term Debt",
             paragraphs: [
-              "Simultaneously, satisfying quality benchmarks for German and Japanese export orders required deploying automated robotic trimming and casting cells valued at ₹16 crore. While VayuTech's commercial bankers offered a 5-year equipment term loan at 11.5% interest with a 25% margin money requirement (₹4.0 crore upfront equity), the company opted for a 5-year financial lease structure with an equipment financing consortium.",
-              "The lease structure conserved ₹4.0 crore in liquid cash, preserved commercial borrowing headroom for routine operations, and provided tax-deductible rental write-offs, albeit at a marginally higher cumulative cash outflow across the five-year operational lifecycle."
+              `Simultaneously, qualifying for European and Japanese EV chassis supply programs required deploying ₹16.0 crore worth of automated robotic trimming and high-pressure die-casting machinery. Commercial bankers offered a 5-year secured equipment term loan at 11.50% annual interest, subject to a strict 25% promoter equity margin requirement (₹4.0 crore upfront cash down payment) and restrictive Debt-to-Equity covenants.`,
+              `> "Locking ₹4.0 crore into upfront term-loan margin money directly cannibalizes the cash liquidity we just rescued via factoring," cautioned Managing Director Devendra Deshmukh. "Yet leasing at 10.4% implied rental yield pushes cumulative 5-year payments higher than owning the press outright."`,
+              `In contrast, an industrial leasing consortium offered a 5-year full-payout financial lease covering 100% of equipment acquisition cost (₹0 upfront cash outlay), with ₹4.22 crore annual lease rentals fully tax-deductible under Indian corporate tax guidelines (25% effective tax rate). Management must reconcile short-term liquidity preservation against long-term total financing cost and asset ownership.`,
             ],
           },
           {
-            heading: "Strategic Synthesis and Financial Governance",
+            heading: "4. Strategic Synthesis & Financial Risk Governance",
             paragraphs: [
-              "By coordinating receivables factoring with equipment lease financing, VayuTech sustained uninterrupted OEM delivery schedules and grew export shipments to 22% of total production. However, management recognized the ongoing drag of factoring service fees and residual default exposure under recourse agreements."
+              `Coordinating receivables factoring (working capital monetization) with off-covenant equipment leasing (fixed capital modernization) enabled ${vayuCompany} to scale revenue toward ₹128.0 crore and lift exports to 22% of production. Nevertheless, board risk auditors flagged continuous factoring fee erosion (1.25%), residual recourse credit exposure if Tier-1 EV volume softened, and absence of unencumbered machine title during the 5-year lease tenure.`,
             ],
           },
         ],
         data_tables: [
           {
-            title: "Exhibit 1: VayuTech Automotive Ltd. - Financial & Working Capital Architecture (FY 2023-2024)",
-            columns: ["Financial Dimension", "Baseline FY23", "Working Capital Strain (Q2 FY24)", "Post-Financing Structure"],
+            title: `Exhibit 1: ${vayuCompany} — Financial & Working Capital Architecture (FY2023–FY2025E)`,
+            columns: ["Financial Dimension", "Baseline FY23", "Working Capital Strain (FY24)", "Post-Financing Structure (FY25E)"],
             rows: [
-              ["Gross Annual Turnover", "₹94.0 Crore", "₹112.0 Crore", "₹128.0 Crore (Projected)"],
-              ["Outstanding Trade Receivables", "₹18.2 Crore", "₹32.5 Crore", "₹6.8 Crore (Net of Factoring Advance)"],
-              ["Average Debtor Collection Period", "62 Days", "94 Days", "18 Days (Factoring Cash Realization)"],
-              ["High-Pressure Die-Casting Capex", "₹3.5 Crore", "₹16.0 Crore (Required)", "₹16.0 Crore (Financial Lease Asset)"],
-              ["Upfront Cash Outflow for Capex", "₹3.5 Crore", "₹4.0 Crore (Bank Margin)", "₹0.0 (Lease 100% Financed)"],
-              ["Interest / Finance Cost Burden", "9.2% p.a.", "11.5% p.a. Bank Loan", "10.4% p.a. Lease Rental Rate"]
+              ["Gross Annual Turnover", "₹94.0 Crore", "₹112.0 Crore", "₹128.0 Crore"],
+              ["Outstanding Trade Receivables", "₹18.2 Crore", "₹32.5 Crore", "₹6.8 Crore (Net of Factoring)"],
+              ["Average Debtor Collection Period", "62 Days", "94 Days", "18 Days (Factoring Realization)"],
+              ["Die-Casting Machinery CapEx", "₹3.5 Crore", "₹16.0 Crore (Mandated)", "₹16.0 Crore (Financial Lease)"],
+              ["Upfront Equity Cash Outflow", "₹3.5 Crore", "₹4.0 Crore (25% Bank Margin)", "₹0.0 Crore (100% Lease Funded)"],
+              ["Effective Borrowing / Rental Rate", "9.2% p.a.", "11.5% p.a. Bank Term Loan", "10.4% p.a. Financial Lease"],
+            ],
+          },
+          {
+            title: "Exhibit 2: ₹16.0 Cr Equipment — Term Loan vs. 5-Year Financial Lease Cash Outflow Comparison",
+            columns: ["Cash Flow Component", "5-Yr Bank Term Loan (₹12 Cr Debt + ₹4 Cr Margin)", "5-Yr Financial Lease (₹16 Cr 100% Funded)"],
+            rows: [
+              ["Year 0 Promoter Cash Outflow", "₹4.00 Crore (25% Equity Margin)", "₹0.00 Crore (Zero Down Payment)"],
+              ["Annual Pre-Tax Debt / Lease Payment", "₹3.29 Crore / yr (Principal + 11.5% Int)", "₹4.22 Crore / yr (Lease Rental)"],
+              ["Annual Corporate Tax Shield @ 25%", "Depreciation + Interest Shield", "₹1.06 Crore / yr (100% Rental Deductible)"],
+              ["Terminal Year Residual Asset Title", "VayuTech Owns Machine (Salvage ~₹2.4 Cr)", "Lessor Owns Asset (Renewal Option)"],
             ],
           },
         ],
@@ -701,7 +751,7 @@ function generateSimulatedCasePack(input: GenerateCasePackInput): CECasePack {
         {
           id: "Q1",
           bloom_verb: "Analyze & Compare",
-          text: "Analyze the working capital and liquidity bottlenecks confronting VayuTech Automotive Ltd. Compare the operational and financial implications of utilizing recourse factoring versus conventional bank cash-credit lines for managing extended OEM receivables.",
+          text: `Using Exhibit 1, analyze the working capital and liquidity bottlenecks confronting ${vayuCompany}. Compare the operational and financial implications of utilizing recourse factoring versus conventional bank cash-credit lines for managing extended ₹32.5 crore OEM receivables.`,
           concepts: ["Working Capital Cycle", "Recourse Factoring", "Cash Credit Lines", "Liquidity Management"],
           marks: marksPerQ,
           co: "CO1",
@@ -712,7 +762,7 @@ function generateSimulatedCasePack(input: GenerateCasePackInput): CECasePack {
               {
                 id: "Q2",
                 bloom_verb: "Evaluate & Justify",
-                text: "Evaluate the managerial decision to finance the ₹16.0 crore die-casting machinery through a financial lease rather than commercial bank term debt. In your opinion, was this an appropriate capital expenditure strategy? Justify your stance with reference to cash flow conservation and financial risk.",
+                text: `Evaluate the managerial decision to finance the ₹16.0 crore die-casting machinery through a 5-year financial lease versus commercial bank term debt using Exhibit 1 and Exhibit 2. Was this an appropriate capital expenditure strategy? Justify your stance with reference to cash conservation, tax shields, and asset ownership trade-offs.`,
                 concepts: ["Financial Lease", "Capital Budgeting", "Asset-Liability Matching", "Cash Flow Preservation"],
                 marks: marksPerQ,
                 co: "CO2",
@@ -816,379 +866,19 @@ function generateSimulatedCasePack(input: GenerateCasePackInput): CECasePack {
         ],
       },
     };
+    return finalizeSimulatedCasePack(vayuPack, input, vayuCompany);
   }
 
-  // Domain simulation for non-core domains (IT, Supply Chain, Strategy, Analytics, Operations)
-  if (input.department !== "hr" && input.department !== "marketing") {
-    const domainTitle = profile.name;
-    const defaultTopic = input.topics?.length
-      ? input.topics[0]
-      : profile.units[0]?.topics[0] || `${domainTitle} Strategy`;
-    return {
-      status: "draft",
-      meta: {
-        department: input.department,
-        subject: input.subject || `${domainTitle} Management`,
-        topic: input.topics?.length ? input.topics : profile.units.flatMap((u) => u.topics).slice(0, 3),
-        concepts: input.concepts?.length
-          ? input.concepts
-          : ["Strategic Alignment", "Operational Efficiency", "Stakeholder Trade-offs"],
-        course_code: input.examMetadata?.course_code || profile.exam_metadata_defaults.course_code,
-        ce_no: input.examMetadata?.ce_no || profile.exam_metadata_defaults.ce_no,
-        set: input.examMetadata?.set || profile.exam_metadata_defaults.set,
-        level,
-        language: lang,
-        industry: input.industry || "Enterprise Technology & Industrial Operations",
-        geography: input.geography || "Pune & Hyderabad Industrial Corridor, India",
-        length: input.length || "standard",
-        max_marks: maxMarks,
-      },
-      case: {
-        title: `${domainTitle} Transformation and Operational Strategy at Indovance Enterprises`,
-        word_count: isShort ? 650 : 1250,
-        sections: [
-          {
-            heading: "Executive Background & Strategic Context",
-            paragraphs: [
-              `Indovance Enterprises, headquartered in Pune, operates across diverse commercial sectors with 1,200 employees. Facing rapid acceleration and evolving market pressures in ${domainTitle}, the leadership team initiated a comprehensive operational review.`,
-              `Senior executive Vikram Malhotra observed that while core revenues remained stable at ₹180 crore, emerging competitors were achieving 25% higher efficiency through focused ${defaultTopic} methodologies.`,
-            ],
-          },
-          {
-            heading: `The ${domainTitle} Dilemma & Operational Crossroads`,
-            paragraphs: [
-              `The executive committee found itself divided over resource prioritization between immediate modernization and long-term capability building. Traditional legacy practices clashed with the mandate for modern ${domainTitle} standards.`,
-              `Cross-functional friction between dispatch teams, operational heads, and finance leaders delayed execution by over four months, prompting urgent board-level intervention.`,
-            ],
-          },
-          {
-            heading: "Strategic Trade-offs and Recommended Interventions",
-            paragraphs: [
-              `The management team formulated two competing proposals: a phased rollout minimizing operational downtime versus an accelerated full-scale overhaul backed by external advisors.`,
-              `Evaluating these paths requires systematic alignment with core curricular principles of ${defaultTopic} and rigorous risk governance.`,
-            ],
-          },
-        ],
-        data_tables: [
-          {
-            title: `Table 1: Indovance Key ${domainTitle} Operating Metrics (FY2023–FY2025)`,
-            columns: ["Metric / Operational Dimension", "FY2023", "FY2024", "FY2025 (Projected)"],
-            rows: [
-              ["Operational Efficiency Index (%)", "72.4%", "68.1%", "84.5%"],
-              ["Resource Allocation (₹ Crore)", "14.2", "18.6", "26.0"],
-              ["Process Cycle Time (Days)", "28.5", "34.0", "19.5"],
-              ["Incident / Discrepancy Rate (%)", "4.8%", "6.2%", "1.8%"],
-            ],
-          },
-        ],
-      },
-      questions: [
-        {
-          id: "Q1",
-          bloom_verb: "Apply & Analyze",
-          text: `Critically evaluate the core managerial dilemma facing Indovance Enterprises within the context of ${defaultTopic}. Propose an evidence-based roadmap addressing both operational feasibility and strategic risk.`,
-          concepts: [defaultTopic, "Operational Governance", "Root Cause Analysis"],
-          marks: marksPerQ,
-          co: "CO1",
-          k_level: "K4",
-        },
-        ...(numQ > 1
-          ? [
-              {
-                id: "Q2",
-                bloom_verb: "Evaluate & Create",
-                text: `Formulate a quantitative and qualitative appraisal of the resource allocation trade-offs in Table 1. How should executive leadership mitigate organizational resistance during implementation?`,
-                concepts: [defaultTopic, "Resource Allocation", "Change Management"],
-                marks: marksPerQ,
-                co: "CO2",
-                k_level: "K5",
-              },
-            ]
-          : []),
-      ],
-      answers: [
-        {
-          question_id: "Q1",
-          introduction: `Indovance Enterprises' primary vulnerability stems from operational fragmentation and deferred adoption of ${defaultTopic}. The following analysis establishes a multi-stakeholder diagnostic.`,
-          sections: [
-            {
-              heading: `1. Diagnostic Assessment of ${domainTitle} Operations`,
-              points: [
-                `Process cycle times expanded due to siloed communication across functional units.`,
-                `Underinvestment in standardized ${defaultTopic} tools created avoidable administrative overhead.`,
-              ],
-              evaluation: [
-                `Implementing a centralized operating model will reduce process variance by 30%.`,
-                `Cross-functional governance aligns Middle Management with executive milestones.`,
-              ],
-              limitation: "Short-term transition friction during the initial 90-day deployment window.",
-              overall: `Essential strategic realignment required to preserve competitive advantage in ${domainTitle}.`,
-            },
-          ],
-          conclusion: `By instituting a phased governance model with rigorous KPIs, Indovance successfully balances technical execution with stakeholder alignment, establishing sustainable leadership in ${domainTitle}.`,
-          word_count: 480,
-        },
-        ...(numQ > 1
-          ? [
-              {
-                question_id: "Q2",
-                introduction: `The quantitative trade-offs in Table 1 demonstrate a clear transition curve between upfront capital expenditure and long-term cycle time compression.`,
-                sections: [
-                  {
-                    heading: "1. Empirical Appraisal of Capital Allocation",
-                    points: [
-                      "FY24 process cycle time spiked to 34.0 days as transitional training took effect.",
-                      "Projected FY25 performance of 19.5 days delivers a 42% operational productivity lift.",
-                    ],
-                    evaluation: [
-                      "The ₹26.0 crore FY25 resource commitment is justified by projected annual efficiency savings.",
-                      "Incident rate compression from 6.2% to 1.8% protects enterprise margins and brand reputation.",
-                    ],
-                    limitation: "Requires sustained compliance discipline across distributed facilities.",
-                    overall: "Strong commercial justification with attractive internal rate of return.",
-                  },
-                ],
-                conclusion: `Executive leadership must combine bi-weekly steering committee reviews with performance-linked incentives to guarantee lasting organizational adoption.`,
-                word_count: 510,
-              },
-            ]
-          : []),
-      ],
-      teaching_notes: {
-        synopsis: `This case examines strategic decision-making and operational trade-offs in ${domainTitle} at Indovance Enterprises, focusing on ${defaultTopic}.`,
-        objectives: [
-          `Analyze complex managerial crossroads in ${domainTitle}.`,
-          `Apply ${defaultTopic} principles to resolve operational friction.`,
-          "Evaluate quantitative operating metrics to formulate executive recommendations.",
-        ],
-        teaching_approach: "Socratic classroom debate followed by small-group quantitative appraisal of Table 1.",
-        frameworks: profile.frameworks,
-        common_mistakes: [
-          "Focusing exclusively on technical implementation while ignoring stakeholder resistance.",
-          "Failing to link the quantitative metrics in Table 1 to the recommended strategic timeline.",
-        ],
-        marking_scheme: [
-          { criterion: "Thorough diagnostic rigor and identification of organizational root causes", marks: Math.round(maxMarks * 0.4) },
-          { criterion: `Correct application of ${domainTitle} conceptual frameworks and quantitative data`, marks: Math.round(maxMarks * 0.4) },
-          { criterion: "Practical, phased implementation roadmap with measurable milestones", marks: maxMarks - 2 * Math.round(maxMarks * 0.4) },
-        ],
-      },
-      quality: {
-        facts_to_verify: [
-          "₹180 crore annual enterprise revenue figure",
-          "Table 1 operational cycle time trends",
-        ],
-        illustrative_figures: [
-          "Process cycle time reduction from 34.0 to 19.5 days",
-          "₹26 crore projected FY25 capital commitment",
-        ],
-      },
-    };
+  // Domain-Specific Rich Case Pack Generation for HR, Marketing, Operations, Supply Chain, Strategy, IT & Analytics
+  if (input.department === "hr") {
+    return generateRichHRCasePack(input, profile, numQ, lang, level, maxMarks, marksPerQ);
   }
 
-  // Fall back to HR or Marketing simulated gold structure
-  const isHr = input.department === "hr";
-  return {
-    status: "draft",
-    meta: {
-      department: input.department,
-      subject: input.subject || (isHr ? "Strategic Human Resource Management" : "Integrated Marketing Management"),
-      topic: input.topics?.length ? input.topics : [isHr ? "Performance Appraisal & Retention" : "Omnichannel Strategy & Brand Positioning"],
-      concepts: input.concepts?.length ? input.concepts : [isHr ? "BARS vs 360-Degree" : "STP & Canonical Positioning"],
-      course_code: input.examMetadata?.course_code || profile.exam_metadata_defaults.course_code,
-      ce_no: input.examMetadata?.ce_no || profile.exam_metadata_defaults.ce_no,
-      set: input.examMetadata?.set || profile.exam_metadata_defaults.set,
-      level,
-      language: lang,
-      industry: input.industry || (isHr ? "Information Technology & Logistics" : "Direct-to-Consumer Food & Beverages"),
-      geography: input.geography || (isHr ? "Bengaluru, Karnataka" : "Ahmedabad, Gujarat"),
-      length: input.length || "standard",
-      max_marks: maxMarks,
-    },
-    case: {
-      title: isHr
-        ? "Workforce Realignment and Performance Engineering at Apex Logistics Ltd."
-        : "Brand Repositioning and Channel Conflict Resolution at VedicHarvest Organics",
-      word_count: isShort ? 600 : 1200,
-      sections: [
-        {
-          heading: "Background of the Company",
-          paragraphs: [
-            isHr
-              ? "Apex Logistics Ltd., founded in 2017 in Bengaluru, provides automated warehousing and last-mile freight forwarding services. As the enterprise expanded to 750 employees, it encountered severe talent friction and 32% voluntary attrition."
-              : "VedicHarvest Organics Pvt. Ltd., founded in 2019 in Ahmedabad, crafts certified cold-pressed edible oils and organic flours. Rapid growth through 10-minute quick-commerce apps generated ₹24 crore in revenue but triggered fierce revolts from traditional retail distributors."
-          ],
-        },
-        {
-          heading: isHr ? "The Appraisal Breakdown and Siloed Conflict" : "The Market Segmentation and Positioning Dilemma",
-          paragraphs: [
-            isHr
-              ? "A forced bell-curve appraisal model created widespread disengagement among tech leads and dispatch supervisors, resulting in peer rivalry and plummeting employee net promoter scores."
-              : "VedicHarvest faced a dual competitive threat: mass FMCG brands offering 30% lower prices, and niche D2C startups spending aggressively on digital acquisition."
-          ],
-        },
-        {
-          heading: isHr ? "Strategic HR Overhaul: BARS and Total Rewards" : "Omnichannel Distribution and Dual-SKU Architecture",
-          paragraphs: [
-            isHr
-              ? "HR leadership replaced subjective supervisory grading with Behaviorally Anchored Rating Scales (BARS), rebalanced variable pay to a stable 15%, and introduced long-term stock option plans."
-              : "Management resolved channel rebellion by deploying a dual-SKU structure: a premium 'Reserve' range in glass bottles for physical boutique stores, and a standardized 'Daily' pouch for quick-commerce apps."
-          ],
-        },
-      ],
-      data_tables: [
-        {
-          title: isHr
-            ? "Exhibit 1: Apex Logistics Ltd. - Workforce Metrics and Attrition Breakdown (2022-2024)"
-            : "Exhibit 1: VedicHarvest Organics - Channel Economics and Margin Comparison (FY24)",
-          columns: isHr ? ["Workforce Indicator", "FY22 Baseline", "FY23 Peak Crisis", "FY24 Post-Intervention"] : ["Channel Metric", "D2C Webstore", "Specialty Modern Trade", "Quick Commerce (Zepto/Blinkit)"],
-          rows: isHr
-            ? [
-                ["Total Staff Headcount", "380", "640", "750"],
-                ["Voluntary Attrition (%)", "16.4%", "32.8%", "13.9%"],
-                ["Average Cost Per Lateral Hire", "₹1,20,000", "₹1,95,000", "₹1,40,000"],
-                ["Employee Net Promoter Score", "+14", "-16", "+22"]
-              ]
-            : [
-                ["Revenue Contribution (%)", "20%", "45%", "35%"],
-                ["Average Selling Price (₹/Liter)", "₹520", "₹480", "₹360"],
-                ["Channel Trade Margin (%)", "0%", "20%", "28%"],
-                ["Gross Margin Delivered (%)", "52%", "44%", "38%"]
-              ],
-        },
-      ],
-    },
-    questions: [
-      {
-        id: "Q1",
-        bloom_verb: isHr ? "Diagnose & Compare" : "Formulate & Justify",
-        text: isHr
-          ? "Diagnose the organizational causes of employee turnover at Apex Logistics. Compare the suitability of 360-Degree Feedback versus Behaviorally Anchored Rating Scales (BARS)."
-          : "Formulate an STP strategy for VedicHarvest Organics and author an authoritative positioning statement following the institutional template.",
-        concepts: isHr ? ["Attrition Diagnosis", "BARS", "360-Degree Appraisal"] : ["STP Analysis", "Positioning Statement Template", "Market Differentiation"],
-        marks: marksPerQ,
-        co: "CO1",
-        k_level: "K4",
-      },
-      ...(numQ > 1
-        ? [
-            {
-              id: "Q2",
-              bloom_verb: isHr ? "Evaluate & Justify" : "Evaluate & Recommend",
-              text: isHr
-                ? "Evaluate the total rewards and continuous coaching interventions using Herzberg's Motivation-Hygiene theory and McGregor's Theory X/Y."
-                : "Evaluate the 4Ps marketing mix and dual-SKU resolution to channel conflict across Quick Commerce and Modern Trade.",
-              concepts: isHr ? ["Total Rewards", "Herzberg Theory", "Theory X/Y"] : ["4Ps Marketing Mix", "Channel Conflict", "Dual-SKU Strategy"],
-              marks: marksPerQ,
-              co: "CO2",
-              k_level: "K5",
-            },
-          ]
-        : []),
-    ],
-    answers: [
-      {
-        question_id: "Q1",
-        word_count: 480,
-        introduction: isHr
-          ? "Apex Logistics experienced severe organizational friction characterized by 32.8% voluntary turnover, prompted by an uncalibrated annual bell curve."
-          : "VedicHarvest Organics operated in a crowded organic FMCG marketplace caught between cheap mass oils and venture-backed D2C entrants.",
-        sections: [
-          {
-            heading: isHr ? "1. Root Cause Diagnosis" : "1. Segmentation and Target Market Selection",
-            points: isHr
-              ? ["Forced distribution demoralized high performers.", "Lack of objective behavioral grading bred supervisory bias."]
-              : ["Targeted Wellness Purists seeking verified single-origin cold-pressed purity.", "Positioned against industrial refined mass oils."],
-          },
-          {
-            heading: isHr ? "2. Comparative Appraisal Analysis" : "2. Canonical Institutional Positioning Statement",
-            points: isHr
-              ? ["BARS provided observable performance benchmarks that eliminated favoritism.", "360 appraisals provoked peer collusion in low-trust environments."]
-              : ["\"For health-conscious urban households seeking uncompromised dietary vitality, VedicHarvest Organics offers verified cold-pressed heritage kitchen staples, because each batch is sourced directly from certified farmer cooperatives with QR-traceable single-origin authenticity.\""],
-          },
-        ],
-        comparison_table: {
-          columns: isHr ? ["Dimension", "360-Degree Feedback", "BARS Methodology"] : ["Marketing Element", "Modern Trade Reserve SKU", "Quick Commerce Daily SKU"],
-          rows: isHr
-            ? [
-                ["Evaluators", "Peers, direct reports, supervisors", "Immediate supervisor evaluating observable metrics"],
-                ["Primary Focus", "Interpersonal and behavioral coaching", "Objective operational performance and promotion"],
-                ["Bias Vulnerability", "High: Susceptible to popularity contests", "Low: Anchored to pre-defined behavioral benchmarks"],
-                ["Suitability", "Executive development in mature cultures", "Administrative performance management in logistics teams"]
-              ]
-            : [
-                ["Packaging", "Embossed Glass Bottle (1 Liter)", "Recyclable Spout Pouch (1 Liter)"],
-                ["Price Point", "₹480 (Full margin, zero discount)", "₹360 (Promotional volume pricing)"],
-                ["Channel Margin", "20% fixed retailer commission", "28% quick commerce take-rate"],
-                ["Buying Occasion", "Planned experiential grocery shopping", "Instant impulse pantry replenishment"]
-              ],
-        },
-        conclusion: isHr
-          ? "BARS established transparent behavioral expectations that restored trust across the workforce."
-          : "The STP framework and clear positioning statement protected VedicHarvest's brand equity while sustaining expansion.",
-      },
-      ...(numQ > 1
-        ? [
-            {
-              question_id: "Q2",
-              word_count: 510,
-              introduction: isHr
-                ? "The total rewards restructuring designed by HR stabilized workforce retention by addressing hygiene factors and activating intrinsic motivators."
-                : "VedicHarvest's dual-SKU strategy resolved severe distributor rebellion while expanding high-velocity digital sales.",
-              sections: [
-                {
-                  heading: isHr ? "1. Theoretical Analysis (Herzberg & McGregor)" : "1. Evaluation of Dual-SKU Marketing Mix Strategy",
-                  points: [],
-                  evaluation: isHr
-                    ? [
-                        "Hygiene Factor Stabilization: Raising base pay from 60% to 85% eliminated financial panic and arrested attrition.",
-                        "Motivator Activation: Equity stock options (ESOPs) and developmental coaching engaged intrinsic commitment and autonomy (Theory Y)."
-                      ]
-                    : [
-                        "Product Differentiation: Physical packaging divergence prevented side-by-side barcode comparison by consumers.",
-                        "Price Discrimination: Absorbed quick commerce's 28% margin while protecting brick-and-mortar retailer profits."
-                      ],
-                  limitation: isHr ? "Higher fixed payroll liabilities during economic slowdowns." : "Elevated inventory and supply chain complexity across multiple SKUs.",
-                  overall: isHr ? "Culturally transformative and commercially sound." : "Exemplary omnichannel governance."
-                },
-              ],
-              overall_assessment: isHr
-                ? "A balanced restructuring that shifted leadership from authoritarian Theory X surveillance to developmental Theory Y partnership."
-                : "A commercially balanced omnichannel model reconciling physical retailers and digital quick commerce.",
-              conclusion: isHr
-                ? "Apex successfully cut attrition in half, creating a stable human capital platform for long-term growth."
-                : "VedicHarvest expanded revenue to ₹29.4 crore while preserving 40%+ gross margins.",
-            },
-          ]
-        : []),
-    ],
-    teaching_notes: {
-      synopsis: isHr
-        ? "Examines employee attrition and appraisal conflict in an Indian logistics technology enterprise, demonstrating BARS and Herzberg frameworks."
-        : "Details an Indian organic food enterprise overcoming distributor channel conflict through a dual-SKU marketing mix and canonical positioning.",
-      objectives: [
-        "Diagnose organizational friction using empirical workforce or market data.",
-        "Apply canonical business frameworks to formulate defensible management solutions.",
-        "Design sustainable execution roadmaps addressing stakeholder conflicts."
-      ],
-      teaching_approach: "Facilitate a structured debate analyzing alternative managerial choices presented in the data tables.",
-      frameworks: isHr ? ["Herzberg Motivation-Hygiene", "McGregor Theory X/Y", "BARS"] : ["STP Model", "The 4Ps of Marketing", "Channel Conflict Resolution"],
-      common_mistakes: [
-        "Failing to ground recommendations in specific quantitative case facts.",
-        "Proposing one-size-fits-all policies that ignore trade-offs."
-      ],
-      marking_scheme: [
-        { criterion: "Analytical diagnosis of problem root causes", marks: 10 },
-        { criterion: "Rigorous comparative evaluation across structured dimensions", marks: 10 },
-        { criterion: "Theoretical depth and strategic justification", marks: 12 },
-        { criterion: "Clarity of communication and executive synthesis", marks: 8 }
-      ],
-    },
-    quality: {
-      facts_to_verify: ["Prevailing industry sector compensation and channel margin norms"],
-      illustrative_figures: isHr ? ["750 headcount", "32.8% peak attrition"] : ["₹24 crore turnover", "28% quick commerce take-rate"],
-    },
-  };
+  if (input.department === "marketing") {
+    return generateRichMarketingCasePack(input, profile, numQ, lang, level, maxMarks, marksPerQ);
+  }
+
+  return generateRichSpecializedDomainCasePack(input, profile, numQ, lang, level, maxMarks, marksPerQ);
 }
 
 /**
@@ -1199,8 +889,9 @@ export async function generateCECasePack(
   onProgress?: ProgressCallback
 ): Promise<{ casePack: CECasePack; checks: { valid: boolean; summary: string } }> {
   const profile = getDepartmentProfile(input.department);
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  const isLive = apiKey && apiKey.trim() !== "" && !apiKey.includes("placeholder");
+  const rawApiKey = process.env.ANTHROPIC_API_KEY || "";
+  const apiKey = rawApiKey.replace(/^["']|["']$/g, "").trim();
+  const isLive = apiKey.length > 10 && !apiKey.includes("placeholder");
 
   // ---------------------------------------------------------------------------
   // PASS 1: Case Narrative + Examination Questions
@@ -1223,9 +914,15 @@ export async function generateCECasePack(
 Subject: ${input.subject || profile.units[0].title}
 Topics: ${input.topics?.join(", ") || profile.units[0].topics.slice(0, 2).join(", ")}
 Concepts: ${input.concepts?.join(", ") || "Core analytical concepts"}
+Primary Company / Enterprise: ${input.primaryCompany || "Original Indian Enterprise"}
+Central Dilemma: ${input.centralDilemma || "Strategic growth vs financial/operational risk"}
+Key Protagonist / Decision Maker: ${input.keyDecisionMaker || "Executive Leadership"}
+Stakeholders: ${input.protagonists || "Cross-functional leadership team"}
+Format Basis: ${input.format === "real_signal" ? "Real Signal (empirically grounded)" : "Hypothetical teaching simulation"}
 Level: ${input.level || "MBA / PGDM"}
 Language: English (en)
 Industry: ${input.industry || "Indian Manufacturing / Services"}
+Geography / Market: ${input.geography || "India"}
 Length: ${input.length || "standard"}
 Number of Questions: ${input.numQuestions || 2}
 Source Notes: ${input.sourceNotes || "None"}

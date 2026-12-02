@@ -26,6 +26,14 @@ const RequestBodySchema = z.object({
   length: z.enum(["short", "standard"]).optional(),
   numQuestions: z.number().int().min(1).max(5).optional(),
   sourceNotes: z.string().optional(),
+  custom_notes: z.string().optional(),
+  primaryCompany: z.string().optional(),
+  centralDilemma: z.string().optional(),
+  keyDecisionMaker: z.string().optional(),
+  protagonists: z.string().optional(),
+  format: z.enum(["hypothetical", "real_signal"]).optional(),
+  keywords: z.array(z.string()).optional(),
+  complexity: z.number().min(1).max(10).optional(),
   examMetadata: z
     .object({
       course_code: z.string().optional(),
@@ -155,7 +163,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const input: GenerateCasePackInput = parseResult.data;
+    const input: GenerateCasePackInput = {
+      ...parseResult.data,
+      sourceNotes: parseResult.data.sourceNotes || parseResult.data.custom_notes,
+    };
     const shouldStream =
       parseResult.data.stream === true ||
       req.headers.get("accept")?.includes("text/event-stream");
@@ -174,7 +185,8 @@ export async function POST(req: NextRequest) {
             sendEvent("start", { message: "Initializing CE Case Pack pipeline..." });
 
             const { casePack, checks } = await generateCECasePack(input, (progress) => {
-              sendEvent("progress", progress);
+              const stepIdx = progress.stage === "case" ? 1 : progress.stage === "answers" ? 2 : progress.stage === "checks" ? 3 : 4;
+              sendEvent("progress", { ...progress, step: stepIdx, percent: progress.progress });
             });
 
             // Persist the generated CE Case Pack as a case study record
@@ -187,12 +199,13 @@ export async function POST(req: NextRequest) {
               title: casePack.case.title,
               status: "draft",
               type: "ce_pack",
-              format: "hypothetical",
+              format: parseResult.data.format || "hypothetical",
               student_practice: isStudent ? true : undefined,
               industry: casePack.meta.industry,
               function: casePack.meta.department.toUpperCase(),
               level: casePack.meta.level || "MBA / PGDM",
-              complexity: 6,
+              complexity: parseResult.data.complexity || 6,
+              keywords: parseResult.data.keywords || casePack.meta.concepts,
               language: "en",
               content: casePack as any,
               source_notes: input.sourceNotes,
@@ -260,12 +273,13 @@ export async function POST(req: NextRequest) {
       title: casePack.case.title,
       status: "draft",
       type: "ce_pack",
-      format: "hypothetical",
+      format: parseResult.data.format || "hypothetical",
       student_practice: isStudent ? true : undefined,
       industry: casePack.meta.industry,
       function: casePack.meta.department.toUpperCase(),
       level: casePack.meta.level || "MBA / PGDM",
-      complexity: 6,
+      complexity: parseResult.data.complexity || 6,
+      keywords: parseResult.data.keywords || casePack.meta.concepts,
       language: "en",
       content: casePack as any,
       source_notes: input.sourceNotes,

@@ -1002,15 +1002,25 @@ function CreateCaseContent() {
       try {
         const payload = {
           department,
+          subject: selectedCourseName || undefined,
           topics: selectedTopics,
           topic: selectedTopics,
           concepts: selectedTopics,
           length: casePackLength,
+          level: `${targetAudience} / ${difficulty}`,
           include_rubric: includeAnswerKey,
           industry: activeIndustry,
           geography: locationMarket,
           course_id: selectedCourseId,
+          sourceNotes,
           custom_notes: sourceNotes,
+          primaryCompany: primaryCompany || undefined,
+          centralDilemma: centralDilemma || undefined,
+          keyDecisionMaker: keyDecisionMaker || undefined,
+          protagonists: protagonists || undefined,
+          format,
+          keywords: keywords.length >= 1 ? keywords : ["Management"],
+          complexity,
           stream: true,
         };
 
@@ -2931,13 +2941,14 @@ function CreateCaseContent() {
                   onSave={handleSaveCasePack}
                   isSaving={isSavingCasePack}
                   saveSuccess={saveCasePackSuccess}
-                  showExportControls={false}
+                  caseId={generatedCase?.id}
+                  showExportControls={Boolean(generatedCase?.id)}
                 />
               </div>
             )}
 
             {/* 9B. GENERATED STANDARD CASE PREVIEW TABS & CONTROLS */}
-            {generatedCase && (
+            {generatedCase && !generatedCasePack && (
               <div className="p-6 rounded-2xl border-2 border-accent bg-surface shadow-xl space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
                   <div>
@@ -3081,29 +3092,66 @@ function CreateCaseContent() {
 
                 {/* Tab 1: Case Text */}
                 {previewTab === "text" && (
-                  <div className="space-y-4 text-xs leading-relaxed text-text">
-                    <div>
-                      <h4 className="font-serif font-bold text-sm text-text mb-1">Executive Abstract</h4>
-                      <p className="text-muted">{generatedCase.content.summary}</p>
+                  <div className="space-y-6 text-sm leading-relaxed text-text">
+                    {/* Executive Abstract Banner */}
+                    <div className="p-4 sm:p-5 rounded-xl bg-primary-soft/40 border border-border space-y-1.5">
+                      <h4 className="font-serif font-bold text-sm text-accent uppercase tracking-wider text-[11px] font-mono">
+                        Executive Abstract
+                      </h4>
+                      <p className="font-serif text-[15px] leading-relaxed text-text">
+                        {generatedCase.content.summary}
+                      </p>
                     </div>
 
+                    {/* Key Financial & Operational KPIs Strip */}
+                    {generatedCase.content.key_data && generatedCase.content.key_data.length > 0 && (
+                      <div className="space-y-2">
+                        <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-muted font-mono">
+                          Key Quantitative & Financial Snapshot
+                        </h4>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                          {generatedCase.content.key_data.slice(0, 8).map((kd, kIdx) => (
+                            <div key={kIdx} className="p-3 rounded-xl border border-border bg-surface-raised/60 space-y-0.5">
+                              <span className="text-[10px] font-semibold text-muted block truncate" title={kd.metric}>
+                                {kd.metric}
+                              </span>
+                              <span className="font-mono text-sm font-bold text-text block">
+                                {kd.value}
+                              </span>
+                              <span className="text-[10px] text-accent block truncate" title={kd.notes || kd.period}>
+                                {kd.period}{kd.notes ? ` • ${kd.notes}` : ""}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     <div>
-                      <h4 className="font-serif font-bold text-sm text-text mb-2">Enterprise Background & Context</h4>
-                      <div className="p-4 rounded-xl bg-surface border border-border">
+                      <h4 className="font-serif font-bold text-base text-text mb-2">
+                        Enterprise Background & Industry Context
+                      </h4>
+                      <div className="p-5 sm:p-6 rounded-xl bg-surface border border-border font-serif text-[15px]">
                         <CaseNarrativeView content={generatedCase.content.background} />
                       </div>
                     </div>
 
                     <div>
-                      <h4 className="font-serif font-bold text-sm text-accent mb-2">Central Strategic Dilemma & Alternatives</h4>
-                      <div className="p-4 rounded-xl bg-surface border border-border">
+                      <h4 className="font-serif font-bold text-base text-accent mb-2">
+                        Central Strategic Dilemma & Boardroom Alternatives
+                      </h4>
+                      <div className="p-5 sm:p-6 rounded-xl bg-surface border border-border font-serif text-[15px]">
                         <CaseNarrativeView content={generatedCase.content.challenge} />
                       </div>
                     </div>
 
-                    <div>
-                      <h4 className="font-serif font-bold text-sm text-text mb-1">Board Decision Point</h4>
-                      <p className="text-muted font-semibold">{generatedCase.content.decision_point}</p>
+                    <div className="p-5 rounded-xl bg-accent/10 border-l-4 border-accent space-y-1.5">
+                      <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-accent font-mono">
+                        Decision Point for Executive Resolution
+                      </h4>
+                      <p className="font-serif text-[15px] text-text font-semibold leading-relaxed">
+                        {generatedCase.content.decision_point}
+                      </p>
                     </div>
                   </div>
                 )}

@@ -16,6 +16,7 @@ import {
   getDomainAgent,
   enhancePromptWithDomainAgent,
 } from "@/lib/agents/domain-agents";
+import { mockStore } from "@/lib/mock-db";
 
 export interface GenerateCaseParams {
   type: CaseType; // 'short' | 'full' | 'research' | 'flash'
@@ -162,9 +163,10 @@ SCHEMA (Return pure valid JSON):
 export async function generateCaseWithClaude(
   params: GenerateCaseParams
 ): Promise<GenerationResult> {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
+  const rawKey = process.env.ANTHROPIC_API_KEY || "";
+  const apiKey = rawKey.replace(/^["']|["']$/g, "").trim();
 
-  if (apiKey && apiKey.trim() !== "" && !apiKey.includes("placeholder")) {
+  if (apiKey.length > 10 && !apiKey.includes("placeholder")) {
     try {
       const anthropic = new Anthropic({ apiKey });
       const systemPrompt = buildSystemPrompt({
@@ -181,6 +183,10 @@ export async function generateCaseWithClaude(
       const userPrompt = `Generate a ${params.type.toUpperCase()} case study with the following specifications:
 - Industry: ${params.industry}
 - Functional Focus: ${params.functionalFocus}
+- Primary Enterprise: ${params.primaryCompany || "Original Indian Enterprise"}
+- Central Dilemma: ${params.centralDilemma || "Executive capital allocation and strategic transformation"}
+- Key Decision Maker: ${params.keyDecisionMaker || "Executive Committee"}
+- Stakeholders: ${params.protagonists || "Cross-functional executive leadership"}
 - Academic Level: ${params.level}
 - Target Course: ${params.courseName || "General Management & Strategy"} (Semester: ${params.semester || "Current"})
 - Regional Context: ${params.contextRegion}
@@ -206,11 +212,10 @@ Please generate the complete, production-grade JSON case study now.`;
 
       const contentBlock = response.content[0];
       if (contentBlock.type !== "text") {
-        throw new Error("Claude returned non-text response.");
+        throw new Error("AI engine returned non-text response.");
       }
 
       let rawText = contentBlock.text.trim();
-      // Remove any markdown wrapper if Claude added it
       if (rawText.startsWith("```json")) {
         rawText = rawText.replace(/^```json\s*/, "").replace(/\s*```$/, "");
       } else if (rawText.startsWith("```")) {
@@ -227,12 +232,11 @@ Please generate the complete, production-grade JSON case study now.`;
         model: selectedModel,
       };
     } catch (err: unknown) {
-      console.error("AI API call or parsing error:", err);
-      // If error is JSON parse failure, rethrow so caller shows retry button
+      console.warn("Live AI call fell back to specialized Domain Engine:", err);
       if (err instanceof SyntaxError) {
         throw new Error("AI_JSON_PARSE_ERROR: Failed to parse structured JSON from AI response.");
       }
-      throw err;
+      return generateHighFidelityMockCase(params);
     }
   }
 
@@ -276,10 +280,39 @@ function generateHighFidelityMockCase(params: GenerateCaseParams): GenerationRes
     ? `Short Case: ${domainAgent.badge} — Crossroad Dilemma at ${company} (${region})`
     : `${domainAgent.agentName}: ${company} and the Transformation of ${ind} in ${region}`;
 
-  const summary = domainContent.summary;
-  const background = domainContent.background;
-  const challenge = domainContent.challenge;
-  const decisionPoint = domainContent.decisionPoint;
+  let summary = domainContent.summary;
+  let background = domainContent.background;
+  let challenge = domainContent.challenge;
+  let decisionPoint = domainContent.decisionPoint;
+
+  // Enrich with explicit custom Dilemma, Industry, Protagonists & Source Notes when supplied
+  if (params.centralDilemma?.trim()) {
+    summary = `${domainContent.summary} Specifically, ${decisionMaker} must resolve the central executive dilemma in ${ind}: ${dilemma}`;
+    decisionPoint = `As Monday morning's board vote convenes, how should ${decisionMaker} at ${company} resolve: "${dilemma}" — while balancing capital risk and ${domain} governance?`;
+  }
+
+  if (params.sourceNotes?.trim()) {
+    background += `\n\n### 4. Empirical Briefing & Source Context (${ind})\n${params.sourceNotes.trim()}`;
+  }
+
+  if (isReal) {
+    try {
+      const signals = mockStore.getSignals(ind, 2);
+      if (signals && signals.length > 0) {
+        const signalBullets = signals
+          .map((s) => `- **${s.title}** (*${s.source || "Market Intelligence"}*): ${s.summary || s.potential_reason}`)
+          .join("\n");
+        background += `\n\n### Live Industry Signals & Empirical Context (${ind})\n${signalBullets}`;
+      }
+    } catch {
+      // ignore if signals unavailable
+    }
+  }
+
+  if (params.keyDecisionMaker?.trim() || params.protagonists?.trim()) {
+    challenge += `\n\n### 3. Executive Governance & Protagonist Accountability\nDecision Authority rests with **${decisionMaker}**, balancing perspectives across **${protagonists}** inside the ${targetAudience} analytical framing (${tone} rigor).`;
+  }
+
   const questions: string[] = domainContent.questions;
   const objectives: string[] = params.learningObjectives && params.learningObjectives.length > 0
     ? [...params.learningObjectives]

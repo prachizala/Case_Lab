@@ -25,7 +25,43 @@ import {
   Star,
   Send,
   ThumbsUp,
+  Quote,
+  Building2,
+  MapPin,
+  Clock,
+  ArrowRight,
 } from "lucide-react";
+
+function renderFormattedParagraph(raw: string) {
+  const text = raw.trim();
+  // Style stakeholder quotes (> "...") as executive callouts
+  if (text.startsWith("> ")) {
+    const cleanQuote = text.replace(/^>\s+/, "").replace(/^"|"$/g, "");
+    return (
+      <div className="my-3 p-4 rounded-xl bg-primary-soft/45 border-l-4 border-accent text-text font-serif text-[14.5px] italic leading-relaxed flex items-start gap-3 shadow-2xs">
+        <Quote className="w-4 h-4 text-accent shrink-0 mt-1" />
+        <span className="flex-1">{cleanQuote}</span>
+      </div>
+    );
+  }
+
+  // Emphasize structured prefixes like "Plan A (...):" or "Option 1 (...):" or "Alternative A (...):"
+  const leadMatch = text.match(/^((?:Plan|Option|Alternative|Intervention|Path|Architecture|Track|Phase|Curricular Integration|Field Briefing|Market Intelligence)\s*[^:]{0,65}:)\s*(.*)$/);
+  if (leadMatch) {
+    return (
+      <p className="text-justify font-serif text-[15px] leading-relaxed p-3 rounded-lg bg-surface-raised/60 border border-border/60">
+        <strong className="font-semibold text-accent">{leadMatch[1]}</strong>{" "}
+        <span className="text-text">{leadMatch[2]}</span>
+      </p>
+    );
+  }
+
+  return (
+    <p className="text-justify font-serif text-[15px] leading-relaxed text-text">
+      {text}
+    </p>
+  );
+}
 
 export interface CECasePackViewProps {
   casePack: CECasePack;
@@ -328,32 +364,94 @@ export function CECasePackView({
       {/* ===================================================================== */}
       {activeTab === "case" && (
         <div className="space-y-6">
-          <div className="p-8 rounded-2xl border border-border bg-surface shadow-sm space-y-6 max-w-4xl mx-auto">
-            <div className="border-b border-border pb-4">
-              <span className="text-xs uppercase font-mono text-muted tracking-widest block mb-1">
-                TEACHING CASE STUDY • {casePack.case.word_count || 1200} WORDS
-              </span>
-              <h2 className="font-serif text-2xl font-bold text-text">
+          <div className="p-6 sm:p-8 rounded-2xl border border-border bg-surface shadow-sm space-y-6 w-full">
+            <div className="border-b border-border pb-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] uppercase font-mono text-muted tracking-widest">
+                  TEACHING CASE STUDY • {casePack.case.word_count || 1150} WORDS • ~{Math.max(3, Math.round((casePack.case.word_count || 1150) / 180))} MIN READ
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-accent">
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>{casePack.meta.department.toUpperCase()} CASE DOSSIER</span>
+                </span>
+              </div>
+
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-text leading-snug">
                 {casePack.case.title}
               </h2>
+
+              {/* Executive Dossier Context Strip */}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-muted">
+                {casePack.meta.industry && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Building2 className="w-3.5 h-3.5 text-accent" />
+                    <strong className="text-text font-medium">{casePack.meta.industry}</strong>
+                  </span>
+                )}
+                {casePack.meta.geography && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-accent" />
+                    <span>{casePack.meta.geography}</span>
+                  </span>
+                )}
+                {casePack.meta.subject && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <BookOpen className="w-3.5 h-3.5 text-accent" />
+                    <span>{casePack.meta.subject}</span>
+                  </span>
+                )}
+              </div>
             </div>
+
+            {/* AUTO-EXTRACTED KEY QUANTITATIVE SNAPSHOT STRIP */}
+            {casePack.case.data_tables?.[0]?.rows && casePack.case.data_tables[0].rows.length >= 3 && (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {casePack.case.data_tables[0].rows.slice(0, 4).map((row, idx) => {
+                  const metricLabel = String(row[0] ?? "");
+                  const metricVal = String(row[row.length - 1] ?? row[1] ?? "");
+                  const metricSub = row.length > 2 ? `${casePack.case.data_tables[0].columns[row.length - 1]}: ${row[1]}` : casePack.case.data_tables[0].columns[1] || "";
+                  return (
+                    <div
+                      key={idx}
+                      className="p-3.5 rounded-xl border border-border bg-primary-soft/30 space-y-1"
+                    >
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-muted block truncate" title={metricLabel}>
+                        {metricLabel}
+                      </span>
+                      <span className="font-mono text-sm font-bold text-text block truncate" title={metricVal}>
+                        {metricVal}
+                      </span>
+                      <span className="text-[10px] text-accent block truncate" title={metricSub}>
+                        {metricSub}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
 
             {/* SECTIONS */}
             <div className="space-y-6 text-sm leading-relaxed text-text">
               {casePack.case.sections.map((sec, sIdx) => (
                 <section key={sIdx} className="space-y-3">
-                  <h3 className="font-serif font-bold text-base text-accent border-b border-border/50 pb-1">
-                    {sec.heading}
-                  </h3>
+                  <div className="flex items-center gap-2 border-b border-border/50 pb-1.5">
+                    <span className="w-1 h-5 bg-accent rounded-full shrink-0" />
+                    <h3 className="font-serif font-bold text-base sm:text-lg text-text">
+                      {sec.heading}
+                    </h3>
+                  </div>
                   {sec.paragraphs.map((p, pIdx) => (
-                    <p key={pIdx} className="text-justify font-serif text-[15px] leading-relaxed">
-                      {p}
-                    </p>
+                    <React.Fragment key={pIdx}>
+                      {renderFormattedParagraph(p)}
+                    </React.Fragment>
                   ))}
                   {sec.bullets && sec.bullets.length > 0 && (
-                    <ul className="list-disc pl-5 space-y-1.5 text-[14px]">
+                    <ul className="space-y-2 pl-2 sm:pl-4 pt-1 text-[14.5px] font-serif">
                       {sec.bullets.map((b, bIdx) => (
-                        <li key={bIdx}>{b}</li>
+                        <li key={bIdx} className="flex items-start gap-2.5 text-text">
+                          <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0" />
+                          <span className="flex-1 leading-relaxed">{b}</span>
+                        </li>
                       ))}
                     </ul>
                   )}
@@ -362,16 +460,21 @@ export function CECasePackView({
 
               {/* DATA TABLES / EXHIBITS */}
               {casePack.case.data_tables && casePack.case.data_tables.length > 0 && (
-                <div className="space-y-6 pt-4 border-t border-border">
-                  <h3 className="font-serif font-bold text-base text-text">
-                    Case Exhibits & Quantitative Data
-                  </h3>
+                <div className="space-y-6 pt-5 border-t border-border">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-serif font-bold text-base sm:text-lg text-text">
+                      Case Exhibits & Quantitative Data ({casePack.case.data_tables.length})
+                    </h3>
+                    <span className="text-[11px] font-mono text-muted">
+                      Audited / Pedagogical Figures
+                    </span>
+                  </div>
                   {casePack.case.data_tables.map((table, tIdx) => (
                     <div
                       key={tIdx}
-                      className="rounded-xl border border-border bg-primary-soft/30 overflow-hidden shadow-sm"
+                      className="rounded-xl border border-border bg-surface overflow-hidden shadow-xs"
                     >
-                      <div className="p-3 bg-primary-soft border-b border-border font-serif font-bold text-xs text-text">
+                      <div className="p-3.5 bg-primary-soft border-b border-border font-serif font-bold text-xs sm:text-sm text-text">
                         {table.title}
                       </div>
                       <div className="overflow-x-auto">
@@ -387,9 +490,21 @@ export function CECasePackView({
                           </thead>
                           <tbody className="divide-y divide-border">
                             {table.rows.map((row, rIdx) => (
-                              <tr key={rIdx} className="hover:bg-primary-soft/40 transition-colors">
+                              <tr
+                                key={rIdx}
+                                className={`hover:bg-primary-soft/35 transition-colors ${
+                                  rIdx % 2 === 1 ? "bg-surface-raised/35" : "bg-surface"
+                                }`}
+                              >
                                 {row.map((cell, cIdx) => (
-                                  <td key={cIdx} className="p-3 font-mono text-muted text-[13px]">
+                                  <td
+                                    key={cIdx}
+                                    className={`p-3 text-[13px] ${
+                                      cIdx === 0
+                                        ? "font-semibold text-text"
+                                        : "font-mono text-text/90"
+                                    }`}
+                                  >
                                     {cell}
                                   </td>
                                 ))}
@@ -402,6 +517,21 @@ export function CECasePackView({
                   ))}
                 </div>
               )}
+
+              {/* BOTTOM FLOW ACTION BAR */}
+              <div className="pt-4 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <span className="text-xs text-muted">
+                  Ready to dissect this case using the structured financial & strategic exhibits?
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("questions")}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent hover:bg-accent-hover text-accent-text text-xs font-bold shadow-xs transition-all cursor-pointer"
+                >
+                  <span>Proceed to Analysis Questions ({casePack.questions.length})</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
