@@ -324,15 +324,96 @@ function CreateCaseContent() {
   const [selectedCompanyId, setSelectedCompanyId] = useState<string>("tata-motors-ev");
   const [isCustomCompany, setIsCustomCompany] = useState<boolean>(false);
   const [companyPresetNotice, setCompanyPresetNotice] = useState<string | null>(null);
+  const [customCompanyDraft, setCustomCompanyDraft] = useState<string>("");
+  const [customCompanies, setCustomCompanies] = useState<CaseCompanyPreset[]>([]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("sbs_custom_companies");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) setCustomCompanies(parsed);
+      }
+    } catch {}
+  }, []);
+
+  const allCompanies = useMemo(() => [...customCompanies, ...TOP_CASE_COMPANIES], [customCompanies]);
 
   const groupedCompanies = useMemo(() => {
     const groups: Record<string, CaseCompanyPreset[]> = {};
-    TOP_CASE_COMPANIES.forEach((item) => {
+    allCompanies.forEach((item) => {
       if (!groups[item.category]) groups[item.category] = [];
       groups[item.category].push(item);
     });
     return groups;
-  }, []);
+  }, [allCompanies]);
+
+  const handleAddCustomCompany = (rawName?: string) => {
+    const name = (typeof rawName === "string" ? rawName : customCompanyDraft).trim();
+    if (!name) return;
+
+    const existing = customCompanies.find((c) => c.name.toLowerCase() === name.toLowerCase());
+    if (existing) {
+      setSelectedCompanyId(existing.id);
+      setPrimaryCompany(existing.name);
+      setIsCustomCompany(true);
+      setCustomCompanyDraft("");
+      setCompanyPresetNotice(`Selected your custom company: ${existing.name}`);
+      setTimeout(() => setCompanyPresetNotice(null), 3500);
+      return;
+    }
+
+    const newEntry: CaseCompanyPreset = {
+      id: `custom-${Date.now()}`,
+      name,
+      category: "My Custom Companies",
+      badge: "Custom",
+      industry: customIndustry.trim() || industry || "General Business",
+      functionalFocus: functionalFocus || "Strategic Management",
+      domain: (domain as CaseCompanyPreset["domain"]) || "Strategy",
+      location: locationMarket || "India",
+      dilemma: centralDilemma || `Strategic growth and operational transformation dilemma at ${name}.`,
+      decisionMaker: keyDecisionMaker || "Managing Director & Executive Board",
+      protagonists: protagonists || "Chief Executive Officer, Chief Financial Officer, Operations Head",
+    };
+
+    const nextList = [newEntry, ...customCompanies];
+    setCustomCompanies(nextList);
+    try {
+      localStorage.setItem("sbs_custom_companies", JSON.stringify(nextList));
+    } catch {}
+
+    setSelectedCompanyId(newEntry.id);
+    setPrimaryCompany(name);
+    setIsCustomCompany(true);
+    setCustomCompanyDraft("");
+    setCompanyPresetNotice(`Added & selected "${name}" in your company list!`);
+    setTimeout(() => setCompanyPresetNotice(null), 4000);
+  };
+
+  const handleRemoveCustomCompany = (idToRemove: string) => {
+    const nextList = customCompanies.filter((c) => c.id !== idToRemove);
+    setCustomCompanies(nextList);
+    try {
+      localStorage.setItem("sbs_custom_companies", JSON.stringify(nextList));
+    } catch {}
+    if (selectedCompanyId === idToRemove) {
+      setSelectedCompanyId("custom");
+    }
+  };
+
+  const handleStartFreshCustomCompany = () => {
+    setIsCustomCompany(true);
+    setSelectedCompanyId("custom");
+    setPrimaryCompany("");
+    setLocationMarket("");
+    setCentralDilemma("");
+    setKeyDecisionMaker("");
+    setProtagonists("");
+    setCustomCompanyDraft("");
+    setCompanyPresetNotice("Blank custom mode active — type your own company details below.");
+    setTimeout(() => setCompanyPresetNotice(null), 3500);
+  };
 
   const handleCompanySelect = (companyId: string) => {
     setSelectedCompanyId(companyId);
@@ -341,21 +422,29 @@ function CreateCaseContent() {
       setCompanyPresetNotice(null);
       return;
     }
-    setIsCustomCompany(false);
-    const preset = TOP_CASE_COMPANIES.find((c) => c.id === companyId);
+    const isUserCustom = customCompanies.some((c) => c.id === companyId);
+    setIsCustomCompany(isUserCustom);
+    const preset = allCompanies.find((c) => c.id === companyId);
     if (preset) {
       setPrimaryCompany(preset.name);
       setLocationMarket(preset.location);
       setCentralDilemma(preset.dilemma);
       setKeyDecisionMaker(preset.decisionMaker);
       setProtagonists(preset.protagonists);
-      if (preset.industry) setIndustry(preset.industry);
+      if (preset.industry) {
+        setIndustry(preset.industry);
+        setCustomIndustry("");
+      }
       if (preset.functionalFocus) setFunctionalFocus(preset.functionalFocus);
       if (preset.domain) setDomain(preset.domain);
       if (preset.learningObjectives && preset.learningObjectives.length > 0) {
         setLearningObjectives([...preset.learningObjectives]);
       }
-      setCompanyPresetNotice(`✨ Auto-filled real-world MBA case blueprint for ${preset.name}`);
+      setCompanyPresetNotice(
+        isUserCustom
+          ? `Loaded your custom company: ${preset.name}`
+          : `Auto-filled case blueprint for ${preset.name} (you can still customize everything)`
+      );
       setTimeout(() => setCompanyPresetNotice(null), 4000);
     }
   };
@@ -2218,47 +2307,130 @@ function CreateCaseContent() {
                 </div>
               </div>
 
-              {/* Top Case Study Companies Dropdown & Quick Selector */}
-              <div className="p-3.5 rounded-2xl bg-surface border border-border shadow-xs space-y-3">
+              {/* Target Company / Enterprise Subject (Custom Entry + Optional Market List) */}
+              <div className="p-4 rounded-2xl bg-surface border border-border shadow-xs space-y-3.5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Building className="w-4 h-4 text-accent" />
                     <label className="text-xs font-bold text-text">
-                      Select Target Company (Top Market Case Subjects)
+                      Target Company / Enterprise Subject
                     </label>
                   </div>
-                  <span className="text-[10px] text-muted">
-                    Choose from 18+ real-world market leaders or enter custom
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={handleStartFreshCustomCompany}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer ${
+                        isCustomCompany
+                          ? "bg-accent text-accent-text border-accent shadow-xs"
+                          : "bg-surface-raised border-border text-text hover:border-accent"
+                      }`}
+                    >
+                      ✏️ Write My Own (Blank)
+                    </button>
+                  </div>
                 </div>
 
-                {/* Categorized Dropdown Selector */}
-                <div className="relative">
-                  <select
-                    value={isCustomCompany ? "custom" : selectedCompanyId}
-                    onChange={(e) => handleCompanySelect(e.target.value)}
-                    className="w-full text-xs font-semibold p-2.5 rounded-xl bg-surface-raised border border-border text-text focus:outline-none focus:ring-2 focus:ring-accent cursor-pointer"
-                  >
-                    <option value="" disabled>-- Select a top market enterprise --</option>
-                    {Object.entries(groupedCompanies).map(([category, companies]) => (
-                      <optgroup key={category} label={category}>
-                        {companies.map((comp) => (
-                          <option key={comp.id} value={comp.id}>
-                            {comp.name} {comp.badge ? `(${comp.badge})` : ""} — {comp.industry}
-                          </option>
-                        ))}
-                      </optgroup>
-                    ))}
-                    <optgroup label="Custom / Free-form">
-                      <option value="custom">✏️ Custom Enterprise (Enter manually below)</option>
-                    </optgroup>
-                  </select>
+                {/* Add Your Own Custom Company Directly to the List */}
+                <div className="p-2.5 rounded-xl bg-primary-soft/35 border border-border/80 space-y-2">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="font-semibold text-text">
+                      Add Your Own Company (Not limited to preset list):
+                    </span>
+                    <span className="text-[10px] text-muted">Saved automatically for reuse</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={customCompanyDraft}
+                      onChange={(e) => setCustomCompanyDraft(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          handleAddCustomCompany();
+                        }
+                      }}
+                      placeholder="Type any company name (e.g. Reliance Jio, BlueDart, Zudio, My Startup)..."
+                      className="flex-1 text-xs p-2.5 rounded-xl bg-surface border border-border text-text placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleAddCustomCompany()}
+                      disabled={!customCompanyDraft.trim()}
+                      className="px-3.5 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-accent-text text-xs font-bold flex items-center gap-1.5 shrink-0 disabled:opacity-40 transition-all cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Add & Use</span>
+                    </button>
+                  </div>
+
+                  {/* User's Saved Custom Companies */}
+                  {customCompanies.length > 0 && (
+                    <div className="flex items-center gap-1.5 flex-wrap pt-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-accent mr-1">
+                        My Companies:
+                      </span>
+                      {customCompanies.map((cc) => (
+                        <span
+                          key={cc.id}
+                          className={`inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg border transition-all ${
+                            selectedCompanyId === cc.id || primaryCompany === cc.name
+                              ? "bg-accent text-accent-text border-accent font-bold shadow-2xs"
+                              : "bg-surface border-border text-text hover:border-accent"
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => handleCompanySelect(cc.id)}
+                            className="cursor-pointer"
+                          >
+                            {cc.name}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveCustomCompany(cc.id)}
+                            className="opacity-70 hover:opacity-100 ml-0.5 cursor-pointer"
+                            title="Remove custom company"
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
-                {/* Quick Trending Chips */}
+                {/* Optional Preset Picker Dropdown */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[10px] text-muted">
+                    <span className="font-semibold uppercase tracking-wider">
+                      Or Optionally Load a Saved / Market Blueprint:
+                    </span>
+                  </div>
+                  <div className="relative">
+                    <select
+                      value={isCustomCompany && !customCompanies.some((c) => c.id === selectedCompanyId) ? "custom" : selectedCompanyId}
+                      onChange={(e) => handleCompanySelect(e.target.value)}
+                      className="w-full text-xs font-semibold p-2.5 rounded-xl bg-surface-raised border border-border text-text focus:outline-none focus:ring-2 focus:ring-accent cursor-pointer"
+                    >
+                      <option value="custom">✏️ Custom Company (Use my own typed company below)</option>
+                      {Object.entries(groupedCompanies).map(([category, companies]) => (
+                        <optgroup key={category} label={category}>
+                          {companies.map((comp) => (
+                            <option key={comp.id} value={comp.id}>
+                              {comp.name} {comp.badge ? `(${comp.badge})` : ""} — {comp.industry}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Quick Suggestions */}
                 <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-muted mr-1">
-                    Trending:
+                    Quick Fill:
                   </span>
                   {[
                     { id: "tata-motors-ev", label: "⚡ Tata Motors EV" },
@@ -2273,7 +2445,7 @@ function CreateCaseContent() {
                       key={chip.id}
                       type="button"
                       onClick={() => handleCompanySelect(chip.id)}
-                      className={`text-[11px] px-2.5 py-1 rounded-lg border transition-all ${
+                      className={`text-[11px] px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
                         selectedCompanyId === chip.id && !isCustomCompany
                           ? "bg-accent text-white border-accent font-bold shadow-2xs"
                           : "bg-surface-raised border-border text-text hover:border-accent hover:text-accent font-medium"
@@ -2284,7 +2456,7 @@ function CreateCaseContent() {
                   ))}
                 </div>
 
-                {/* Feedback Toast Banner when a preset is selected */}
+                {/* Feedback Toast Banner when a preset or custom company is selected */}
                 {companyPresetNotice && (
                   <div className="p-2.5 rounded-xl bg-accent/15 border border-accent/30 text-accent text-xs font-semibold flex items-center gap-2 animate-fadeIn">
                     <Sparkles className="w-4 h-4 text-accent shrink-0" />
@@ -2292,13 +2464,23 @@ function CreateCaseContent() {
                   </div>
                 )}
 
-                {/* Editable Company Name & Location Fields */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-border/40">
+                {/* Editable Company Name, Industry & Location Fields */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-border/40">
                   <div>
                     <label className="text-[11px] font-semibold text-muted mb-1 flex items-center justify-between">
                       <span>Enterprise Name (Editable)</span>
-                      {format === "real_signal" && (
-                        <span className="text-[10px] text-accent font-medium">Real entity active</span>
+                      {primaryCompany && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPrimaryCompany("");
+                            setIsCustomCompany(true);
+                            setSelectedCompanyId("custom");
+                          }}
+                          className="text-[10px] text-muted hover:text-danger underline cursor-pointer"
+                        >
+                          Clear
+                        </button>
                       )}
                     </label>
                     <input
@@ -2307,8 +2489,25 @@ function CreateCaseContent() {
                       onChange={(e) => {
                         setPrimaryCompany(e.target.value);
                         setIsCustomCompany(true);
+                        setSelectedCompanyId("custom");
                       }}
-                      placeholder="e.g. Tata Motors Passenger Vehicles Ltd"
+                      placeholder="Enter any company name..."
+                      className="w-full text-xs p-2.5 rounded-xl bg-surface border border-border text-text focus:outline-none focus:ring-1 focus:ring-accent"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-semibold text-muted mb-1 block">
+                      Industry / Sector (Editable)
+                    </label>
+                    <input
+                      type="text"
+                      value={customIndustry || industry}
+                      onChange={(e) => {
+                        setCustomIndustry(e.target.value);
+                        setIndustry(e.target.value);
+                      }}
+                      placeholder="e.g. Retail, Fintech, Pharma, SaaS..."
                       className="w-full text-xs p-2.5 rounded-xl bg-surface border border-border text-text focus:outline-none focus:ring-1 focus:ring-accent"
                     />
                   </div>
@@ -2321,7 +2520,7 @@ function CreateCaseContent() {
                       type="text"
                       value={locationMarket}
                       onChange={(e) => setLocationMarket(e.target.value)}
-                      placeholder="e.g. Ahmedabad & Surat, Gujarat / Pan-India"
+                      placeholder="e.g. Ahmedabad, Gujarat / India"
                       className="w-full text-xs p-2.5 rounded-xl bg-surface border border-border text-text focus:outline-none focus:ring-1 focus:ring-accent"
                     />
                   </div>
