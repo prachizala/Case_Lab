@@ -177,6 +177,7 @@ export interface CaseContent {
   decision_point: string;
   discussion_questions: string[]; // typically 3 to 5
   teaching_note?: TeachingNote;
+  student_session_flow?: Array<{ phase: string; duration_minutes: number; activity: string }>;
   exhibits?: CaseExhibit[];
   primary_company?: string;
   location_market?: string;

@@ -2,6 +2,9 @@
 const nextConfig = {
   reactStrictMode: true,
   devIndicators: false,
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
   // Server-side PDF and DOCX text extraction
   serverExternalPackages: ["pdf-parse", "mammoth"],
   async headers() {

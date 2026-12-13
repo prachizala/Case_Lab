@@ -1708,7 +1708,7 @@ ${content.teaching_note.frameworks.map((f) => `#### ${f.name}\n- **Application:*
                   7. Practitioner Reflections
                 </a>
               )}
-              {content.teaching_note && (
+              {(content.teaching_note || content.student_session_flow) && (
                 <a
                   href="#teaching-note"
                   className="block px-2.5 py-1.5 rounded-lg font-medium text-accent hover:bg-primary-soft transition-colors"
@@ -2230,7 +2230,7 @@ ${content.teaching_note.frameworks.map((f) => `#### ${f.name}\n- **Application:*
         )}
 
         {/* 7. TEACHING NOTE & CLASSROOM FLOW */}
-        {content.teaching_note && (
+        {(content.teaching_note || content.student_session_flow) && (
           <section id="teaching-note" className="p-6 md:p-8 rounded-2xl border border-border bg-surface shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
               <div className="flex items-center gap-2">
@@ -2278,19 +2278,21 @@ ${content.teaching_note.frameworks.map((f) => `#### ${f.name}\n- **Application:*
             </div>
 
             {/* Pedagogical Objectives */}
-            <div className="space-y-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-text">
-                Pedagogical Learning Objectives
-              </h3>
-              <ul className="space-y-1.5 text-xs text-text">
-                {content.teaching_note.objectives.map((obj, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                    <span>{obj}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {content.teaching_note?.objectives && content.teaching_note.objectives.length > 0 && (
+              <div className="space-y-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-text">
+                  Pedagogical Learning Objectives
+                </h3>
+                <ul className="space-y-1.5 text-xs text-text">
+                  {content.teaching_note.objectives.map((obj, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+                      <span>{obj}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* Recommended Class Flow */}
             <div className="space-y-3">
@@ -2305,7 +2307,7 @@ ${content.teaching_note.frameworks.map((f) => `#### ${f.name}\n- **Application:*
                 </span>
               </div>
               <div className="space-y-3">
-                {content.teaching_note.class_flow.map((flow, i) => {
+                {(content.teaching_note?.class_flow || content.student_session_flow || []).map((flow, i) => {
                   const expectedAns = getFlowExpectedResponse(flow);
                   const isFacultyView = !isStudent && dossierPerspective === "faculty";
                   return (
@@ -2349,29 +2351,31 @@ ${content.teaching_note.frameworks.map((f) => `#### ${f.name}\n- **Application:*
             </div>
 
             {/* Theoretical Frameworks */}
-            <div className="space-y-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-text">
-                Theoretical Frameworks Applied
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                {content.teaching_note.frameworks.map((fw, i) => (
-                  <div
-                    key={i}
-                    className="p-4 rounded-xl border border-border bg-surface space-y-2"
-                  >
-                    <h4 className="font-serif font-bold text-sm text-accent">
-                      {fw.name}
-                    </h4>
-                    <p className="text-[11px] text-muted">
-                      <strong>Application:</strong> {fw.application}
-                    </p>
-                    <p className="text-[11px] text-text font-semibold border-t border-border pt-1.5">
-                      Key Takeaway: {fw.key_takeaway}
-                    </p>
-                  </div>
-                ))}
+            {content.teaching_note?.frameworks && content.teaching_note.frameworks.length > 0 && (
+              <div className="space-y-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-text">
+                  Theoretical Frameworks Applied
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {content.teaching_note.frameworks.map((fw, i) => (
+                    <div
+                      key={i}
+                      className="p-4 rounded-xl border border-border bg-surface space-y-2"
+                    >
+                      <h4 className="font-serif font-bold text-sm text-accent">
+                        {fw.name}
+                      </h4>
+                      <p className="text-[11px] text-muted">
+                        <strong>Application:</strong> {fw.application}
+                      </p>
+                      <p className="text-[11px] text-text font-semibold border-t border-border pt-1.5">
+                        Key Takeaway: {fw.key_takeaway}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </section>
         )}
 

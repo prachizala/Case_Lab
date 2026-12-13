@@ -125,15 +125,16 @@ export function sanitizeCaseStudyForStudent(caseStudy: CaseStudy): CaseStudy {
   if (sanitized.content) {
     const content = { ...sanitized.content } as any;
     if (content.teaching_note) {
-      // Retain student-facing classroom session flow without faculty model answers
-      content.teaching_note = {
-        objectives: content.teaching_note.objectives || [],
-        class_flow: (content.teaching_note.class_flow || []).map((f: any) => {
-          const { expected_response, model_answer, answer, solution, ...studentFlow } = f;
-          return studentFlow;
-        }),
-        frameworks: content.teaching_note.frameworks || [],
-      };
+      // Retain only student-facing classroom session schedule in a separate safe field
+      // and strictly strip content.teaching_note so students never receive faculty notes
+      const safeFlow = (content.teaching_note.class_flow || []).map((f: any) => {
+        const { expected_response, model_answer, answer, solution, ...studentFlow } = f;
+        return studentFlow;
+      });
+      if (safeFlow.length > 0) {
+        content.student_session_flow = safeFlow;
+      }
+      delete content.teaching_note;
     }
     if (content.teaching_notes) {
       delete content.teaching_notes;

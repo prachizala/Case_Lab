@@ -550,11 +550,16 @@ function CreateCaseContent() {
       .then((r) => r.json())
       .then((res) => {
         if (res.success && res.data) {
+          const loadedCourses = res.data.courses || [];
           setDepartmentsList(res.data.departments || []);
-          setCoursesList(res.data.courses || []);
+          setCoursesList(loadedCourses);
+          setCourses(loadedCourses);
           setCategoriesList(res.data.categories || []);
           if (res.data.departments?.length > 0) {
             setSelectedDepartmentId((prev) => prev || res.data.departments[0].id);
+          }
+          if (loadedCourses.length > 0) {
+            setSelectedCourseId((prev) => prev || loadedCourses[0].id);
           }
           if (res.data.categories?.length > 0) {
             setSelectedCategoryId((prev) => prev || res.data.categories[0].id);
@@ -720,27 +725,16 @@ function CreateCaseContent() {
     setTimeout(() => setExportedSuccess(false), 3000);
   };
 
-  // Fetch available courses and budget in parallel
+  // Fetch active budget in parallel (courses already loaded via /api/lookup)
   useEffect(() => {
-    Promise.all([
-      fetch("/api/admin")
-        .then((res) => res.json())
-        .catch((err) => {
-          console.error("Error loading courses:", err);
-          return {};
-        }),
-      fetch("/api/admin/budget")
-        .then((r) => r.json())
-        .catch(() => null),
-    ]).then(([adminData, budgetData]) => {
-      if (adminData?.courses && adminData.courses.length > 0) {
-        setCourses(adminData.courses);
-        setSelectedCourseId(adminData.courses[0].id);
-      }
-      if (budgetData?.budget) {
-        setBudgetInfo(budgetData.budget);
-      }
-    });
+    fetch("/api/admin/budget")
+      .then((r) => r.json())
+      .then((budgetData) => {
+        if (budgetData?.budget) {
+          setBudgetInfo(budgetData.budget);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   // Fetch trending signals for quick source select
@@ -3206,7 +3200,14 @@ function CreateCaseContent() {
                     {[
                       { id: "text", label: "Case Text" },
                       { id: "exhibits", label: `Exhibits (${generatedCase.content.exhibits?.length || 0})` },
-                      ...(generatedCase.content.teaching_note ? [{ id: "teaching_note", label: "Teaching Note" }] : []),
+                      ...(generatedCase.content.teaching_note || generatedCase.content.student_session_flow
+                        ? [
+                            {
+                              id: "teaching_note",
+                              label: generatedCase.content.teaching_note ? "Teaching Note" : "Classroom Plan",
+                            },
+                          ]
+                        : []),
                       { id: "questions", label: `Discussion Questions (${generatedCase.content.discussion_questions?.length || 0})` },
                     ].map((tab) => (
                       <button
@@ -3402,8 +3403,8 @@ function CreateCaseContent() {
                   </div>
                 )}
 
-                {/* Tab 3: Teaching Note */}
-                {previewTab === "teaching_note" && generatedCase.content.teaching_note && (
+                {/* Tab 3: Teaching Note / Classroom Plan */}
+                {previewTab === "teaching_note" && (generatedCase.content.teaching_note || generatedCase.content.student_session_flow) && (
                   <div className="space-y-4 text-xs">
                     <div>
                       {(() => {
@@ -3455,7 +3456,7 @@ function CreateCaseContent() {
                               )}
                             </div>
                             <div className="space-y-3">
-                              {generatedCase.content.teaching_note.class_flow.map((flow, i) => {
+                              {(generatedCase.content.teaching_note?.class_flow || generatedCase.content.student_session_flow || []).map((flow, i) => {
                                 const expectedAns = getFlowExpectedResponse(flow);
                                 return (
                                   <div key={i} className="p-4 rounded-xl bg-primary-soft/40 border border-border space-y-2">
@@ -3497,20 +3498,22 @@ function CreateCaseContent() {
                       })()}
                     </div>
 
-                    <div>
-                      <h4 className="font-serif font-bold text-sm text-text mb-2">Theoretical Frameworks</h4>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {generatedCase.content.teaching_note.frameworks.map((fw, i) => (
-                          <div key={i} className="p-3 rounded-xl border border-border bg-surface">
-                            <span className="font-bold text-text block">{fw.name}</span>
-                            <span className="text-[11px] text-muted block mt-1">Application: {fw.application}</span>
-                            <span className="text-[10px] font-semibold text-accent block mt-1.5">
-                              Key Insight: {fw.key_takeaway}
-                            </span>
-                          </div>
-                        ))}
+                    {generatedCase.content.teaching_note?.frameworks && generatedCase.content.teaching_note.frameworks.length > 0 && (
+                      <div>
+                        <h4 className="font-serif font-bold text-sm text-text mb-2">Theoretical Frameworks</h4>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          {generatedCase.content.teaching_note.frameworks.map((fw, i) => (
+                            <div key={i} className="p-3 rounded-xl border border-border bg-surface">
+                              <span className="font-bold text-text block">{fw.name}</span>
+                              <span className="text-[11px] text-muted block mt-1">Application: {fw.application}</span>
+                              <span className="text-[10px] font-semibold text-accent block mt-1.5">
+                                Key Insight: {fw.key_takeaway}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 )}
 

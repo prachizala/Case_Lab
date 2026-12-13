@@ -18,6 +18,8 @@
    ========================================================================== */
 
 :root {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Lora", "Georgia", "Cambria", "Times New Roman", serif;
   /* ==========================================================================
      SBS CaseLab Design System Tokens - Light Mode (Official SBS Brand Palette)
      Reference: https://shantibschool.edu.in/ & Official SBS Emblem

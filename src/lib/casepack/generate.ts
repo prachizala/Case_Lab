@@ -1002,13 +1002,13 @@ Output strictly valid JSON matching:
     }
   } else {
     // Simulated multi-stage generation with live progress events
-    await new Promise((r) => setTimeout(r, 600));
+    await new Promise((r) => setTimeout(r, 60));
     onProgress?.({
       stage: "answers",
       progress: 65,
       message: "Pass 2/3: Generating faculty model answers and rubric criteria...",
     });
-    await new Promise((r) => setTimeout(r, 600));
+    await new Promise((r) => setTimeout(r, 60));
     rawCasePack = generateSimulatedCasePack(input);
   }
 

@@ -2687,24 +2687,27 @@ class MockStore {
       saved = persisted;
     }
 
-    // Persist to disk backup asynchronously / safely (Node runtime only, skipped in Edge)
+    // Persist to disk backup asynchronously / non-blocking (Node runtime only, skipped in Edge)
     try {
       if (typeof window === "undefined" && process.env.NEXT_RUNTIME !== "edge") {
-        const fs = require("fs");
-        const path = require("path");
-        const targets = [
-          path.resolve(process.cwd(), "data"),
-          "/tmp",
-        ];
-        for (const dataDir of targets) {
-          try {
-            if (!fs.existsSync(dataDir)) {
-              fs.mkdirSync(dataDir, { recursive: true });
-            }
-            const storeFile = path.join(dataDir, "persisted-cases.json");
-            fs.writeFileSync(storeFile, JSON.stringify(this.cases.slice(0, 100), null, 2), "utf-8");
-          } catch {}
+        const snapshot = JSON.stringify(this.cases.slice(0, 100));
+        if ((this as any)._persistTimer) {
+          clearTimeout((this as any)._persistTimer);
         }
+        (this as any)._persistTimer = setTimeout(() => {
+          const fs = require("fs");
+          const path = require("path");
+          const targets = [
+            path.resolve(process.cwd(), "data"),
+            "/tmp",
+          ];
+          for (const dataDir of targets) {
+            fs.promises
+              .mkdir(dataDir, { recursive: true })
+              .then(() => fs.promises.writeFile(path.join(dataDir, "persisted-cases.json"), snapshot, "utf-8"))
+              .catch(() => {});
+          }
+        }, 25);
       }
     } catch {
       // Safe fallback
