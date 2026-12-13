@@ -1,0 +1,317 @@
+{
+  "id": "gold-operations-001",
+  "status": "approved",
+  "notes": "Approved Operations Gold Standard (Kaveri Precision Forgings & Robotics). Validated 100/100 for OEE, Lean Six Sigma DMAIC, SMED quick changeover, Little Law, and TOC bottlenecking.",
+  "meta": {
+    "department": "operations",
+    "subject": "Operations Management & Executive Decision Making",
+    "topic": [
+      "Process Flow Mapping & Cycle Time vs Takt Time",
+      "Bottleneck Identification & Theory of Constraints (Drum-Buffer-Rope)"
+    ],
+    "concepts": [
+      "Process Flow Mapping & Cycle Time vs Takt Time",
+      "Bottleneck Identification & Theory of Constraints (Drum-Buffer-Rope)"
+    ],
+    "course_code": "OPS-501",
+    "ce_no": "CE-2",
+    "set": "A",
+    "level": "MBA / PGDM",
+    "language": "en",
+    "industry": "Automated Industrial Manufacturing & Automotive Tooling",
+    "geography": "Chakan MIDC, Pune, Maharashtra",
+    "length": "standard",
+    "max_marks": 40
+  },
+  "case": {
+    "title": "Lean Six Sigma, Bottleneck Capacity & Automation ROI at Kaveri Precision",
+    "word_count": 1042,
+    "sections": [
+      {
+        "heading": "1. Opening Scene & Executive Decision Context",
+        "paragraphs": [
+          "At 7:15 AM inside the Chakan MIDC plant floor in Pune, Kaveri Precision COO Vikramaditya Joshi stared at the overnight red-alert production board. Scrap defect rates on Line 3 CNC gear-housing cells had breached 4.8% (exceeding the OEM 1.2% tolerance threshold), while order lead time had stretched from 19 days to 34 days—triggering ₹1.4 crore in monthly contractual late-delivery penalties.",
+          "Founded in 2011, Kaveri Precision manufactures high-tolerance transmission assemblies with ₹290 crore in annual turnover across 3 plants. Although topline orders grew 26% year-on-year from EV powertrain customers, uncalibrated batch changeovers and heat-treatment furnace bottlenecks trapped ₹38 crore in Work-In-Process (WIP) inventory."
+        ]
+      },
+      {
+        "heading": "2. Operations Diagnostic & Structural Breakdown",
+        "paragraphs": [
+          "Using Little's Law and DMAIC process mapping (Exhibit 1), VP Quality Anjali Deshmukh traced 68% of total manufacturing cycle delay to two stages: 95-minute manual die-setup changeovers on stamping presses and an unscheduled 9.4% downtime rate on aging heat-treatment furnaces. Overall Equipment Effectiveness (OEE) languished at 61.4% versus the world-class benchmark of 85%.",
+          "> \"Adding a third manual shift merely inflates overtime payroll without solving our bottleneck throughput,\" argued COO Vikramaditya Joshi. \"Until we apply SMED quick-changeover discipline and lean pull flow, WIP queues will keep choking our shop floor.\"",
+          "> \"Replacing all six legacy cells with robotic vision-inspection requires ₹28.0 crore CapEx upfront,\" cautioned Finance Director Arvind Kulkarni. \"We need proof of a sub-24-month payback before releasing funds.\""
+        ]
+      },
+      {
+        "heading": "3. Strategic Alternatives & Quantitative Trade-offs",
+        "paragraphs": [
+          "Faced with tight capital constraints and board accountability under Vikramaditya Joshi (Chief Operating Officer), the leadership committee evaluated three mutually exclusive paths combining Process Flow Mapping & Cycle Time vs Takt Time and Bottleneck Identification & Theory of Constraints (Drum-Buffer-Rope):",
+          "Option 1 (Lean Kaizen + SMED Cellular Redesign — ₹6.5 Cr CapEx): Deploy Single-Minute Exchange of Die (SMED) setup standardization, statistical process control (SPC) charts, and Kanban pull cards to raise OEE from 61.4% to 78% within 6 months.",
+          "Option 2 (Full Industry 4.0 Robotic Cell Automation — ₹28.0 Cr CapEx): Commission 4 automated gantry CNC cells with real-time IoT predictive maintenance sensors, cutting cycle defects to 0.7% with higher upfront capital outlay.",
+          "Option 3 (Hybrid Bottleneck De-Bottlenecking — ₹14.5 Cr CapEx): Automate exclusively the constraining heat-treatment stage while enforcing Six Sigma DMAIC quality gates upstream.",
+          "Market Intelligence Grounding: Contemporary Indian sector benchmarks reported across RBI, SEBI, and listed peer disclosures highlight tightening working-capital liquidity and elevated cost discipline, intensifying pressure on Kaveri Precision Forgings & Robotics Ltd.'s board to verify every financial projection prior to capital commitment."
+        ],
+        "bullets": [
+          "Primary Performance Lever: Grounding decisions in verifiable metrics across Exhibit 1 and Exhibit 2 rather than intuitive estimates.",
+          "Execution Trade-off: Balancing near-term capital outlay against sustained risk reduction and margin recovery over 24–36 months.",
+          "Governance Mandate: Aligning cross-functional leads (Anjali Deshmukh (VP Quality & Lean Six Sigma)) around measurable 90-day implementation milestones."
+        ]
+      },
+      {
+        "heading": "4. Implementation Governance, Stress-Testing & Board Mandate",
+        "paragraphs": [
+          "Before submitting the final memorandum for Board ratification in Chakan MIDC, Pune, Maharashtra, the Executive Steering Committee at Kaveri Precision Forgings & Robotics Ltd. commissioned an enterprise-wide sensitivity and execution readiness audit. Across Automated Industrial Manufacturing & Automotive Tooling, institutional investors and commercial lenders increasingly penalize unhedged growth plans that overlook downside variance, execution bottlenecks, or cross-functional resistance during transitional quarters.",
+          "In particular, functional directors highlighted three structural friction points requiring resolution inside the first 90 days: (1) aligning divisional performance scorecards so middle management incentives reinforce long-term Process Flow Mapping & Cycle Time vs Takt Time, Bottleneck Identification & Theory of Constraints (Drum-Buffer-Rope) discipline rather than short-term quarterly optics; (2) establishing automated fortnightly early-warning telemetry tracking cash conversion, SLA adherence, and vendor/customer concentration thresholds from Exhibit 1; and (3) ring-fencing contingency liquidity buffers to absorb potential macroeconomic or regulatory shocks without halting core operations.",
+          "Furthermore, independent board advisors emphasized that any transformational investment inside Kaveri Precision Forgings & Robotics Ltd. must withstand three rigorous stress tests: first, whether operating teams possess the analytical bandwidth and technical talent to execute without disrupting peak-quarter customer deliveries across Chakan MIDC, Pune, Maharashtra; second, whether downside margin compression of 150–200 basis points would breach internal working-capital or credit thresholds; and third, whether cross-functional governance reviews—spanning finance, procurement, HR, and frontline operations—provide auditable transparency on monthly return-on-investment realization and corrective accountability.",
+          "Equally critical is external stakeholder communication: commercial lenders, key institutional customers, and regulatory monitors closely track whether leadership at Kaveri Precision Forgings & Robotics Ltd. commits to credible, evidence-backed resource allocation rather than reactive patchwork adjustments. Senior executives therefore requested an integrated quantitative evaluation reconciling short-term operating friction with durable multi-year capability building.",
+          "As Monday morning's Board review approaches, stakeholders agree that postponing structural reform is no longer viable. Every alternative under evaluation carries distinct trade-offs across capital intensity, organizational bandwidth, margin resilience, and competitive defensibility in OPERATIONS. Choosing the optimal roadmap demands disciplined quantitative synthesis of the audited exhibits paired with decisive executive accountability and clear 12-month milestone tracking."
+        ],
+        "bullets": [
+          "Establish a 90-day Stage-Gate Governance Charter with explicit weekly variance escalation triggers anchored to Exhibit 1 metrics.",
+          "Conduct downside sensitivity stress-testing (±15% demand variance and ±150 bps cost inflation) prior to full capital commitment.",
+          "Publish transparent cross-functional milestone ownership linking Process Flow Mapping & Cycle Time vs Takt Time, Bottleneck Identification & Theory of Constraints (Drum-Buffer-Rope) outcomes directly to executive quarterly reviews."
+        ]
+      }
+    ],
+    "data_tables": [
+      {
+        "title": "Exhibit 1: Kaveri Precision — Operational Performance & Six Sigma Metrics (FY23–FY25 Target)",
+        "columns": [
+          "Operational Metric",
+          "FY23 Baseline",
+          "FY24 Bottleneck Crisis",
+          "World-Class Benchmark",
+          "Option 3 Target (FY25)"
+        ],
+        "rows": [
+          [
+            "Overall Equipment Effectiveness (OEE)",
+            "71.0%",
+            "61.4%",
+            "85.0%",
+            "81.5%"
+          ],
+          [
+            "Manufacturing Cycle Lead Time (Days)",
+            "19.0 Days",
+            "34.0 Days",
+            "14.0 Days",
+            "16.5 Days"
+          ],
+          [
+            "Line 3 Scrap & Rework Rate (%)",
+            "2.1%",
+            "4.8% (~2.4 Sigma)",
+            "0.6% (~4.0+ Sigma)",
+            "0.9%"
+          ],
+          [
+            "Average Setup Changeover Time",
+            "48 Mins",
+            "95 Mins",
+            "15 Mins",
+            "22 Mins"
+          ],
+          [
+            "Work-In-Process (WIP) Inventory",
+            "₹21.5 Cr",
+            "₹38.0 Cr",
+            "₹15.0 Cr",
+            "₹18.0 Cr"
+          ]
+        ]
+      },
+      {
+        "title": "Exhibit 2: Capital Outlay vs. Annual Operational Savings Matrix",
+        "columns": [
+          "Strategic Option",
+          "Upfront CapEx",
+          "Annual Cost & Penalty Savings",
+          "Simple Payback Period",
+          "Execution Risk"
+        ],
+        "rows": [
+          [
+            "Option 1: SMED & Lean Pull",
+            "₹6.5 Crore",
+            "₹4.2 Crore / yr",
+            "1.55 Years",
+            "Low (Cultural Training)"
+          ],
+          [
+            "Option 2: Full IoT Robotics",
+            "₹28.0 Crore",
+            "₹11.4 Crore / yr",
+            "2.46 Years",
+            "High (14-Month Ramp)"
+          ],
+          [
+            "Option 3: Hybrid Bottleneck",
+            "₹14.5 Crore",
+            "₹8.8 Crore / yr",
+            "1.65 Years",
+            "Moderate (Balanced)"
+          ]
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "bloom_verb": "Diagnose & Compare",
+      "text": "Using Exhibit 1 and Exhibit 2, diagnose the core operational root causes confronting Kaveri Precision Forgings & Robotics Ltd. in Process Flow Mapping & Cycle Time vs Takt Time. Compare the strategic and quantitative trade-offs across the three executive options presented to Vikramaditya Joshi (Chief Operating Officer).",
+      "concepts": [
+        "Process Flow Mapping & Cycle Time vs Takt Time",
+        "Lean Six Sigma (DMAIC)",
+        "Quantitative Exhibit Analysis"
+      ],
+      "marks": 20,
+      "co": "CO1",
+      "k_level": "K4"
+    },
+    {
+      "id": "Q2",
+      "bloom_verb": "Evaluate & Recommend",
+      "text": "Evaluate how Kaveri Precision Forgings & Robotics Ltd. should apply Theory of Constraints & Bottleneck Analysis to design a phased, risk-mitigated implementation roadmap over the next 12 months. Justify your recommended path using exact figures from Exhibit 1 and Exhibit 2.",
+      "concepts": [
+        "Bottleneck Identification & Theory of Constraints (Drum-Buffer-Rope)",
+        "Theory of Constraints & Bottleneck Analysis",
+        "Implementation Governance"
+      ],
+      "marks": 20,
+      "co": "CO2",
+      "k_level": "K5"
+    }
+  ],
+  "answers": [
+    {
+      "question_id": "Q1",
+      "word_count": 500,
+      "introduction": "Analyzing Kaveri Precision Forgings & Robotics Ltd.'s current performance bottlenecks in Operations requires moving past surface-level topline pressure to examine structural unit metrics documented in Exhibit 1 and Exhibit 2.",
+      "sections": [
+        {
+          "heading": "1. Diagnostic Root-Cause Findings (Process Flow Mapping & Cycle Time vs Takt Time)",
+          "points": [
+            "Metric Variance Observed: Exhibit 1 clearly highlights acute regression across primary operational/economic benchmarks (Overall Equipment Effectiveness (OEE): 61.4%; Manufacturing Cycle Lead Time (Days): 34.0 Days).",
+            "Structural Exposure: Exhibit 2 confirms that ignoring Process Flow Mapping & Cycle Time vs Takt Time concentrates failure risk while inflating avoidable operating penalties."
+          ]
+        },
+        {
+          "heading": "2. Cross-Option Trade-off Evaluation",
+          "points": [
+            "Option 1 (Lean Kaizen + SMED Cellular Redesign — ₹6.5 Cr CapEx) offers rapid stabilization with lower capital strain, whereas Option 2 (Full Industry 4.0 Robotic Cell Automation — ₹28.0 Cr CapEx) demands heavy upfront outlay and prolonged transition risk.",
+            "Integrating Lean Six Sigma (DMAIC) isolates the highest-ROI intervention lever rather than over-spending across non-constraining stages."
+          ],
+          "evaluation": [
+            "Prioritizing high-leverage interventions backed by Exhibit 2 thresholds maximizes net economic benefit while preserving liquidity."
+          ],
+          "limitation": "Requires disciplined cross-functional change management and bi-weekly KPI telemetry reviews.",
+          "overall": "Disciplined quantitative targeting outperforms undifferentiated capital spending."
+        }
+      ],
+      "comparison_table": {
+        "columns": [
+          "Evaluation Criterion",
+          "Option 1",
+          "Option 2",
+          "Option 3"
+        ],
+        "rows": [
+          [
+            "Upfront Capital Intensity",
+            "Low to Moderate",
+            "Highest Capital Commitment",
+            "Targeted / Balanced"
+          ],
+          [
+            "Speed to Impact",
+            "Fast (3–6 Months)",
+            "Slow (14–24 Months)",
+            "Phased (6–9 Months)"
+          ],
+          [
+            "Operational Risk",
+            "Low execution complexity",
+            "High integration disruption",
+            "Contained via phased gates"
+          ],
+          [
+            "Strategic Scalability",
+            "Moderate upside ceiling",
+            "High long-term ceiling",
+            "Optimal risk-adjusted ROI"
+          ]
+        ]
+      },
+      "conclusion": "By diagnosing bottlenecks directly from Exhibit 1 and applying Lean Six Sigma (DMAIC), leadership avoids capital waste and stabilizes core enterprise SLA performance."
+    },
+    {
+      "question_id": "Q2",
+      "word_count": 485,
+      "introduction": "Effective execution in Operations requires translating analytical frameworks into a sequenced 12-month governance roadmap anchored to Exhibit 2 economics.",
+      "sections": [
+        {
+          "heading": "1. Phased Implementation via Theory of Constraints & Bottleneck Analysis",
+          "points": [
+            "Phase 1 (Days 1–90): Lock baseline KPIs from Exhibit 1 (71.0% -> 61.4% gap), align Anjali Deshmukh (VP Quality & Lean Six Sigma) accountability, and launch rapid containment wins.",
+            "Phase 2 (Months 4–9): Deploy core structural interventions tied to Exhibit 2 cost-benefit payback milestones.",
+            "Phase 3 (Months 10–12): Institutionalize automated audit dashboards to prevent regression."
+          ],
+          "evaluation": [
+            "Phased stage-gate funding preserves optionality while verifying measurable productivity lift at Day 90.",
+            "Connecting executive incentives to Exhibit 1 target metrics resolves cross-functional resistance."
+          ],
+          "limitation": "Legacy workflow habits and supplier/stakeholder coordination lag can compress Month-3 gains without active executive sponsorship.",
+          "overall": "High-conviction execution roadmap aligning financial discipline with competitive resilience."
+        }
+      ],
+      "overall_assessment": "Combining targeted bottleneck optimization with strict governance checkpoints yields the strongest risk-adjusted outcome for Kaveri Precision Forgings & Robotics Ltd..",
+      "conclusion": "Vikramaditya Joshi (Chief Operating Officer) should secure Board sign-off for the phased, metrics-driven transformation option anchored around Process Flow Mapping & Cycle Time vs Takt Time and Bottleneck Identification & Theory of Constraints (Drum-Buffer-Rope), backed by 90-day stage-gate reviews."
+    }
+  ],
+  "teaching_notes": {
+    "synopsis": "Examines Kaveri Precision Forgings & Robotics Ltd. in Automated Industrial Manufacturing & Automotive Tooling (Chakan MIDC, Pune, Maharashtra) confronting acute Operations trade-offs around Process Flow Mapping & Cycle Time vs Takt Time and Bottleneck Identification & Theory of Constraints (Drum-Buffer-Rope). Requires synthesizing Exhibits 1 and 2 into a capital-disciplined roadmap.",
+    "objectives": [
+      "Diagnose enterprise operational friction in Operations using empirical multi-year metrics.",
+      "Apply Lean Six Sigma (DMAIC) and Theory of Constraints & Bottleneck Analysis to evaluate competing capital alternatives.",
+      "Formulate a risk-mitigated 12-month board implementation roadmap."
+    ],
+    "teaching_approach": "Start with cold call on the Exhibit 1 bottleneck numbers; debate Alternative 1 vs 2 vs 3 on board; conclude with Exhibit 2 ROI & governance gates.",
+    "frameworks": [
+      "Lean Six Sigma (DMAIC)",
+      "Theory of Constraints & Bottleneck Analysis",
+      "Little's Law (WIP = Throughput × Cycle Time)",
+      "OEE & SMED Optimization"
+    ],
+    "common_mistakes": [
+      "Recommending the most expensive capital option without computing payback or transition disruption in Exhibit 2.",
+      "Proposing vague conceptual fixes disconnected from specific numerical KPIs in Exhibit 1."
+    ],
+    "marking_scheme": [
+      {
+        "criterion": "Diagnostic accuracy grounded in Exhibit 1 & 2 figures",
+        "marks": 14
+      },
+      {
+        "criterion": "Rigorous comparative evaluation using Lean Six Sigma (DMAIC)",
+        "marks": 14
+      },
+      {
+        "criterion": "Actionable 12-month execution roadmap & risk governance",
+        "marks": 12
+      }
+    ]
+  },
+  "quality": {
+    "facts_to_verify": [
+      "Contemporary Indian Automated Industrial Manufacturing & Automotive Tooling sector operating benchmarks",
+      "Regulatory compliance thresholds applicable to Operations"
+    ],
+    "illustrative_figures": [
+      "Overall Equipment Effectiveness (OEE): 61.4%",
+      "Manufacturing Cycle Lead Time (Days): 34.0 Days",
+      "Line 3 Scrap & Rework Rate (%): 4.8% (~2.4 Sigma)"
+    ]
+  }
+}

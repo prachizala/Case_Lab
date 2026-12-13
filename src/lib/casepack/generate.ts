@@ -11,6 +11,8 @@ import {
   getDepartmentProfile,
   DepartmentProfile,
 } from "@/config/casepack/departments";
+import { enhancePromptWithDomainAgent } from "@/lib/agents/domain-agents";
+import { CaseDomain } from "@/lib/types";
 import {
   ExtendedCasePackInput,
   finalizeSimulatedCasePack,
@@ -63,7 +65,7 @@ function loadApprovedGoldExamples(department: string): any[] {
  * Builds the canonical system prompt enforcing SBS CaseLab standards
  */
 function buildCasePackSystemPrompt(profile: DepartmentProfile): string {
-  return `You are the Lead Case Writer and Professor of Management at Shanti Business School (SBS).
+  const basePrompt = `You are the Lead Case Writer and Professor of Management at Shanti Business School (SBS).
 Your mission is to produce a Continuous Evaluation (CE) Case Pack adhering strictly to the SBS CaseLab Institutional Standard.
 
 DEPARTMENT PEDAGOGICAL PROFILE:
@@ -83,6 +85,8 @@ MANDATORY RULES:
 6. INDIAN ENTERPRISE REALITY: Use Indian Rupees (INR Lakh / Crore), Indian regulatory bodies (RBI, SEBI, MCA), and authentic supply chain / market dynamics.
 7. BLOOM'S TAXONOMY: Questions must utilize explicit Bloom verbs (Analyze, Compare, Evaluate, Justify, Calculate, Diagnose).
 8. OUTPUT FORMAT: Output strictly valid JSON matching the target schema. Do not output markdown backticks or commentary outside the JSON.`;
+
+  return enhancePromptWithDomainAgent(basePrompt, profile.id as CaseDomain);
 }
 
 // =============================================================================

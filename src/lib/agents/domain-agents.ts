@@ -1194,10 +1194,155 @@ export function getAllDomainAgents(): DomainAgentConfig[] {
 }
 
 /**
+ * Deep Domain Training Modules:
+ * Provides domain-calibrated quantitative formulas, Indian market benchmarks,
+ * and strategic trade-off comparison matrices for all 8 specialized agents.
+ */
+const DOMAIN_DEEP_TRAINING: Record<
+  DomainAgentId,
+  {
+    formulas: string[];
+    indiaContext: string;
+    tradeoffExhibitTitle: string;
+    tradeoffRows: Array<{ option: string; investment: string; projected_impact: string; payback_or_roi: string; primary_risk: string }>;
+  }
+> = {
+  finance: {
+    formulas: [
+      "WACC = (E/V)*Ke + (D/V)*Kd*(1 - Tc)",
+      "DSCR = Net Operating Income / Total Debt Service (Covenant Floor >= 1.50x)",
+      "EBIT-EPS Indifference: ((EBIT - I1)*(1 - t))/N1 = ((EBIT - I2)*(1 - t))/N2",
+      "Working Capital Cycle = Receivable Days + Inventory Days - Payable Days",
+    ],
+    indiaContext: "Anchor to RBI repo/MCLR spreads, SEBI ICDR dilution norms, CRISIL/ICRA credit covenants, and INR Crore/Lakh liquidity.",
+    tradeoffExhibitTitle: "Exhibit 2: Strategic Financing Alternatives — Capital Cost, Covenant Impact & Payback",
+    tradeoffRows: [
+      { option: "Alt 1: Syndicated Term Debt Expansion", investment: "₹140 Cr Debt @ 11.4%", projected_impact: "+₹42 Cr Annual EBITDA", payback_or_roi: "D/E peaks at 1.12x", primary_risk: "Narrow 0.08x covenant headroom" },
+      { option: "Alt 2: Private Equity / QIP Issuance", investment: "₹85 Cr Equity (18.2% Dilution)", projected_impact: "Zero Debt Service Pressure", payback_or_roi: "ICR stabilizes > 5.0x", primary_risk: "Promoter stake & EPS dilution" },
+      { option: "Alt 3: Internal FCF + Convertible Tranche", investment: "₹38 Cr FCF + ₹45 Cr Hybrid", projected_impact: "+₹26 Cr Phased EBITDA", payback_or_roi: "3.1 Years Balanced Payback", primary_risk: "Slower capacity capture" },
+    ],
+  },
+  marketing: {
+    formulas: [
+      "LTV-to-CAC Ratio = (ARPU * Gross Margin % * Retention Months) / CAC (Target >= 3.0x)",
+      "CAC Payback Period (Months) = CAC / (Monthly ARPU * Gross Margin %)",
+      "Unit Contribution Margin = Net Selling Price - Variable COGS - Channel Take-Rate",
+      "Canonical Positioning: 'For [target], [brand] offers [value] because [reason to believe]'",
+    ],
+    indiaContext: "Ground in Indian kirana vs. Modern Trade margins (18–22%) vs. 10-min Quick Commerce take-rates (25–30%) and festive CAC inflation.",
+    tradeoffExhibitTitle: "Exhibit 2: Omnichannel & Brand Strategy Alternatives — Economics & Channel Risk",
+    tradeoffRows: [
+      { option: "Alt 1: Pure Direct-to-Consumer Scale-Up", investment: "₹28 Cr Digital Ad Budget", projected_impact: "+45% Online Share, -25% Dealer Base", payback_or_roi: "14-Mo CAC Payback", primary_risk: "Severe wholesale distributor revolt" },
+      { option: "Alt 2: Dual-SKU Channel Segmentation", investment: "₹16 Cr SKU & Packaging Setup", projected_impact: "Zero MRP Conflict; +34% Gross Margin", payback_or_roi: "9-Mo Payback (LTV/CAC 3.8x)", primary_risk: "Higher inventory SKU complexity" },
+      { option: "Alt 3: Dealer Exclusivity + Margin Rebate", investment: "₹22 Cr Trade Margin Boost", projected_impact: "92% Offline Retention", payback_or_roi: "18-Mo Payback", primary_risk: "Slower urban Gen-Z acquisition" },
+    ],
+  },
+  hr: {
+    formulas: [
+      "Annual Turnover Cost = Separated Headcount * (Hiring Cost + Onboarding Cost + Ramp Productivity Loss)",
+      "Intervention ROI % = ((Attrition Savings - Training & Comp Cost) / Intervention Cost) * 100",
+      "Fixed-to-Variable CTC Stability Index & eNPS Delta Recovery",
+    ],
+    indiaContext: "Calibrate to Indian IT/manufacturing lateral hiring lead times (45–80 days), Industrial Disputes compliance, ESOP 4-yr/1-yr cliff vesting, and campus retention.",
+    tradeoffExhibitTitle: "Exhibit 2: Talent & Appraisal Overhaul Options — Cost, Attrition Recovery & ROI",
+    tradeoffRows: [
+      { option: "Alt 1: BARS + Continuous Coaching Cadence", investment: "₹45 Lakh LMS & Manager Training", projected_impact: "Engineering Attrition 34.5% -> 14%", payback_or_roi: "10.6x Annual Savings ROI", primary_risk: "Line-manager bias regression" },
+      { option: "Alt 2: 360-Degree Peer Appraisal Rollout", investment: "₹32 Lakh Survey Infrastructure", projected_impact: "High Feedback Volume, Low Trust", payback_or_roi: "Marginal Impact in Low Trust", primary_risk: "Peer collusion & retaliatory scoring" },
+      { option: "Alt 3: Base Pay Compression + ESOP Cliff", investment: "₹3.4 Cr Fixed Payroll Uplift", projected_impact: "eNPS -18 -> +24; -22% Cost/Hire", payback_or_roi: "1.4 Years Net Savings Payback", primary_risk: "Higher fixed cost in downturns" },
+    ],
+  },
+  it: {
+    formulas: [
+      "Annual Downtime Hours = (1 - SLA %) * 8,760 Hours",
+      "Expected Outage Loss = Downtime Hours * Hourly Revenue & Regulatory Penalty Cost",
+      "3-Year Cloud TCO = Migration CapEx + (36 * Monthly Cloud OpEx) - Retired Legacy Maintenance",
+    ],
+    indiaContext: "Align with RBI IT Governance & Payment Uptime mandates, DPDP Act 2023 breach controls, CERT-In incident SLAs, and AWS/Azure Mumbai-region FinOps sizing.",
+    tradeoffExhibitTitle: "Exhibit 2: IT Architecture Modernization Alternatives — 3-Year TCO & SLA Resilience",
+    tradeoffRows: [
+      { option: "Alt 1: Cloud-Native Microservices Rewrite", investment: "₹48 Cr CapEx (18 Months)", projected_impact: "99.99% Uptime; MTTR < 5 Mins", payback_or_roi: "3.4 Years TCO Break-Even", primary_risk: "18-mo commercial feature freeze" },
+      { option: "Alt 2: Commercial Cloud ERP SaaS", investment: "₹34 Cr Transition & Licenses", projected_impact: "Zero Custom Tech Debt; Standard Ops", payback_or_roi: "2.6 Years TCO Break-Even", primary_risk: "Rigid off-the-shelf workflows" },
+      { option: "Alt 3: Strangler-Fig API Encapsulation", investment: "₹21 Cr Phased + FinOps Caps", projected_impact: "99.97% Uptime; -52% Cloud Waste", payback_or_roi: "1.5 Years Payback", primary_risk: "Disciplined deprecation roadmap needed" },
+    ],
+  },
+  "supply-chain": {
+    formulas: [
+      "EOQ = sqrt((2 * Annual Demand * Ordering Cost) / Annual Holding Cost per Unit)",
+      "Annual Inventory Carrying Cost = Average Inventory Value * Cost of Capital & Storage %",
+      "OTIF Fulfillment Rate = (On-Time & Complete Orders / Total Shipped Orders) * 100",
+    ],
+    indiaContext: "Ground in GST multi-state warehousing consolidation, NHAI highway freight transit times, Red Sea / JNPT port customs delays, and tier-2 domestic supplier qualification.",
+    tradeoffExhibitTitle: "Exhibit 2: Supply Chain Resilience Alternatives — Working Capital, OTIF & Risk",
+    tradeoffRows: [
+      { option: "Alt 1: Kraljic Dual-Sourcing + EOQ Reset", investment: "₹12 Cr Safety Stock & Onboarding", projected_impact: "OTIF 78.4% -> 95.8%; -38 Days Lead", payback_or_roi: "₹12.2 Cr/yr Carrying Savings", primary_risk: "+11% Domestic Unit Sensor Cost" },
+      { option: "Alt 2: 3PL Asset-Light Regional Hubs", investment: "₹14 Cr/yr Variable 3PL OpEx", projected_impact: "Zero Warehouse CapEx; Rapid Scaling", payback_or_roi: "Immediate Cash Flow Release", primary_risk: "Lower direct operational control" },
+      { option: "Alt 3: Owned Automated Regional DC", investment: "₹45 Cr Greenfield CapEx", projected_impact: "Lowest Unit Fulfillment Cost", payback_or_roi: "4.2 Years Payback", primary_risk: "High fixed asset lock-in" },
+    ],
+  },
+  strategy: {
+    formulas: [
+      "Economic Value Added (EVA) Spread = ROIC % - WACC %",
+      "M&A Synergy Hurdle = Acquisition Premium / Present Value of Annual Cost & Revenue Synergies",
+      "VRIO Test: Valuable -> Rare -> Inimitable -> Organized to Capture Value",
+    ],
+    indiaContext: "Contextualize within Indian conglomerate capital asymmetry, SEBI takeover thresholds, domestic price sensitivity, and PSU/enterprise ecosystem partnerships.",
+    tradeoffExhibitTitle: "Exhibit 2: Corporate Strategy Alternatives — ROIC Spread, Valuation & Execution Risk",
+    tradeoffRows: [
+      { option: "Alt 1: Milestone-Staged Tech Acquisition", investment: "₹85 Cr (30% Cash + Earnout)", projected_impact: "ROIC 9.2% -> 15.8% by Yr 3", payback_or_roi: "2.9 Years Synergy Payback", primary_risk: "Post-merger talent retention" },
+      { option: "Alt 2: 50:50 Ecosystem Joint Venture", investment: "₹45 Cr Capital Commitment", projected_impact: "Shared Risk; Fast Market Access", payback_or_roi: "2.2 Years Cash Break-Even", primary_risk: "Boardroom governance deadlock" },
+      { option: "Alt 3: Blue Ocean Core Pivot (ERRC Grid)", investment: "₹24 Cr Internal Telemetry SaaS", projected_impact: "26% Gross Margin Defense; High Moat", payback_or_roi: "1.8 Years Organic Payback", primary_risk: "Gives up low-margin mass share" },
+    ],
+  },
+  analytics: {
+    formulas: [
+      "Asymmetric Error Cost = (False Positives * Cost_FP) + (False Negatives * Cost_FN)",
+      "Precision = TP / (TP + FP); Recall = TP / (TP + FN); F1 = 2*(P*R)/(P+R)",
+      "A/B Statistical Significance: p-value < 0.05 at >= 80% Statistical Power",
+    ],
+    indiaContext: "Anchor to multilingual Indian enterprise CRM noise, seasonal Diwali/monsoon drift, DPDP customer consent rules, and RBI fair-lending AI explainability.",
+    tradeoffExhibitTitle: "Exhibit 2: Data Science & AI Governance Paths — Net Financial Lift & Compliance Risk",
+    tradeoffRows: [
+      { option: "Alt 1: Cost-Weighted MLOps + RAG Guardrails", investment: "₹12 Cr Pipeline & Drift Store", projected_impact: "Recall 84%; Hallucination < 0.4%", payback_or_roi: "+₹24.5 Cr Net Retained Value", primary_risk: "Cloud compute scaling discipline" },
+      { option: "Alt 2: Hybrid Human-in-the-Loop Triage", investment: "₹6.5 Cr Decision Copilot UI", projected_impact: "Eliminates Promo Leakage (-₹14 Cr)", payback_or_roi: "9-Mo Payback; High Sales Trust", primary_risk: "Slower SLA on mass-tier volume" },
+      { option: "Alt 3: Commercial Off-the-Shelf Analytics", investment: "₹5.0 Cr/yr SaaS Subscription", projected_impact: "90-Day Rollout; Proven Baseline", payback_or_roi: "1.6 Years Net Lift Payback", primary_risk: "Loss of proprietary ML IP" },
+    ],
+  },
+  operations: {
+    formulas: [
+      "OEE = Availability % * Performance % * Quality % (World-Class Benchmark >= 85%)",
+      "Little's Law: WIP Inventory = Throughput Rate * Manufacturing Cycle Time",
+      "SMED Setup Recovery = (Old Setup - New Setup) * Daily Changeovers",
+    ],
+    indiaContext: "Calibrate to Indian MIDC/industrial cluster shift realities, Tier-1 OEM defect penalties (<1% tolerance), preventive TPM schedules, and EV tooling tolerances.",
+    tradeoffExhibitTitle: "Exhibit 2: Plant Throughput & Lean Automation Options — OEE Target, CapEx & Payback",
+    tradeoffRows: [
+      { option: "Alt 1: SMED Quick-Changeover + Lean Pull", investment: "₹6.5 Cr Tooling & Kaizen", projected_impact: "OEE 62.4% -> 78.5%; -60% WIP", payback_or_roi: "1.5 Years Payback", primary_risk: "Shop-floor habit sustainability" },
+      { option: "Alt 2: Full Industry 4.0 Robotic Cells", investment: "₹28.0 Cr CapEx Overhaul", projected_impact: "OEE 86%; Scrap < 0.7%", payback_or_roi: "2.5 Years Payback", primary_risk: "14-mo integration ramp downtime" },
+      { option: "Alt 3: Hybrid Bottleneck Automation + DMAIC", investment: "₹14.5 Cr Focused Bottleneck", projected_impact: "OEE 81.5%; ₹8.8 Cr/yr Savings", payback_or_roi: "1.65 Years Balanced Payback", primary_risk: "Requires synchronized upstream flow" },
+    ],
+  },
+};
+
+/**
+ * Builds an enriched Exhibit 2 (Strategic Alternatives Trade-Off Matrix) for any of the 8 domains.
+ */
+export function buildDomainTradeoffExhibit(agentId: DomainAgentId, company: string): CaseExhibit {
+  const deep = DOMAIN_DEEP_TRAINING[agentId] || DOMAIN_DEEP_TRAINING.strategy;
+  return {
+    id: "exhibit-2",
+    title: `${deep.tradeoffExhibitTitle} (${company})`,
+    type: "table",
+    description: "Comparative capital outlay, quantitative impact, payback horizon, and primary execution risk across strategic options",
+    data: deep.tradeoffRows,
+  };
+}
+
+/**
  * Enhances the base institutional system prompt with the specialized domain agent persona and guidelines
  */
 export function enhancePromptWithDomainAgent(basePrompt: string, domainName?: CaseDomain): string {
   const agent = getDomainAgent(domainName);
+  const deep = DOMAIN_DEEP_TRAINING[agent.id] || DOMAIN_DEEP_TRAINING.strategy;
   return `${basePrompt}
 
 ================================================================================
@@ -1205,11 +1350,17 @@ ACTIVE DOMAIN AGENT: ${agent.agentName.toUpperCase()} (${agent.title})
 ================================================================================
 ${agent.systemPromptAddendum}
 
+MANDATORY QUANTITATIVE FORMULAS & ANALYTICAL RULES:
+${deep.formulas.map((f, i) => `${i + 1}. ${f}`).join("\n")}
+
+INDIAN SECTOR & REGULATORY GROUNDING:
+- ${deep.indiaContext}
+
 CORE DOMAIN FRAMEWORKS TO WEAVE INTO NARRATIVE & TEACHING NOTES:
 ${agent.keyFrameworks.map((f, i) => `${i + 1}. ${f}`).join("\n")}
 
 CRITICAL DOMAIN OPERATIONAL METRICS TO INCLUDE IN EXHIBIT TABLES:
-${agent.keyMetrics.map((m, i) => `- ${m}`).join("\n")}
+${agent.keyMetrics.map((m) => `- ${m}`).join("\n")}
 
 EXECUTIVE STAKEHOLDERS & CONFLICTING PERSPECTIVES:
 ${agent.cSuiteStakeholders.map((s) => `• ${s}`).join("\n")}

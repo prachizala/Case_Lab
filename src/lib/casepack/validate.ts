@@ -551,6 +551,56 @@ export function check10_DepartmentSpecific(pack: CECasePack): ValidationCheckRes
     }
   }
 
+  // D. SPECIALIZED DOMAINS (IT, SUPPLY CHAIN, STRATEGY, ANALYTICS, OPERATIONS)
+  const SPECIALIZED_DEPT_RULES: Record<
+    string,
+    { tableKeywords: string[]; tableError: string; narrativeKeywords: string[]; narrativeError: string }
+  > = {
+    it: {
+      tableKeywords: ["uptime", "sla", "mttr", "latency", "cloud", "tco", "security"],
+      tableError: "IT case data tables must contain system reliability, security, latency, or TCO metrics",
+      narrativeKeywords: ["cio", "cto", "chief information", "chief technology", "architecture", "cloud", "monolith", "microservices"],
+      narrativeError: "IT case narrative must feature technology leadership or architectural trade-off framing",
+    },
+    "supply-chain": {
+      tableKeywords: ["otif", "lead time", "eoq", "inventory", "kraljic", "spoilage", "freight", "turnover"],
+      tableError: "Supply Chain data tables must contain logistics, OTIF, lead-time, or inventory metrics",
+      narrativeKeywords: ["supply chain", "procurement", "logistics", "csco", "inventory", "eoq", "kraljic"],
+      narrativeError: "Supply Chain case narrative must center on procurement, logistics, or inventory optimization decisions",
+    },
+    strategy: {
+      tableKeywords: ["share", "margin", "roic", "vrio", "porter", "competitive", "arps", "churn", "valuation"],
+      tableError: "Strategy case data tables must contain competitive positioning, market share, margin, or VRIO metrics",
+      narrativeKeywords: ["strategy", "cso", "moat", "competitive", "porter", "vrio", "blue ocean", "board"],
+      narrativeError: "Strategy case narrative must analyze competitive advantage, industry structure, or corporate strategy options",
+    },
+    analytics: {
+      tableKeywords: ["precision", "recall", "accuracy", "p_value", "p-value", "false positive", "hallucination", "latency", "drift"],
+      tableError: "Analytics case data tables must contain model performance, statistical, or data pipeline metrics",
+      narrativeKeywords: ["precision", "recall", "confusion matrix", "model", "data", "a/b", "analytics", "hallucination"],
+      narrativeError: "Analytics case narrative must examine predictive modeling, statistical inference, or AI governance",
+    },
+    operations: {
+      tableKeywords: ["oee", "cycle", "lead time", "scrap", "setup", "wip", "payback", "capex", "throughput", "sigma"],
+      tableError: "Operations case data tables must contain OEE, cycle time, scrap, WIP, or capacity metrics",
+      narrativeKeywords: ["oee", "six sigma", "dmaic", "smed", "bottleneck", "coo", "plant", "lean", "operations"],
+      narrativeError: "Operations case narrative must examine plant capacity, lean workflow, or quality engineering",
+    },
+  };
+
+  const deptRule = SPECIALIZED_DEPT_RULES[dept];
+  if (deptRule) {
+    const tableText = JSON.stringify(pack.case.data_tables).toLowerCase();
+    const caseTextLower = extractFullCaseText(pack).toLowerCase();
+
+    if (!deptRule.tableKeywords.some((kw) => tableText.includes(kw))) {
+      issues.push(deptRule.tableError);
+    }
+    if (!deptRule.narrativeKeywords.some((kw) => caseTextLower.includes(kw))) {
+      issues.push(deptRule.narrativeError);
+    }
+  }
+
   const passed = issues.length === 0;
   return {
     name: `10. Department-Specific Rules (${dept.toUpperCase()})`,

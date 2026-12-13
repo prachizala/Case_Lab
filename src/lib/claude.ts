@@ -15,6 +15,7 @@ import { COLLEGE_NAME_WITH_SHORT } from "@/config/college";
 import {
   getDomainAgent,
   enhancePromptWithDomainAgent,
+  buildDomainTradeoffExhibit,
 } from "@/lib/agents/domain-agents";
 import { mockStore } from "@/lib/mock-db";
 
@@ -320,8 +321,11 @@ function generateHighFidelityMockCase(params: GenerateCaseParams): GenerationRes
   const frameworks = domainContent.frameworks;
   const exhibits: CaseExhibit[] = [...domainContent.exhibits];
 
-  // Also include requested exhibits if missing (org_chart, market_data)
+  // Also include domain-calibrated strategic alternatives matrix + requested exhibits
   const requestedExhibits = params.includeExhibits || ["financials", "market_data", "org_chart"];
+  if (requestedExhibits.includes("financials") && !exhibits.some((e) => e.id === "exhibit-2")) {
+    exhibits.push(buildDomainTradeoffExhibit(domainAgent.id, company));
+  }
   if (requestedExhibits.includes("org_chart") && !exhibits.some((e) => e.type === "org_chart")) {
     exhibits.push({
       id: "exhibit-org",

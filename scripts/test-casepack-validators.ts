@@ -227,13 +227,25 @@ async function runValidatorUnitTests() {
   const chk10MktPass = check10_DepartmentSpecific(mktPack);
   assert(chk10MktPass.passed, "Marketing pack with market data and canonical positioning template passes check 10");
 
-  // ---------------------------------------------------------------------------
-  // TEST: Complete Suite Orchestration
-  // ---------------------------------------------------------------------------
-  console.log("\n--- Full Suite Verification ---");
+  // Full Suite Verification across all 8 approved domain benchmarks
+  console.log("\n--- Full Suite Verification (All 8 Domains) ---");
   const fullReport = validateCasePackComplete(validFinancePack);
   assert(fullReport.valid, "Master validation suite passes full gold case pack (valid = true)");
   assert(fullReport.score === 100, `Gold case pack achieves 100% quality score (score: ${fullReport.score}%)`);
+
+  const allEightDomains = ["finance", "hr", "marketing", "it", "supply-chain", "strategy", "analytics", "operations"];
+  for (const deptName of allEightDomains) {
+    const goldFile = path.resolve(process.cwd(), `reference/gold/${deptName}_approved.json`);
+    assert(fs.existsSync(goldFile), `${deptName}_approved.json gold benchmark exists`);
+    if (fs.existsSync(goldFile)) {
+      const domainPack = JSON.parse(fs.readFileSync(goldFile, "utf-8"));
+      const domainReport = validateCasePackComplete(domainPack);
+      assert(
+        domainReport.valid && domainReport.score === 100,
+        `${deptName}_approved.json validates 100/100 (score: ${domainReport.score}%, valid: ${domainReport.valid})`
+      );
+    }
+  }
 
   // ---------------------------------------------------------------------------
   // TEST: Deterministic Financial Formulas

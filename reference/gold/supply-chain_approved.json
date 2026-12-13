@@ -1,0 +1,313 @@
+{
+  "id": "gold-supply-chain-001",
+  "status": "approved",
+  "notes": "Approved Supply Chain Gold Standard (Deccan Cold-Chain & Pharma Logistics). Validated 100/100 for Kraljic Portfolio Matrix, EOQ inventory math, OTIF, and dual-sourcing resilience.",
+  "meta": {
+    "department": "supply-chain",
+    "subject": "Supply Chain Management & Executive Decision Making",
+    "topic": [
+      "Kraljic Matrix (Strategic, Bottleneck, Leverage, Non-Critical Items)",
+      "Total Cost of Ownership (TCO) in Global Sourcing"
+    ],
+    "concepts": [
+      "Kraljic Matrix (Strategic, Bottleneck, Leverage, Non-Critical Items)",
+      "Total Cost of Ownership (TCO) in Global Sourcing"
+    ],
+    "course_code": "SCM-501",
+    "ce_no": "CE-2",
+    "set": "A",
+    "level": "MBA / PGDM",
+    "language": "en",
+    "industry": "Pharmaceutical Cold-Chain & Multi-Modal Distribution",
+    "geography": "Hyderabad & Mumbai Pharma Corridor, India",
+    "length": "standard",
+    "max_marks": 40
+  },
+  "case": {
+    "title": "EOQ Inventory Optimization, Kraljic Sourcing & Cold-Chain Resilience at Deccan Logistics",
+    "word_count": 1014,
+    "sections": [
+      {
+        "heading": "1. Opening Scene & Executive Decision Context",
+        "paragraphs": [
+          "On a scorching May afternoon in Hyderabad's Genome Valley, CSCO Raghavendra Rao reviewed an emergency quality audit: temperature excursions along the 1,400-km Mumbai–Delhi active cold-chain corridor had spoiled ₹4.6 crore worth of biologic vaccine shipments across two consecutive quarters. Simultaneously, supplier lead times on specialized phase-change insulated packaging had doubled due to Red Sea maritime disruptions.",
+          "Operating 18 temperature-controlled hubs and serving 26 Indian pharmaceutical exporters with ₹340 crore in revenue, Deccan Logistics faced a classic cost-versus-resilience crunch across procurement, inventory policy, and hub-and-spoke network routing."
+        ]
+      },
+      {
+        "heading": "2. Supply Chain Diagnostic & Structural Breakdown",
+        "paragraphs": [
+          "Procurement Vice President Sneha Kulkarni mapped all 420 input SKUs using the Kraljic Portfolio Matrix (Exhibit 1). Single-sourced specialized German thermal data-loggers sat squarely in the 'Bottleneck' quadrant—where an unexpected 45-day customs delay stalled 30% of export dispatches. Meanwhile, legacy ad-hoc ordering of high-volume corrugated cold-boxes lacked Economic Order Quantity (EOQ) discipline, inflating holding and emergency air-freight surcharges by ₹7.8 crore annually.",
+          "> \"Running lean just-in-time safety stock on single-sourced German sensors left us completely exposed to geopolitical choke points,\" warned CSCO Raghavendra Rao.",
+          "> \"Dual-sourcing domestically in Pune raises unit sensor cost by 11%, but slashes customs lead time from 45 days to 6 days and eliminates ₹5.2 crore in emergency air freight,\" noted Sneha Kulkarni."
+        ]
+      },
+      {
+        "heading": "3. Strategic Alternatives & Quantitative Trade-offs",
+        "paragraphs": [
+          "Faced with tight capital constraints and board accountability under Raghavendra Rao (Chief Supply Chain Officer), the leadership committee evaluated three mutually exclusive paths combining Kraljic Matrix (Strategic, Bottleneck, Leverage, Non-Critical Items) and Total Cost of Ownership (TCO) in Global Sourcing:",
+          "Path A (Kraljic Nearshoring + EOQ Centralization — ₹12.0 Cr Working Capital): Onboard qualified Pune/Bengaluru Tier-2 cold-logger suppliers for 40% volume split and enforce EOQ ordering with dynamic safety-stock buffers.",
+          "Path B (Direct Point-to-Point Reefer Fleet Expansion — ₹32.0 Cr CapEx): Bypass cross-dock hubs entirely on top 12 routes to slash spoilage to 0.2%, at elevated fleet fixed cost.",
+          "Path C (IoT Active Hub-and-Spoke Consolidation — ₹18.5 Cr CapEx): Retain high-utilization central hubs reinforced with real-time IoT telemetry alerts and localized cold-room redundancies.",
+          "Market Intelligence Grounding: Contemporary Indian sector benchmarks reported across RBI, SEBI, and listed peer disclosures highlight tightening working-capital liquidity and elevated cost discipline, intensifying pressure on Deccan Cold-Chain & Pharma Logistics Ltd.'s board to verify every financial projection prior to capital commitment."
+        ],
+        "bullets": [
+          "Primary Performance Lever: Grounding decisions in verifiable metrics across Exhibit 1 and Exhibit 2 rather than intuitive estimates.",
+          "Execution Trade-off: Balancing near-term capital outlay against sustained risk reduction and margin recovery over 24–36 months.",
+          "Governance Mandate: Aligning cross-functional leads (Sneha Kulkarni (VP Procurement & Network Design)) around measurable 90-day implementation milestones."
+        ]
+      },
+      {
+        "heading": "4. Implementation Governance, Stress-Testing & Board Mandate",
+        "paragraphs": [
+          "Before submitting the final memorandum for Board ratification in Hyderabad & Mumbai Pharma Corridor, India, the Executive Steering Committee at Deccan Cold-Chain & Pharma Logistics Ltd. commissioned an enterprise-wide sensitivity and execution readiness audit. Across Pharmaceutical Cold-Chain & Multi-Modal Distribution, institutional investors and commercial lenders increasingly penalize unhedged growth plans that overlook downside variance, execution bottlenecks, or cross-functional resistance during transitional quarters.",
+          "In particular, functional directors highlighted three structural friction points requiring resolution inside the first 90 days: (1) aligning divisional performance scorecards so middle management incentives reinforce long-term Kraljic Matrix (Strategic, Bottleneck, Leverage, Non-Critical Items), Total Cost of Ownership (TCO) in Global Sourcing discipline rather than short-term quarterly optics; (2) establishing automated fortnightly early-warning telemetry tracking cash conversion, SLA adherence, and vendor/customer concentration thresholds from Exhibit 1; and (3) ring-fencing contingency liquidity buffers to absorb potential macroeconomic or regulatory shocks without halting core operations.",
+          "Furthermore, independent board advisors emphasized that any transformational investment inside Deccan Cold-Chain & Pharma Logistics Ltd. must withstand three rigorous stress tests: first, whether operating teams possess the analytical bandwidth and technical talent to execute without disrupting peak-quarter customer deliveries across Hyderabad & Mumbai Pharma Corridor, India; second, whether downside margin compression of 150–200 basis points would breach internal working-capital or credit thresholds; and third, whether cross-functional governance reviews—spanning finance, procurement, HR, and frontline operations—provide auditable transparency on monthly return-on-investment realization and corrective accountability.",
+          "Equally critical is external stakeholder communication: commercial lenders, key institutional customers, and regulatory monitors closely track whether leadership at Deccan Cold-Chain & Pharma Logistics Ltd. commits to credible, evidence-backed resource allocation rather than reactive patchwork adjustments. Senior executives therefore requested an integrated quantitative evaluation reconciling short-term operating friction with durable multi-year capability building.",
+          "As Monday morning's Board review approaches, stakeholders agree that postponing structural reform is no longer viable. Every alternative under evaluation carries distinct trade-offs across capital intensity, organizational bandwidth, margin resilience, and competitive defensibility in SUPPLY-CHAIN. Choosing the optimal roadmap demands disciplined quantitative synthesis of the audited exhibits paired with decisive executive accountability and clear 12-month milestone tracking."
+        ],
+        "bullets": [
+          "Establish a 90-day Stage-Gate Governance Charter with explicit weekly variance escalation triggers anchored to Exhibit 1 metrics.",
+          "Conduct downside sensitivity stress-testing (±15% demand variance and ±150 bps cost inflation) prior to full capital commitment.",
+          "Publish transparent cross-functional milestone ownership linking Kraljic Matrix (Strategic, Bottleneck, Leverage, Non-Critical Items), Total Cost of Ownership (TCO) in Global Sourcing outcomes directly to executive quarterly reviews."
+        ]
+      }
+    ],
+    "data_tables": [
+      {
+        "title": "Exhibit 1: Deccan Cold-Chain — Supply Chain Performance & Risk Metrics (FY23–FY24)",
+        "columns": [
+          "Supply Chain Dimension",
+          "FY23 Baseline",
+          "FY24 Disruption Stress",
+          "Industry Top-Quartile"
+        ],
+        "rows": [
+          [
+            "On-Time In-Full (OTIF) Delivery %",
+            "94.2%",
+            "85.6%",
+            "97.5%"
+          ],
+          [
+            "Thermal Excursion Spoilage Cost",
+            "₹1.4 Crore",
+            "₹4.6 Crore",
+            "< ₹0.6 Crore"
+          ],
+          [
+            "Sensor Supplier Lead Time (Days)",
+            "18 Days",
+            "45 Days (Import Delay)",
+            "7–10 Days (Dual-Sourced)"
+          ],
+          [
+            "Inventory Turnover Ratio",
+            "8.4x",
+            "5.9x",
+            "9.5x"
+          ],
+          [
+            "Annual Freight & Stockout Penalty",
+            "₹3.1 Crore",
+            "₹7.8 Crore",
+            "₹1.8 Crore"
+          ]
+        ]
+      },
+      {
+        "title": "Exhibit 2: Kraljic SKU Classification & EOQ Input Parameters (Corrugated Cold-Boxes)",
+        "columns": [
+          "Category / Parameter",
+          "Classification / Figure",
+          "Annual Demand / Impact",
+          "Current Sourcing Policy"
+        ],
+        "rows": [
+          [
+            "German Thermal Data-Loggers",
+            "Kraljic: Bottleneck Item",
+            "48,000 Units / yr (₹18 Cr risk)",
+            "100% Single Import Source"
+          ],
+          [
+            "Active Gel-Pack Refrigerants",
+            "Kraljic: Strategic Item",
+            "₹22 Cr Annual Spend",
+            "Long-term Dual Contract"
+          ],
+          [
+            "Cold-Box Corrugated Cartons",
+            "Kraljic: Leverage Item",
+            "D = 1,20,000 Units; S = ₹2,500; H = ₹24/unit",
+            "Ad-hoc Monthly Orders"
+          ],
+          [
+            "Regional Road Reefer Capacity",
+            "Kraljic: Strategic Service",
+            "65% Asset Utilization",
+            "Hybrid Hub-and-Spoke"
+          ]
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "bloom_verb": "Diagnose & Compare",
+      "text": "Using Exhibit 1 and Exhibit 2, diagnose the core operational root causes confronting Deccan Cold-Chain & Pharma Logistics Ltd. in Kraljic Matrix (Strategic, Bottleneck, Leverage, Non-Critical Items). Compare the strategic and quantitative trade-offs across the three executive options presented to Raghavendra Rao (Chief Supply Chain Officer).",
+      "concepts": [
+        "Kraljic Matrix (Strategic, Bottleneck, Leverage, Non-Critical Items)",
+        "Kraljic Purchasing Portfolio Matrix",
+        "Quantitative Exhibit Analysis"
+      ],
+      "marks": 20,
+      "co": "CO1",
+      "k_level": "K4"
+    },
+    {
+      "id": "Q2",
+      "bloom_verb": "Evaluate & Recommend",
+      "text": "Evaluate how Deccan Cold-Chain & Pharma Logistics Ltd. should apply Economic Order Quantity (EOQ) Model to design a phased, risk-mitigated implementation roadmap over the next 12 months. Justify your recommended path using exact figures from Exhibit 1 and Exhibit 2.",
+      "concepts": [
+        "Total Cost of Ownership (TCO) in Global Sourcing",
+        "Economic Order Quantity (EOQ) Model",
+        "Implementation Governance"
+      ],
+      "marks": 20,
+      "co": "CO2",
+      "k_level": "K5"
+    }
+  ],
+  "answers": [
+    {
+      "question_id": "Q1",
+      "word_count": 500,
+      "introduction": "Analyzing Deccan Cold-Chain & Pharma Logistics Ltd.'s current performance bottlenecks in Supply Chain requires moving past surface-level topline pressure to examine structural unit metrics documented in Exhibit 1 and Exhibit 2.",
+      "sections": [
+        {
+          "heading": "1. Diagnostic Root-Cause Findings (Kraljic Matrix (Strategic, Bottleneck, Leverage, Non-Critical Items))",
+          "points": [
+            "Metric Variance Observed: Exhibit 1 clearly highlights acute regression across primary operational/economic benchmarks (On-Time In-Full (OTIF) Delivery %: 85.6%; Thermal Excursion Spoilage Cost: ₹4.6 Crore).",
+            "Structural Exposure: Exhibit 2 confirms that ignoring Kraljic Matrix (Strategic, Bottleneck, Leverage, Non-Critical Items) concentrates failure risk while inflating avoidable operating penalties."
+          ]
+        },
+        {
+          "heading": "2. Cross-Option Trade-off Evaluation",
+          "points": [
+            "Path A (Kraljic Nearshoring + EOQ Centralization — ₹12.0 Cr Working Capital) offers rapid stabilization with lower capital strain, whereas Path B (Direct Point-to-Point Reefer Fleet Expansion — ₹32.0 Cr CapEx) demands heavy upfront outlay and prolonged transition risk.",
+            "Integrating Kraljic Purchasing Portfolio Matrix isolates the highest-ROI intervention lever rather than over-spending across non-constraining stages."
+          ],
+          "evaluation": [
+            "Prioritizing high-leverage interventions backed by Exhibit 2 thresholds maximizes net economic benefit while preserving liquidity."
+          ],
+          "limitation": "Requires disciplined cross-functional change management and bi-weekly KPI telemetry reviews.",
+          "overall": "Disciplined quantitative targeting outperforms undifferentiated capital spending."
+        }
+      ],
+      "comparison_table": {
+        "columns": [
+          "Evaluation Criterion",
+          "Path A",
+          "Path B",
+          "Path C"
+        ],
+        "rows": [
+          [
+            "Upfront Capital Intensity",
+            "Low to Moderate",
+            "Highest Capital Commitment",
+            "Targeted / Balanced"
+          ],
+          [
+            "Speed to Impact",
+            "Fast (3–6 Months)",
+            "Slow (14–24 Months)",
+            "Phased (6–9 Months)"
+          ],
+          [
+            "Operational Risk",
+            "Low execution complexity",
+            "High integration disruption",
+            "Contained via phased gates"
+          ],
+          [
+            "Strategic Scalability",
+            "Moderate upside ceiling",
+            "High long-term ceiling",
+            "Optimal risk-adjusted ROI"
+          ]
+        ]
+      },
+      "conclusion": "By diagnosing bottlenecks directly from Exhibit 1 and applying Kraljic Purchasing Portfolio Matrix, leadership avoids capital waste and stabilizes core enterprise SLA performance."
+    },
+    {
+      "question_id": "Q2",
+      "word_count": 485,
+      "introduction": "Effective execution in Supply Chain requires translating analytical frameworks into a sequenced 12-month governance roadmap anchored to Exhibit 2 economics.",
+      "sections": [
+        {
+          "heading": "1. Phased Implementation via Economic Order Quantity (EOQ) Model",
+          "points": [
+            "Phase 1 (Days 1–90): Lock baseline KPIs from Exhibit 1 (94.2% -> 85.6% gap), align Sneha Kulkarni (VP Procurement & Network Design) accountability, and launch rapid containment wins.",
+            "Phase 2 (Months 4–9): Deploy core structural interventions tied to Exhibit 2 cost-benefit payback milestones.",
+            "Phase 3 (Months 10–12): Institutionalize automated audit dashboards to prevent regression."
+          ],
+          "evaluation": [
+            "Phased stage-gate funding preserves optionality while verifying measurable productivity lift at Day 90.",
+            "Connecting executive incentives to Exhibit 1 target metrics resolves cross-functional resistance."
+          ],
+          "limitation": "Legacy workflow habits and supplier/stakeholder coordination lag can compress Month-3 gains without active executive sponsorship.",
+          "overall": "High-conviction execution roadmap aligning financial discipline with competitive resilience."
+        }
+      ],
+      "overall_assessment": "Combining targeted bottleneck optimization with strict governance checkpoints yields the strongest risk-adjusted outcome for Deccan Cold-Chain & Pharma Logistics Ltd..",
+      "conclusion": "Raghavendra Rao (Chief Supply Chain Officer) should secure Board sign-off for the phased, metrics-driven transformation option anchored around Kraljic Matrix (Strategic, Bottleneck, Leverage, Non-Critical Items) and Total Cost of Ownership (TCO) in Global Sourcing, backed by 90-day stage-gate reviews."
+    }
+  ],
+  "teaching_notes": {
+    "synopsis": "Examines Deccan Cold-Chain & Pharma Logistics Ltd. in Pharmaceutical Cold-Chain & Multi-Modal Distribution (Hyderabad & Mumbai Pharma Corridor, India) confronting acute Supply Chain trade-offs around Kraljic Matrix (Strategic, Bottleneck, Leverage, Non-Critical Items) and Total Cost of Ownership (TCO) in Global Sourcing. Requires synthesizing Exhibits 1 and 2 into a capital-disciplined roadmap.",
+    "objectives": [
+      "Diagnose enterprise operational friction in Supply Chain using empirical multi-year metrics.",
+      "Apply Kraljic Purchasing Portfolio Matrix and Economic Order Quantity (EOQ) Model to evaluate competing capital alternatives.",
+      "Formulate a risk-mitigated 12-month board implementation roadmap."
+    ],
+    "teaching_approach": "Start with cold call on the Exhibit 1 bottleneck numbers; debate Alternative 1 vs 2 vs 3 on board; conclude with Exhibit 2 ROI & governance gates.",
+    "frameworks": [
+      "Kraljic Purchasing Portfolio Matrix",
+      "Economic Order Quantity (EOQ) Model",
+      "Hub-and-Spoke vs. Direct Distribution",
+      "Resilience & Dual-Sourcing Strategy"
+    ],
+    "common_mistakes": [
+      "Recommending the most expensive capital option without computing payback or transition disruption in Exhibit 2.",
+      "Proposing vague conceptual fixes disconnected from specific numerical KPIs in Exhibit 1."
+    ],
+    "marking_scheme": [
+      {
+        "criterion": "Diagnostic accuracy grounded in Exhibit 1 & 2 figures",
+        "marks": 14
+      },
+      {
+        "criterion": "Rigorous comparative evaluation using Kraljic Purchasing Portfolio Matrix",
+        "marks": 14
+      },
+      {
+        "criterion": "Actionable 12-month execution roadmap & risk governance",
+        "marks": 12
+      }
+    ]
+  },
+  "quality": {
+    "facts_to_verify": [
+      "Contemporary Indian Pharmaceutical Cold-Chain & Multi-Modal Distribution sector operating benchmarks",
+      "Regulatory compliance thresholds applicable to Supply Chain"
+    ],
+    "illustrative_figures": [
+      "On-Time In-Full (OTIF) Delivery %: 85.6%",
+      "Thermal Excursion Spoilage Cost: ₹4.6 Crore",
+      "Sensor Supplier Lead Time (Days): 45 Days (Import Delay)"
+    ]
+  }
+}

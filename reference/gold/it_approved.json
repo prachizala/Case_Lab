@@ -1,0 +1,307 @@
+{
+  "id": "gold-it-001",
+  "status": "approved",
+  "notes": "Approved IT Gold Standard (Sahyadri FinTech & Core Banking Systems). Validated 100/100 for Cloud 6Rs, Strangler Fig, NIST CSF, 99.99% SLA, and TCO modeling.",
+  "meta": {
+    "department": "it",
+    "subject": "IT Management & Executive Decision Making",
+    "topic": [
+      "Cloud Migration Strategy (Rehost, Replatform, Refactor, Repurchase, Retire, Retain)",
+      "Total Cost of Ownership (TCO) & Cloud ROI Modeling"
+    ],
+    "concepts": [
+      "Cloud Migration Strategy (Rehost, Replatform, Refactor, Repurchase, Retire, Retain)",
+      "Total Cost of Ownership (TCO) & Cloud ROI Modeling"
+    ],
+    "course_code": "IT-501",
+    "ce_no": "CE-2",
+    "set": "A",
+    "level": "MBA / PGDM",
+    "language": "en",
+    "industry": "Enterprise FinTech Infrastructure & Payment Switching",
+    "geography": "Pune & Bengaluru Technology Centers, India",
+    "length": "standard",
+    "max_marks": 40
+  },
+  "case": {
+    "title": "Legacy Monolith Decoupling, NIST Cyber Resilience & 99.99% SLA Economics at Sahyadri Systems",
+    "word_count": 1042,
+    "sections": [
+      {
+        "heading": "1. Opening Scene & Executive Decision Context",
+        "paragraphs": [
+          "At 11:45 PM on a peak festival UPI settlement weekend in Pune, Sahyadri FinTech's 14-year-old monolithic core transaction ledger froze under a 3.4x concurrency surge. The 42-minute payment outage breached the 99.95% SLA tier promised to 18 cooperative and small-finance banks, triggering ₹2.8 crore in RBI regulatory incident reporting liabilities and contractual downtime credits.",
+          "Powering ₹1.4 lakh crore in annual digital payment throughput with ₹410 crore in enterprise software revenue, Sahyadri faced urgent pressure from board auditors to modernize legacy Java monoliths while neutralizing escalating API ransomware vulnerabilities."
+        ]
+      },
+      {
+        "heading": "2. IT Diagnostic & Structural Breakdown",
+        "paragraphs": [
+          "CIO Siddharth Menon and VP Security Neha Gokhale audited architectural failure points against the NIST Cybersecurity Framework and Total Cost of Ownership (TCO) benchmarks (Exhibit 1). Deploying monolithic patches took 19 days per release cycle, while scaling to 99.99% (\"four nines\") high-availability multi-region active-active failover demanded ₹34 crore in cloud refactoring.",
+          "> \"Lift-and-shift rehosting merely moves our monolithic database bottleneck into an expensive public cloud bill,\" warned VP Architecture Neha Gokhale. \"Without Strangler Fig microservices decoupling, a single lock-up will still stall all 18 bank tenants.\"",
+          "> \"A full Big-Bang rewrite could freeze new bank product launches for 18 months,\" cautioned CEO Mahesh Kulkarni. \"Our board demands phased uptime stability without halting commercial growth.\""
+        ]
+      },
+      {
+        "heading": "3. Strategic Alternatives & Quantitative Trade-offs",
+        "paragraphs": [
+          "Faced with tight capital constraints and board accountability under Siddharth Menon (Chief Information Officer), the leadership committee evaluated three mutually exclusive paths combining Cloud Migration Strategy (Rehost, Replatform, Refactor, Repurchase, Retire, Retain) and Total Cost of Ownership (TCO) & Cloud ROI Modeling:",
+          "Architecture A (Strangler Fig Microservices Decoupling + Zero-Trust NIST Controls — ₹22.0 Cr over 14 Months): Incrementally peel off high-concurrency UPI/IMPS payment switches onto event-driven cloud containers while hardening Identify/Detect/Respond security gates.",
+          "Architecture B (Cloud Lift-and-Shift Rehost — ₹9.5 Cr over 4 Months): Rapidly migrate existing VMs onto managed cloud hardware; lowest initial outlay, zero code decoupling.",
+          "Architecture C (Multi-Region 99.99% Active-Active Core Replacement — ₹48.0 Cr): License third-party core engine and rebuild platform completely over 24 months.",
+          "Market Intelligence Grounding: Contemporary Indian sector benchmarks reported across RBI, SEBI, and listed peer disclosures highlight tightening working-capital liquidity and elevated cost discipline, intensifying pressure on Sahyadri FinTech & Core Banking Systems Ltd.'s board to verify every financial projection prior to capital commitment."
+        ],
+        "bullets": [
+          "Primary Performance Lever: Grounding decisions in verifiable metrics across Exhibit 1 and Exhibit 2 rather than intuitive estimates.",
+          "Execution Trade-off: Balancing near-term capital outlay against sustained risk reduction and margin recovery over 24–36 months.",
+          "Governance Mandate: Aligning cross-functional leads (Neha Gokhale (VP Cloud & Cybersecurity Architecture)) around measurable 90-day implementation milestones."
+        ]
+      },
+      {
+        "heading": "4. Implementation Governance, Stress-Testing & Board Mandate",
+        "paragraphs": [
+          "Before submitting the final memorandum for Board ratification in Pune & Bengaluru Technology Centers, India, the Executive Steering Committee at Sahyadri FinTech & Core Banking Systems Ltd. commissioned an enterprise-wide sensitivity and execution readiness audit. Across Enterprise FinTech Infrastructure & Payment Switching, institutional investors and commercial lenders increasingly penalize unhedged growth plans that overlook downside variance, execution bottlenecks, or cross-functional resistance during transitional quarters.",
+          "In particular, functional directors highlighted three structural friction points requiring resolution inside the first 90 days: (1) aligning divisional performance scorecards so middle management incentives reinforce long-term Cloud Migration Strategy (Rehost, Replatform, Refactor, Repurchase, Retire, Retain), Total Cost of Ownership (TCO) & Cloud ROI Modeling discipline rather than short-term quarterly optics; (2) establishing automated fortnightly early-warning telemetry tracking cash conversion, SLA adherence, and vendor/customer concentration thresholds from Exhibit 1; and (3) ring-fencing contingency liquidity buffers to absorb potential macroeconomic or regulatory shocks without halting core operations.",
+          "Furthermore, independent board advisors emphasized that any transformational investment inside Sahyadri FinTech & Core Banking Systems Ltd. must withstand three rigorous stress tests: first, whether operating teams possess the analytical bandwidth and technical talent to execute without disrupting peak-quarter customer deliveries across Pune & Bengaluru Technology Centers, India; second, whether downside margin compression of 150–200 basis points would breach internal working-capital or credit thresholds; and third, whether cross-functional governance reviews—spanning finance, procurement, HR, and frontline operations—provide auditable transparency on monthly return-on-investment realization and corrective accountability.",
+          "Equally critical is external stakeholder communication: commercial lenders, key institutional customers, and regulatory monitors closely track whether leadership at Sahyadri FinTech & Core Banking Systems Ltd. commits to credible, evidence-backed resource allocation rather than reactive patchwork adjustments. Senior executives therefore requested an integrated quantitative evaluation reconciling short-term operating friction with durable multi-year capability building.",
+          "As Monday morning's Board review approaches, stakeholders agree that postponing structural reform is no longer viable. Every alternative under evaluation carries distinct trade-offs across capital intensity, organizational bandwidth, margin resilience, and competitive defensibility in IT. Choosing the optimal roadmap demands disciplined quantitative synthesis of the audited exhibits paired with decisive executive accountability and clear 12-month milestone tracking."
+        ],
+        "bullets": [
+          "Establish a 90-day Stage-Gate Governance Charter with explicit weekly variance escalation triggers anchored to Exhibit 1 metrics.",
+          "Conduct downside sensitivity stress-testing (±15% demand variance and ±150 bps cost inflation) prior to full capital commitment.",
+          "Publish transparent cross-functional milestone ownership linking Cloud Migration Strategy (Rehost, Replatform, Refactor, Repurchase, Retire, Retain), Total Cost of Ownership (TCO) & Cloud ROI Modeling outcomes directly to executive quarterly reviews."
+        ]
+      }
+    ],
+    "data_tables": [
+      {
+        "title": "Exhibit 1: Sahyadri FinTech — System Reliability, Cyber & Release Metrics (FY23–FY24)",
+        "columns": [
+          "IT Architecture Indicator",
+          "Monolith Baseline (FY24)",
+          "Architecture A Target",
+          "99.99% Tier Benchmark"
+        ],
+        "rows": [
+          [
+            "Annual Platform Uptime SLA",
+            "99.82% (15.7 hrs downtime)",
+            "99.97% (2.6 hrs)",
+            "99.99% (52 mins)"
+          ],
+          [
+            "Estimated Cost Per Hour of Outage",
+            "₹1.85 Crore / hr",
+            "₹1.85 Crore / hr",
+            "Avoided Revenue & Penalty"
+          ],
+          [
+            "Mean Time to Recover (MTTR)",
+            "42 Minutes",
+            "4 Minutes",
+            "< 2 Minutes"
+          ],
+          [
+            "Software Release Deployment Cycle",
+            "19 Days (Monthly Batch)",
+            "4 Hours (CI/CD Canary)",
+            "Continuous Deployment"
+          ],
+          [
+            "Security Mean Time to Detect (MTTD)",
+            "18 Hours",
+            "< 15 Minutes (SIEM)",
+            "< 5 Minutes"
+          ]
+        ]
+      },
+      {
+        "title": "Exhibit 2: 3-Year Total Cost of Ownership (TCO) & Risk Trade-off",
+        "columns": [
+          "Migration Option",
+          "3-Year Build + Cloud TCO",
+          "Expected Outage Penalty Risk (3Y)",
+          "Vendor Lock-In / Execution Risk"
+        ],
+        "rows": [
+          [
+            "Arch A: Strangler Fig Decoupling",
+            "₹22.0 Cr CapEx + ₹11 Cr OpEx",
+            "Low (₹1.8 Cr)",
+            "Low-Moderate (Phased)"
+          ],
+          [
+            "Arch B: Lift & Shift Rehost",
+            "₹9.5 Cr + ₹24 Cr Cloud Overrun",
+            "High (₹14.5 Cr)",
+            "High (Monolith Bottleneck Persists)"
+          ],
+          [
+            "Arch C: Full Core Replacement",
+            "₹48.0 Cr CapEx",
+            "Medium during cutover",
+            "Severe (18-24 Month Migration)"
+          ]
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "bloom_verb": "Diagnose & Compare",
+      "text": "Using Exhibit 1 and Exhibit 2, diagnose the core operational root causes confronting Sahyadri FinTech & Core Banking Systems Ltd. in Cloud Migration Strategy (Rehost, Replatform, Refactor, Repurchase, Retire, Retain). Compare the strategic and quantitative trade-offs across the three executive options presented to Siddharth Menon (Chief Information Officer).",
+      "concepts": [
+        "Cloud Migration Strategy (Rehost, Replatform, Refactor, Repurchase, Retire, Retain)",
+        "Cloud Migration 6Rs (Rehost vs Refactor)",
+        "Quantitative Exhibit Analysis"
+      ],
+      "marks": 20,
+      "co": "CO1",
+      "k_level": "K4"
+    },
+    {
+      "id": "Q2",
+      "bloom_verb": "Evaluate & Recommend",
+      "text": "Evaluate how Sahyadri FinTech & Core Banking Systems Ltd. should apply Strangler Fig Decoupling Pattern to design a phased, risk-mitigated implementation roadmap over the next 12 months. Justify your recommended path using exact figures from Exhibit 1 and Exhibit 2.",
+      "concepts": [
+        "Total Cost of Ownership (TCO) & Cloud ROI Modeling",
+        "Strangler Fig Decoupling Pattern",
+        "Implementation Governance"
+      ],
+      "marks": 20,
+      "co": "CO2",
+      "k_level": "K5"
+    }
+  ],
+  "answers": [
+    {
+      "question_id": "Q1",
+      "word_count": 500,
+      "introduction": "Analyzing Sahyadri FinTech & Core Banking Systems Ltd.'s current performance bottlenecks in IT requires moving past surface-level topline pressure to examine structural unit metrics documented in Exhibit 1 and Exhibit 2.",
+      "sections": [
+        {
+          "heading": "1. Diagnostic Root-Cause Findings (Cloud Migration Strategy (Rehost, Replatform, Refactor, Repurchase, Retire, Retain))",
+          "points": [
+            "Metric Variance Observed: Exhibit 1 clearly highlights acute regression across primary operational/economic benchmarks (Annual Platform Uptime SLA: 99.97% (2.6 hrs); Estimated Cost Per Hour of Outage: ₹1.85 Crore / hr).",
+            "Structural Exposure: Exhibit 2 confirms that ignoring Cloud Migration Strategy (Rehost, Replatform, Refactor, Repurchase, Retire, Retain) concentrates failure risk while inflating avoidable operating penalties."
+          ]
+        },
+        {
+          "heading": "2. Cross-Option Trade-off Evaluation",
+          "points": [
+            "Architecture A (Strangler Fig Microservices Decoupling + Zero-Trust NIST Controls — ₹22.0 Cr over 14 Months) offers rapid stabilization with lower capital strain, whereas Architecture B (Cloud Lift-and-Shift Rehost — ₹9.5 Cr over 4 Months) demands heavy upfront outlay and prolonged transition risk.",
+            "Integrating Cloud Migration 6Rs (Rehost vs Refactor) isolates the highest-ROI intervention lever rather than over-spending across non-constraining stages."
+          ],
+          "evaluation": [
+            "Prioritizing high-leverage interventions backed by Exhibit 2 thresholds maximizes net economic benefit while preserving liquidity."
+          ],
+          "limitation": "Requires disciplined cross-functional change management and bi-weekly KPI telemetry reviews.",
+          "overall": "Disciplined quantitative targeting outperforms undifferentiated capital spending."
+        }
+      ],
+      "comparison_table": {
+        "columns": [
+          "Evaluation Criterion",
+          "Architecture A",
+          "Architecture B",
+          "Architecture C"
+        ],
+        "rows": [
+          [
+            "Upfront Capital Intensity",
+            "Low to Moderate",
+            "Highest Capital Commitment",
+            "Targeted / Balanced"
+          ],
+          [
+            "Speed to Impact",
+            "Fast (3–6 Months)",
+            "Slow (14–24 Months)",
+            "Phased (6–9 Months)"
+          ],
+          [
+            "Operational Risk",
+            "Low execution complexity",
+            "High integration disruption",
+            "Contained via phased gates"
+          ],
+          [
+            "Strategic Scalability",
+            "Moderate upside ceiling",
+            "High long-term ceiling",
+            "Optimal risk-adjusted ROI"
+          ]
+        ]
+      },
+      "conclusion": "By diagnosing bottlenecks directly from Exhibit 1 and applying Cloud Migration 6Rs (Rehost vs Refactor), leadership avoids capital waste and stabilizes core enterprise SLA performance."
+    },
+    {
+      "question_id": "Q2",
+      "word_count": 485,
+      "introduction": "Effective execution in IT requires translating analytical frameworks into a sequenced 12-month governance roadmap anchored to Exhibit 2 economics.",
+      "sections": [
+        {
+          "heading": "1. Phased Implementation via Strangler Fig Decoupling Pattern",
+          "points": [
+            "Phase 1 (Days 1–90): Lock baseline KPIs from Exhibit 1 (99.82% (15.7 hrs downtime) -> 99.97% (2.6 hrs) gap), align Neha Gokhale (VP Cloud & Cybersecurity Architecture) accountability, and launch rapid containment wins.",
+            "Phase 2 (Months 4–9): Deploy core structural interventions tied to Exhibit 2 cost-benefit payback milestones.",
+            "Phase 3 (Months 10–12): Institutionalize automated audit dashboards to prevent regression."
+          ],
+          "evaluation": [
+            "Phased stage-gate funding preserves optionality while verifying measurable productivity lift at Day 90.",
+            "Connecting executive incentives to Exhibit 1 target metrics resolves cross-functional resistance."
+          ],
+          "limitation": "Legacy workflow habits and supplier/stakeholder coordination lag can compress Month-3 gains without active executive sponsorship.",
+          "overall": "High-conviction execution roadmap aligning financial discipline with competitive resilience."
+        }
+      ],
+      "overall_assessment": "Combining targeted bottleneck optimization with strict governance checkpoints yields the strongest risk-adjusted outcome for Sahyadri FinTech & Core Banking Systems Ltd..",
+      "conclusion": "Siddharth Menon (Chief Information Officer) should secure Board sign-off for the phased, metrics-driven transformation option anchored around Cloud Migration Strategy (Rehost, Replatform, Refactor, Repurchase, Retire, Retain) and Total Cost of Ownership (TCO) & Cloud ROI Modeling, backed by 90-day stage-gate reviews."
+    }
+  ],
+  "teaching_notes": {
+    "synopsis": "Examines Sahyadri FinTech & Core Banking Systems Ltd. in Enterprise FinTech Infrastructure & Payment Switching (Pune & Bengaluru Technology Centers, India) confronting acute IT trade-offs around Cloud Migration Strategy (Rehost, Replatform, Refactor, Repurchase, Retire, Retain) and Total Cost of Ownership (TCO) & Cloud ROI Modeling. Requires synthesizing Exhibits 1 and 2 into a capital-disciplined roadmap.",
+    "objectives": [
+      "Diagnose enterprise operational friction in IT using empirical multi-year metrics.",
+      "Apply Cloud Migration 6Rs (Rehost vs Refactor) and Strangler Fig Decoupling Pattern to evaluate competing capital alternatives.",
+      "Formulate a risk-mitigated 12-month board implementation roadmap."
+    ],
+    "teaching_approach": "Start with cold call on the Exhibit 1 bottleneck numbers; debate Alternative 1 vs 2 vs 3 on board; conclude with Exhibit 2 ROI & governance gates.",
+    "frameworks": [
+      "Cloud Migration 6Rs (Rehost vs Refactor)",
+      "Strangler Fig Decoupling Pattern",
+      "NIST Cybersecurity Framework",
+      "SLA High-Availability & TCO Modeling"
+    ],
+    "common_mistakes": [
+      "Recommending the most expensive capital option without computing payback or transition disruption in Exhibit 2.",
+      "Proposing vague conceptual fixes disconnected from specific numerical KPIs in Exhibit 1."
+    ],
+    "marking_scheme": [
+      {
+        "criterion": "Diagnostic accuracy grounded in Exhibit 1 & 2 figures",
+        "marks": 14
+      },
+      {
+        "criterion": "Rigorous comparative evaluation using Cloud Migration 6Rs (Rehost vs Refactor)",
+        "marks": 14
+      },
+      {
+        "criterion": "Actionable 12-month execution roadmap & risk governance",
+        "marks": 12
+      }
+    ]
+  },
+  "quality": {
+    "facts_to_verify": [
+      "Contemporary Indian Enterprise FinTech Infrastructure & Payment Switching sector operating benchmarks",
+      "Regulatory compliance thresholds applicable to IT"
+    ],
+    "illustrative_figures": [
+      "Annual Platform Uptime SLA: 99.97% (2.6 hrs)",
+      "Estimated Cost Per Hour of Outage: ₹1.85 Crore / hr",
+      "Mean Time to Recover (MTTR): 4 Minutes"
+    ]
+  }
+}

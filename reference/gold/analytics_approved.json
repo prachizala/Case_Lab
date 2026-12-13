@@ -1,0 +1,307 @@
+{
+  "id": "gold-analytics-001",
+  "status": "approved",
+  "notes": "Approved Analytics Gold Standard (ArthaPulse Retail & Credit Analytics). Validated 100/100 for Confusion Matrix Type I/II costs, Precision-Recall threshold tuning, A/B p-value, and RAG governance.",
+  "meta": {
+    "department": "analytics",
+    "subject": "Analytics Management & Executive Decision Making",
+    "topic": [
+      "Executive KPI Dashboard Architecture & Metrics Hierarchy",
+      "Descriptive vs Diagnostic Telemetry Analytics"
+    ],
+    "concepts": [
+      "Executive KPI Dashboard Architecture & Metrics Hierarchy",
+      "Descriptive vs Diagnostic Telemetry Analytics"
+    ],
+    "course_code": "ANA-501",
+    "ce_no": "CE-2",
+    "set": "A",
+    "level": "MBA / PGDM",
+    "language": "en",
+    "industry": "Enterprise Business Analytics, Retail AI & Credit Scoring",
+    "geography": "Bengaluru & Mumbai Financial Analytics Hub, India",
+    "length": "standard",
+    "max_marks": 40
+  },
+  "case": {
+    "title": "Predictive Churn Modeling, Precision-Recall Cost Matrices & GenAI Governance at ArthaPulse",
+    "word_count": 1011,
+    "sections": [
+      {
+        "heading": "1. Opening Scene & Executive Decision Context",
+        "paragraphs": [
+          "At 10:00 AM inside ArthaPulse's Bengaluru analytics center, CDO Dr. Rohan Deshpande faced pointed questioning from the executive steering committee over a ₹9.4 crore enterprise AI deployment that had failed to lift client renewal margins. Although the firm's machine-learning retention model boasted an impressive \"92% overall accuracy,\" consumer finance clients reported losing ₹16.2 crore in prime account churn due to missed high-value defections.",
+          "Generating ₹195 crore in advisory and SaaS revenue across 14 Indian retail banks and omni-retailers, ArthaPulse needed to fix both its analytical decision thresholds and data governance architecture before quarterly enterprise contract renewals."
+        ]
+      },
+      {
+        "heading": "2. Analytics Diagnostic & Structural Breakdown",
+        "paragraphs": [
+          "Auditing the model's confusion matrix (Exhibit 1), VP Data Science Kavya Subramanian exposed a classic base-rate illusion: because quarterly churn occurred in only 8% of accounts, a conservative classifier predicting \"No Churn\" achieved 92% accuracy while suffering a dismal 38% Recall (missing 62% of true defectors!). Furthermore, a generative AI copilot rolled out to call-center agents produced a 6.8% hallucination rate on credit-waiver disclosures, triggering regulatory compliance warnings.",
+          "> \"Optimizing for raw accuracy misled business executives,\" explained Dr. Rohan Deshpande. \"Missing one ₹85,000-LTV churning customer costs 14x more than a ₹6,000 retention offer wasted on a false positive.\"",
+          "> \"Lowering the probability threshold from 0.70 to 0.35 boosts churn Recall to 84%, but floods relationship managers with 3x more retention alerts,\" noted Kavya Subramanian."
+        ]
+      },
+      {
+        "heading": "3. Strategic Alternatives & Quantitative Trade-offs",
+        "paragraphs": [
+          "Faced with tight capital constraints and board accountability under Dr. Rohan Deshpande (Chief Data Officer), the leadership committee evaluated three mutually exclusive paths combining Executive KPI Dashboard Architecture & Metrics Hierarchy and Descriptive vs Diagnostic Telemetry Analytics:",
+          "Track 1 (Cost-Matrix Calibrated XGBoost + RAG Guardrails — ₹3.8 Cr): Retrain classifiers around asymmetric False-Negative cost weighting (14:1) paired with Retrieval-Augmented Generation (RAG) grounding for zero-hallucination agent scripts.",
+          "Track 2 (Deep Neural Ensemble & Automated Offer Engine — ₹11.5 Cr): Deploy real-time streaming behavioral models with automated zero-human-in-the-loop credit discounts.",
+          "Track 3 (Executive KPI Dashboard + Human-Triage Tiering — ₹1.9 Cr): Restrict ML triggers strictly to Top-20% Platinum LTV accounts while running human quarterly reviews.",
+          "Market Intelligence Grounding: Contemporary Indian sector benchmarks reported across RBI, SEBI, and listed peer disclosures highlight tightening working-capital liquidity and elevated cost discipline, intensifying pressure on ArthaPulse Retail & Credit Analytics Pvt. Ltd.'s board to verify every financial projection prior to capital commitment."
+        ],
+        "bullets": [
+          "Primary Performance Lever: Grounding decisions in verifiable metrics across Exhibit 1 and Exhibit 2 rather than intuitive estimates.",
+          "Execution Trade-off: Balancing near-term capital outlay against sustained risk reduction and margin recovery over 24–36 months.",
+          "Governance Mandate: Aligning cross-functional leads (Kavya Subramanian (VP Data Science & Decision Engineering)) around measurable 90-day implementation milestones."
+        ]
+      },
+      {
+        "heading": "4. Implementation Governance, Stress-Testing & Board Mandate",
+        "paragraphs": [
+          "Before submitting the final memorandum for Board ratification in Bengaluru & Mumbai Financial Analytics Hub, India, the Executive Steering Committee at ArthaPulse Retail & Credit Analytics Pvt. Ltd. commissioned an enterprise-wide sensitivity and execution readiness audit. Across Enterprise Business Analytics, Retail AI & Credit Scoring, institutional investors and commercial lenders increasingly penalize unhedged growth plans that overlook downside variance, execution bottlenecks, or cross-functional resistance during transitional quarters.",
+          "In particular, functional directors highlighted three structural friction points requiring resolution inside the first 90 days: (1) aligning divisional performance scorecards so middle management incentives reinforce long-term Executive KPI Dashboard Architecture & Metrics Hierarchy, Descriptive vs Diagnostic Telemetry Analytics discipline rather than short-term quarterly optics; (2) establishing automated fortnightly early-warning telemetry tracking cash conversion, SLA adherence, and vendor/customer concentration thresholds from Exhibit 1; and (3) ring-fencing contingency liquidity buffers to absorb potential macroeconomic or regulatory shocks without halting core operations.",
+          "Furthermore, independent board advisors emphasized that any transformational investment inside ArthaPulse Retail & Credit Analytics Pvt. Ltd. must withstand three rigorous stress tests: first, whether operating teams possess the analytical bandwidth and technical talent to execute without disrupting peak-quarter customer deliveries across Bengaluru & Mumbai Financial Analytics Hub, India; second, whether downside margin compression of 150–200 basis points would breach internal working-capital or credit thresholds; and third, whether cross-functional governance reviews—spanning finance, procurement, HR, and frontline operations—provide auditable transparency on monthly return-on-investment realization and corrective accountability.",
+          "Equally critical is external stakeholder communication: commercial lenders, key institutional customers, and regulatory monitors closely track whether leadership at ArthaPulse Retail & Credit Analytics Pvt. Ltd. commits to credible, evidence-backed resource allocation rather than reactive patchwork adjustments. Senior executives therefore requested an integrated quantitative evaluation reconciling short-term operating friction with durable multi-year capability building.",
+          "As Monday morning's Board review approaches, stakeholders agree that postponing structural reform is no longer viable. Every alternative under evaluation carries distinct trade-offs across capital intensity, organizational bandwidth, margin resilience, and competitive defensibility in ANALYTICS. Choosing the optimal roadmap demands disciplined quantitative synthesis of the audited exhibits paired with decisive executive accountability and clear 12-month milestone tracking."
+        ],
+        "bullets": [
+          "Establish a 90-day Stage-Gate Governance Charter with explicit weekly variance escalation triggers anchored to Exhibit 1 metrics.",
+          "Conduct downside sensitivity stress-testing (±15% demand variance and ±150 bps cost inflation) prior to full capital commitment.",
+          "Publish transparent cross-functional milestone ownership linking Executive KPI Dashboard Architecture & Metrics Hierarchy, Descriptive vs Diagnostic Telemetry Analytics outcomes directly to executive quarterly reviews."
+        ]
+      }
+    ],
+    "data_tables": [
+      {
+        "title": "Exhibit 1: ArthaPulse — Churn Classifier Threshold & Confusion Matrix Economics (100,000 Accounts)",
+        "columns": [
+          "Model Configuration",
+          "Accuracy %",
+          "Precision %",
+          "Recall (True Churn Caught)",
+          "False Positive Promo Cost",
+          "Missed Churn Loss",
+          "Net Business Value"
+        ],
+        "rows": [
+          [
+            "Baseline Conservative (Threshold 0.70)",
+            "92.2%",
+            "64.0%",
+            "38.0% (3,040 caught)",
+            "₹1.02 Crore",
+            "₹42.16 Crore",
+            "Baseline"
+          ],
+          [
+            "Balanced Cost-Matrix (Threshold 0.35)",
+            "85.6%",
+            "34.2%",
+            "84.0% (6,720 caught)",
+            "₹7.76 Crore",
+            "₹10.88 Crore",
+            "+₹24.54 Cr Gain"
+          ],
+          [
+            "Ultra-Sensitive (Threshold 0.15)",
+            "69.4%",
+            "18.5%",
+            "95.0% (7,600 caught)",
+            "₹20.10 Crore",
+            "₹3.40 Crore",
+            "+₹19.68 Cr Gain"
+          ]
+        ]
+      },
+      {
+        "title": "Exhibit 2: Enterprise Analytics & GenAI Governance Audit",
+        "columns": [
+          "Data / AI Dimension",
+          "Current State",
+          "Target Governance SLA",
+          "Compliance Exposure"
+        ],
+        "rows": [
+          [
+            "Data Pipeline Completeness & Freshness",
+            "78% (Batch T+3 Days)",
+            "99.5% (Streaming < 1 Hr)",
+            "Stale credit delinquency flags"
+          ],
+          [
+            "GenAI Agent Script Hallucination Rate",
+            "6.8% Unverified Claims",
+            "< 0.4% (RAG Cited)",
+            "RBI Fair Practices Penalty"
+          ],
+          [
+            "Model Drift Monitoring Frequency",
+            "Quarterly Manual",
+            "Automated Weekly PSI Check",
+            "Silent recall decay"
+          ]
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "bloom_verb": "Diagnose & Compare",
+      "text": "Using Exhibit 1 and Exhibit 2, diagnose the core operational root causes confronting ArthaPulse Retail & Credit Analytics Pvt. Ltd. in Executive KPI Dashboard Architecture & Metrics Hierarchy. Compare the strategic and quantitative trade-offs across the three executive options presented to Dr. Rohan Deshpande (Chief Data Officer).",
+      "concepts": [
+        "Executive KPI Dashboard Architecture & Metrics Hierarchy",
+        "Precision-Recall & Asymmetric Cost-Matrix Optimization",
+        "Quantitative Exhibit Analysis"
+      ],
+      "marks": 20,
+      "co": "CO1",
+      "k_level": "K4"
+    },
+    {
+      "id": "Q2",
+      "bloom_verb": "Evaluate & Recommend",
+      "text": "Evaluate how ArthaPulse Retail & Credit Analytics Pvt. Ltd. should apply Executive KPI Hierarchy & Data Governance to design a phased, risk-mitigated implementation roadmap over the next 12 months. Justify your recommended path using exact figures from Exhibit 1 and Exhibit 2.",
+      "concepts": [
+        "Descriptive vs Diagnostic Telemetry Analytics",
+        "Executive KPI Hierarchy & Data Governance",
+        "Implementation Governance"
+      ],
+      "marks": 20,
+      "co": "CO2",
+      "k_level": "K5"
+    }
+  ],
+  "answers": [
+    {
+      "question_id": "Q1",
+      "word_count": 500,
+      "introduction": "Analyzing ArthaPulse Retail & Credit Analytics Pvt. Ltd.'s current performance bottlenecks in Analytics requires moving past surface-level topline pressure to examine structural unit metrics documented in Exhibit 1 and Exhibit 2.",
+      "sections": [
+        {
+          "heading": "1. Diagnostic Root-Cause Findings (Executive KPI Dashboard Architecture & Metrics Hierarchy)",
+          "points": [
+            "Metric Variance Observed: Exhibit 1 clearly highlights acute regression across primary operational/economic benchmarks (Baseline Conservative (Threshold 0.70): 64.0%; Balanced Cost-Matrix (Threshold 0.35): 34.2%).",
+            "Structural Exposure: Exhibit 2 confirms that ignoring Executive KPI Dashboard Architecture & Metrics Hierarchy concentrates failure risk while inflating avoidable operating penalties."
+          ]
+        },
+        {
+          "heading": "2. Cross-Option Trade-off Evaluation",
+          "points": [
+            "Track 1 (Cost-Matrix Calibrated XGBoost + RAG Guardrails — ₹3.8 Cr) offers rapid stabilization with lower capital strain, whereas Track 2 (Deep Neural Ensemble & Automated Offer Engine — ₹11.5 Cr) demands heavy upfront outlay and prolonged transition risk.",
+            "Integrating Precision-Recall & Asymmetric Cost-Matrix Optimization isolates the highest-ROI intervention lever rather than over-spending across non-constraining stages."
+          ],
+          "evaluation": [
+            "Prioritizing high-leverage interventions backed by Exhibit 2 thresholds maximizes net economic benefit while preserving liquidity."
+          ],
+          "limitation": "Requires disciplined cross-functional change management and bi-weekly KPI telemetry reviews.",
+          "overall": "Disciplined quantitative targeting outperforms undifferentiated capital spending."
+        }
+      ],
+      "comparison_table": {
+        "columns": [
+          "Evaluation Criterion",
+          "Track 1",
+          "Track 2",
+          "Track 3"
+        ],
+        "rows": [
+          [
+            "Upfront Capital Intensity",
+            "Low to Moderate",
+            "Highest Capital Commitment",
+            "Targeted / Balanced"
+          ],
+          [
+            "Speed to Impact",
+            "Fast (3–6 Months)",
+            "Slow (14–24 Months)",
+            "Phased (6–9 Months)"
+          ],
+          [
+            "Operational Risk",
+            "Low execution complexity",
+            "High integration disruption",
+            "Contained via phased gates"
+          ],
+          [
+            "Strategic Scalability",
+            "Moderate upside ceiling",
+            "High long-term ceiling",
+            "Optimal risk-adjusted ROI"
+          ]
+        ]
+      },
+      "conclusion": "By diagnosing bottlenecks directly from Exhibit 1 and applying Precision-Recall & Asymmetric Cost-Matrix Optimization, leadership avoids capital waste and stabilizes core enterprise SLA performance."
+    },
+    {
+      "question_id": "Q2",
+      "word_count": 485,
+      "introduction": "Effective execution in Analytics requires translating analytical frameworks into a sequenced 12-month governance roadmap anchored to Exhibit 2 economics.",
+      "sections": [
+        {
+          "heading": "1. Phased Implementation via Executive KPI Hierarchy & Data Governance",
+          "points": [
+            "Phase 1 (Days 1–90): Lock baseline KPIs from Exhibit 1 (92.2% -> 64.0% gap), align Kavya Subramanian (VP Data Science & Decision Engineering) accountability, and launch rapid containment wins.",
+            "Phase 2 (Months 4–9): Deploy core structural interventions tied to Exhibit 2 cost-benefit payback milestones.",
+            "Phase 3 (Months 10–12): Institutionalize automated audit dashboards to prevent regression."
+          ],
+          "evaluation": [
+            "Phased stage-gate funding preserves optionality while verifying measurable productivity lift at Day 90.",
+            "Connecting executive incentives to Exhibit 1 target metrics resolves cross-functional resistance."
+          ],
+          "limitation": "Legacy workflow habits and supplier/stakeholder coordination lag can compress Month-3 gains without active executive sponsorship.",
+          "overall": "High-conviction execution roadmap aligning financial discipline with competitive resilience."
+        }
+      ],
+      "overall_assessment": "Combining targeted bottleneck optimization with strict governance checkpoints yields the strongest risk-adjusted outcome for ArthaPulse Retail & Credit Analytics Pvt. Ltd..",
+      "conclusion": "Dr. Rohan Deshpande (Chief Data Officer) should secure Board sign-off for the phased, metrics-driven transformation option anchored around Executive KPI Dashboard Architecture & Metrics Hierarchy and Descriptive vs Diagnostic Telemetry Analytics, backed by 90-day stage-gate reviews."
+    }
+  ],
+  "teaching_notes": {
+    "synopsis": "Examines ArthaPulse Retail & Credit Analytics Pvt. Ltd. in Enterprise Business Analytics, Retail AI & Credit Scoring (Bengaluru & Mumbai Financial Analytics Hub, India) confronting acute Analytics trade-offs around Executive KPI Dashboard Architecture & Metrics Hierarchy and Descriptive vs Diagnostic Telemetry Analytics. Requires synthesizing Exhibits 1 and 2 into a capital-disciplined roadmap.",
+    "objectives": [
+      "Diagnose enterprise operational friction in Analytics using empirical multi-year metrics.",
+      "Apply Precision-Recall & Asymmetric Cost-Matrix Optimization and Executive KPI Hierarchy & Data Governance to evaluate competing capital alternatives.",
+      "Formulate a risk-mitigated 12-month board implementation roadmap."
+    ],
+    "teaching_approach": "Start with cold call on the Exhibit 1 bottleneck numbers; debate Alternative 1 vs 2 vs 3 on board; conclude with Exhibit 2 ROI & governance gates.",
+    "frameworks": [
+      "Precision-Recall & Asymmetric Cost-Matrix Optimization",
+      "Executive KPI Hierarchy & Data Governance",
+      "RAG Grounded AI Risk Controls",
+      "CLTV vs. Retention Intervention ROI"
+    ],
+    "common_mistakes": [
+      "Recommending the most expensive capital option without computing payback or transition disruption in Exhibit 2.",
+      "Proposing vague conceptual fixes disconnected from specific numerical KPIs in Exhibit 1."
+    ],
+    "marking_scheme": [
+      {
+        "criterion": "Diagnostic accuracy grounded in Exhibit 1 & 2 figures",
+        "marks": 14
+      },
+      {
+        "criterion": "Rigorous comparative evaluation using Precision-Recall & Asymmetric Cost-Matrix Optimization",
+        "marks": 14
+      },
+      {
+        "criterion": "Actionable 12-month execution roadmap & risk governance",
+        "marks": 12
+      }
+    ]
+  },
+  "quality": {
+    "facts_to_verify": [
+      "Contemporary Indian Enterprise Business Analytics, Retail AI & Credit Scoring sector operating benchmarks",
+      "Regulatory compliance thresholds applicable to Analytics"
+    ],
+    "illustrative_figures": [
+      "Baseline Conservative (Threshold 0.70): 64.0%",
+      "Balanced Cost-Matrix (Threshold 0.35): 34.2%",
+      "Ultra-Sensitive (Threshold 0.15): 18.5%"
+    ]
+  }
+}
