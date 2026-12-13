@@ -199,7 +199,7 @@ export async function POST(req: NextRequest) {
               title: casePack.case.title,
               status: "draft",
               type: "ce_pack",
-              format: parseResult.data.format || "hypothetical",
+              format: parseResult.data.format || "real_signal",
               student_practice: isStudent ? true : undefined,
               industry: casePack.meta.industry,
               function: casePack.meta.department.toUpperCase(),
@@ -215,9 +215,11 @@ export async function POST(req: NextRequest) {
 
             mockStore.saveCase(caseStudy);
 
-            // Record token usage & audit ledger
+            // Record token usage, user monthly quota & audit ledger
             const estimatedTokens = Math.round((casePack.case.word_count || 1200) * 1.75);
             await recordGenerationUsage(user.id, estimatedTokens, "claude-3-7-sonnet", newCaseId, user.role);
+            mockStore.incrementUserGenerationCount(user.id);
+            const updatedQuota = mockStore.checkUserGenerationQuota(user.id);
 
             mockStore.logAudit(
               user.id,
@@ -242,6 +244,7 @@ export async function POST(req: NextRequest) {
               caseStudy: studentSafeCaseStudy,
               casePack: studentSafeCasePack,
               checks: studentSafeChecks,
+              monthlyQuota: updatedQuota,
             });
           } catch (err: any) {
             console.error("Streaming generation error:", err);
@@ -273,7 +276,7 @@ export async function POST(req: NextRequest) {
       title: casePack.case.title,
       status: "draft",
       type: "ce_pack",
-      format: parseResult.data.format || "hypothetical",
+      format: parseResult.data.format || "real_signal",
       student_practice: isStudent ? true : undefined,
       industry: casePack.meta.industry,
       function: casePack.meta.department.toUpperCase(),
@@ -291,6 +294,8 @@ export async function POST(req: NextRequest) {
 
     const estimatedTokens = Math.round((casePack.case.word_count || 1200) * 1.75);
     await recordGenerationUsage(user.id, estimatedTokens, "claude-3-7-sonnet", newCaseId, user.role);
+    mockStore.incrementUserGenerationCount(user.id);
+    const updatedQuota = mockStore.checkUserGenerationQuota(user.id);
 
     mockStore.logAudit(
       user.id,
@@ -315,6 +320,7 @@ export async function POST(req: NextRequest) {
       caseStudy: studentSafeCaseStudy,
       casePack: studentSafeCasePack,
       checks: studentSafeChecks,
+      monthlyQuota: updatedQuota,
     });
   } catch (error: any) {
     console.error("CE Case Pack generation route error:", error);

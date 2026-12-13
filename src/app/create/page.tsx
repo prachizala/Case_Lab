@@ -234,7 +234,7 @@ function CreateCaseContent() {
 
   // Core Configuration State
   const [type, setType] = useState<CaseType>("ce_pack");
-  const [format, setFormat] = useState<CaseFormat>("hypothetical");
+  const [format, setFormat] = useState<CaseFormat>("real_signal");
   const [budgetInfo, setBudgetInfo] = useState<TokenBudgetInfo | null>(null);
 
   // Institutional Lookup & Repository Metadata State
@@ -1181,6 +1181,17 @@ function CreateCaseContent() {
             } else if (eventType === "complete") {
               try {
                 const completeData = JSON.parse(dataRaw);
+                if (completeData.monthlyQuota) {
+                  setCurrentUser((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          free_cases_used_this_month: completeData.monthlyQuota.used,
+                          monthly_generations_used: completeData.monthlyQuota.used,
+                        }
+                      : prev
+                  );
+                }
                 if (completeData.casePack) {
                   setGeneratedCasePack(completeData.casePack);
                   const valReport = validateCasePackComplete(completeData.casePack);
@@ -1879,6 +1890,18 @@ function CreateCaseContent() {
                 <div className="inline-flex p-1 bg-surface-raised rounded-xl border border-border shrink-0">
                   <button
                     type="button"
+                    onClick={() => setFormat("real_signal")}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                      format === "real_signal"
+                        ? "bg-accent text-white shadow-xs"
+                        : "text-muted hover:text-text font-medium"
+                    }`}
+                  >
+                    {format === "real_signal" && <Check className="w-3.5 h-3.5 text-white shrink-0" />}
+                    <span>Real-Time Signal</span>
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setFormat("hypothetical")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                       format === "hypothetical"
@@ -1888,18 +1911,6 @@ function CreateCaseContent() {
                   >
                     {format === "hypothetical" && <Check className="w-3.5 h-3.5 text-white shrink-0" />}
                     <span>Hypothetical</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setFormat("real_signal")}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
-                      format === "real_signal"
-                        ? "bg-accent text-white shadow-xs"
-                        : "text-muted hover:text-text font-medium"
-                    }`}
-                  >
-                    {format === "real_signal" && <Check className="w-3.5 h-3.5 text-white shrink-0" />}
-                    <span>Real Signal</span>
                   </button>
                 </div>
               </div>
