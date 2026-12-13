@@ -96,27 +96,32 @@ async function handleSignalsCron(req: NextRequest) {
       { url: "https://www.business-standard.com/rss/companies-101.rss", source: "Business Standard" },
     ];
 
-    for (const feed of feedUrls) {
-      try {
+    const feedResults = await Promise.allSettled(
+      feedUrls.map(async (feed) => {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 2500);
-
-        const res = await fetch(feed.url, {
-          signal: controller.signal,
-          headers: {
-            "User-Agent": "SBS-CaseLab-Curriculum-Radar/1.0",
-            Accept: "application/rss+xml, application/xml, text/xml",
-          },
-        });
-        clearTimeout(timeoutId);
-
-        if (res.ok) {
+        try {
+          const res = await fetch(feed.url, {
+            signal: controller.signal,
+            headers: {
+              "User-Agent": "SBS-CaseLab-Curriculum-Radar/1.0",
+              Accept: "application/rss+xml, application/xml, text/xml",
+            },
+          });
+          if (!res.ok) return [];
           const xml = await res.text();
-          const parsed = parseRssItems(xml, feed.source);
-          rawItems.push(...parsed.slice(0, 3).map((item) => ({ ...item, source: feed.source })));
+          return parseRssItems(xml, feed.source)
+            .slice(0, 3)
+            .map((item) => ({ ...item, source: feed.source }));
+        } finally {
+          clearTimeout(timeoutId);
         }
-      } catch (err) {
-        // Feed fetch timeout or network error — non-fatal
+      })
+    );
+
+    for (const r of feedResults) {
+      if (r.status === "fulfilled" && r.value.length > 0) {
+        rawItems.push(...r.value);
       }
     }
 

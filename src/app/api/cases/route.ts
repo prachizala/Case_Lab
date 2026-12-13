@@ -187,7 +187,7 @@ export async function POST(req: NextRequest) {
       course_id: caseData.course_id || user.course_id || null,
     });
 
-    let returnedCase = { ...saved };
+    const returnedCase = { ...saved };
     if (user.role === "student" && returnedCase.content) {
       const sanitized = { ...returnedCase.content } as Record<string, unknown>;
       delete sanitized.teaching_note;

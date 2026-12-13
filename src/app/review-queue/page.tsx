@@ -266,8 +266,8 @@ export default function ReviewQueuePage() {
 
     setIsSubmittingAction(true);
     try {
-      let endpoint = `/api/cases/${selectedCase.id}/workflow`;
-      let payload: Record<string, any> = { action: actionType };
+      const endpoint = `/api/cases/${selectedCase.id}/workflow`;
+      const payload: Record<string, any> = { action: actionType };
 
       if (actionType === "approve") {
         payload.comment = actionComment.trim() || undefined;

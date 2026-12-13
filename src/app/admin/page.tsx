@@ -3543,78 +3543,82 @@ export default function AdminPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {/* Finance Gold */}
-                <div className="p-4 rounded-xl border border-success/30 bg-success/5 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-accent/15 text-accent border border-accent/20">
-                      FINANCE
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-success/20 text-success border border-success/30">
-                      <CheckCircle2 className="w-3 h-3" />
-                      Approved Gold
-                    </span>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  {
+                    badge: "FINANCE",
+                    title: "Financing Growth at Shakti Engineering Ltd.",
+                    desc: "Approved trade finance & working capital gold standard with export factoring and forfaiting decision matrix.",
+                    file: "reference/gold/finance_approved.json",
+                  },
+                  {
+                    badge: "HR",
+                    title: "Talent Friction & Overhaul at AuraTek Retail Solutions",
+                    desc: "Approved HR gold benchmark covering attrition diagnostics, BARS vs 360-degree, Herzberg, and Theory X/Y.",
+                    file: "reference/gold/hr_approved.json",
+                  },
+                  {
+                    badge: "MARKETING",
+                    title: "Repositioning & Scaling at NourishRoots Organics",
+                    desc: "Approved Marketing gold benchmark covering STP strategy, 4Ps mix, channel conflict, and positioning template.",
+                    file: "reference/gold/marketing_approved.json",
+                  },
+                  {
+                    badge: "IT & SYSTEMS",
+                    title: "Cloud 6Rs & 99.99% SLA at Sahyadri Systems",
+                    desc: "Approved IT gold standard covering Strangler Fig decoupling, NIST Cybersecurity, MTTR, and Cloud TCO.",
+                    file: "reference/gold/it_approved.json",
+                  },
+                  {
+                    badge: "SUPPLY CHAIN",
+                    title: "Kraljic & EOQ Resilience at Deccan Logistics",
+                    desc: "Approved Supply Chain benchmark covering Kraljic matrix, EOQ math, OTIF SLA, and dual-sourcing tradeoffs.",
+                    file: "reference/gold/supply-chain_approved.json",
+                  },
+                  {
+                    badge: "STRATEGY",
+                    title: "VRIO & Blue Ocean Expansion at Navaratna Mobility",
+                    desc: "Approved Strategy benchmark covering Porter 5 Forces, VRIO capability audit, ERRC grid, and Ansoff options.",
+                    file: "reference/gold/strategy_approved.json",
+                  },
+                  {
+                    badge: "ANALYTICS",
+                    title: "Churn Cost-Matrix & RAG AI at ArthaPulse",
+                    desc: "Approved Analytics benchmark covering Confusion Matrix costs, Precision-Recall tuning, A/B p-value, and RAG safety.",
+                    file: "reference/gold/analytics_approved.json",
+                  },
+                  {
+                    badge: "OPERATIONS",
+                    title: "Lean Six Sigma & SMED ROI at Kaveri Precision",
+                    desc: "Approved Operations benchmark covering OEE formula, DMAIC, Little's Law WIP math, and bottleneck automation.",
+                    file: "reference/gold/operations_approved.json",
+                  },
+                ].map((gold) => (
+                  <div key={gold.badge} className="p-4 rounded-xl border border-success/30 bg-success/5 space-y-3 flex flex-col justify-between">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-accent/15 text-accent border border-accent/20">
+                          {gold.badge}
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-success/20 text-success border border-success/30">
+                          <CheckCircle2 className="w-3 h-3" />
+                          100/100 Gold
+                        </span>
+                      </div>
+                      <div>
+                        <h4 className="font-serif font-bold text-sm text-text leading-snug">
+                          {gold.title}
+                        </h4>
+                        <p className="text-[11px] text-muted mt-1 leading-relaxed">
+                          {gold.desc}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="text-[10px] font-mono text-muted border-t border-border/50 pt-2 truncate" title={gold.file}>
+                      {gold.file}
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-serif font-bold text-sm text-text">
-                      Financing Growth at Shakti Engineering Ltd.
-                    </h4>
-                    <p className="text-[11px] text-muted mt-1 leading-relaxed">
-                      Approved trade finance & working capital gold standard. Includes export factoring and forfaiting decision matrix.
-                    </p>
-                  </div>
-                  <div className="text-[10px] font-mono text-muted border-t border-border/50 pt-2">
-                    reference/gold/finance_approved.json
-                  </div>
-                </div>
-
-                {/* HR Gold */}
-                <div className="p-4 rounded-xl border border-success/30 bg-success/5 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-accent/15 text-accent border border-accent/20">
-                      HR
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-success/20 text-success border border-success/30">
-                      <CheckCircle2 className="w-3 h-3" />
-                      Approved Gold
-                    </span>
-                  </div>
-                  <div>
-                    <h4 className="font-serif font-bold text-sm text-text">
-                      Talent Friction and Performance Overhaul at AuraTek Retail Solutions
-                    </h4>
-                    <p className="text-[11px] text-muted mt-1 leading-relaxed">
-                      Approved HR gold benchmark covering attrition diagnostics, BARS vs 360-degree appraisal, Herzberg Two-Factor, and Theory X/Y.
-                    </p>
-                  </div>
-                  <div className="text-[10px] font-mono text-muted border-t border-border/50 pt-2">
-                    reference/gold/hr_approved.json
-                  </div>
-                </div>
-
-                {/* Marketing Gold */}
-                <div className="p-4 rounded-xl border border-success/30 bg-success/5 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-accent/15 text-accent border border-accent/20">
-                      MARKETING
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-success/20 text-success border border-success/30">
-                      <CheckCircle2 className="w-3 h-3" />
-                      Approved Gold
-                    </span>
-                  </div>
-                  <div>
-                    <h4 className="font-serif font-bold text-sm text-text">
-                      Repositioning and Omnichannel Scaling at NourishRoots Organics
-                    </h4>
-                    <p className="text-[11px] text-muted mt-1 leading-relaxed">
-                      Approved Marketing gold benchmark covering STP strategy, 4Ps mix, channel conflict, and canonical positioning statement template.
-                    </p>
-                  </div>
-                  <div className="text-[10px] font-mono text-muted border-t border-border/50 pt-2">
-                    reference/gold/marketing_approved.json
-                  </div>
-                </div>
+                ))}
               </div>
 
               {/* Card 3: Student Case Generation Policy (Read-Only) */}

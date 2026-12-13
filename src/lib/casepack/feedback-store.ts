@@ -142,6 +142,31 @@ class CasePackFeedbackStore {
           status: "approved",
           file: "reference/gold/marketing_approved.json",
         },
+        it: {
+          title: "Legacy Monolith Decoupling, NIST Cyber Resilience & 99.99% SLA Economics at Sahyadri Systems",
+          status: "approved",
+          file: "reference/gold/it_approved.json",
+        },
+        "supply-chain": {
+          title: "EOQ Inventory Optimization, Kraljic Sourcing & Cold-Chain Resilience at Deccan Logistics",
+          status: "approved",
+          file: "reference/gold/supply-chain_approved.json",
+        },
+        strategy: {
+          title: "Competitive Moat, VRIO Capabilities & Blue Ocean Expansion at Navaratna Mobility",
+          status: "approved",
+          file: "reference/gold/strategy_approved.json",
+        },
+        analytics: {
+          title: "Predictive Churn Modeling, Precision-Recall Cost Matrices & GenAI Governance at ArthaPulse",
+          status: "approved",
+          file: "reference/gold/analytics_approved.json",
+        },
+        operations: {
+          title: "Lean Six Sigma, Bottleneck Capacity & Automation ROI at Kaveri Precision",
+          status: "approved",
+          file: "reference/gold/operations_approved.json",
+        },
       },
     };
   }

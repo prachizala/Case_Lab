@@ -2769,24 +2769,56 @@ function CreateCaseContent() {
               {/* Tab 3 / Modal: Select from Trending Signals */}
               {signalsModalOpen && (
                 <div className="p-4 rounded-xl border border-accent/40 bg-accent/5 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold text-accent uppercase tracking-wider flex items-center gap-1.5">
                       <Zap className="w-3.5 h-3.5" />
                       <span>Select Live Case Signal</span>
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => setSignalsModalOpen(false)}
-                      className="text-muted hover:text-text p-1 text-xs"
-                    >
-                      Close
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={loadingSignals}
+                        onClick={async () => {
+                          setLoadingSignals(true);
+                          try {
+                            await fetch("/api/cron/signals", { method: "POST" });
+                            const sigRes = await fetch("/api/signals?limit=15");
+                            const sigData = await sigRes.json();
+                            if (sigData.signals) setAvailableSignals(sigData.signals);
+                          } catch {} finally {
+                            setLoadingSignals(false);
+                          }
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-surface border border-border hover:border-accent text-[11px] font-semibold text-accent flex items-center gap-1 disabled:opacity-50"
+                      >
+                        <RotateCcw className={`w-3 h-3 ${loadingSignals ? "animate-spin" : ""}`} />
+                        <span>{loadingSignals ? "Refreshing..." : "Refresh Live Signals"}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSignalsModalOpen(false)}
+                        className="text-muted hover:text-text p-1 text-xs"
+                      >
+                        Close
+                      </button>
+                    </div>
                   </div>
                   <p className="text-xs text-muted">
-                    Click any live signal to auto-populate company name, domain, dilemma, and source notes:
+                    Click any live signal to auto-populate company name, domain, dilemma, and source notes
+                    {keywords.length > 0 ? ` (highlighting matches for: ${keywords.slice(0, 3).join(", ")})` : ""}:
                   </p>
                   <div className="max-h-60 overflow-y-auto space-y-2 pr-1">
-                    {availableSignals.map((sig) => (
+                    {availableSignals
+                      .slice()
+                      .sort((a, b) => {
+                        if (keywords.length === 0) return 0;
+                        const textA = `${a.title} ${a.summary} ${a.industry}`.toLowerCase();
+                        const textB = `${b.title} ${b.summary} ${b.industry}`.toLowerCase();
+                        const scoreA = keywords.filter((k) => textA.includes(k.toLowerCase())).length;
+                        const scoreB = keywords.filter((k) => textB.includes(k.toLowerCase())).length;
+                        return scoreB - scoreA;
+                      })
+                      .map((sig) => (
                       <div
                         key={sig.id}
                         onClick={() => handleSelectSignal(sig)}

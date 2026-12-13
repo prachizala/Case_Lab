@@ -114,7 +114,7 @@ export async function PUT(
       mockStore.saveCase(updatedCase);
     }
 
-    let returnedCase = updatedCase ? { ...updatedCase } : null;
+    const returnedCase = updatedCase ? { ...updatedCase } : null;
     if (returnedCase && user.role === "student" && returnedCase.content) {
       const sanitized = { ...returnedCase.content } as Record<string, unknown>;
       delete sanitized.teaching_note;

@@ -46,7 +46,9 @@ export interface GenerateCaseParams {
   complexity: number; // 1 - 10
   targetLength?: "short" | "medium" | "comprehensive";
   sourceNotes?: string;
+  keywords?: string[];
   regenerateSection?: "exhibits" | "dilemma" | "teaching_note" | "questions";
+  variationSeed?: number;
 }
 
 export interface GenerationResult {
@@ -194,6 +196,9 @@ export async function generateCaseWithClaude(
 - Language: English (en)
 - Complexity Index (1-10): ${params.complexity}
 - Target Scope: ${params.targetLength}
+${params.keywords?.length ? `- Indexing Keywords & Curricular Themes: ${params.keywords.join(", ")}` : ""}
+${params.learningObjectives?.length ? `- Core Learning Objectives: ${params.learningObjectives.join("; ")}` : ""}
+${params.regenerateSection ? `- SECTION REFINEMENT REQUEST: Provide a fresh, sharper pedagogical angle specifically for "${params.regenerateSection}".` : ""}
 ${params.learningOutcomes ? `- Course Outcomes / Program Outcomes (CO/PO): ${params.learningOutcomes}` : ""}
 ${params.sourceNotes ? `\nSOURCE NOTES & RAW SIGNALS:\n${params.sourceNotes}` : ""}
 
@@ -314,10 +319,49 @@ function generateHighFidelityMockCase(params: GenerateCaseParams): GenerationRes
     challenge += `\n\n### 3. Executive Governance & Protagonist Accountability\nDecision Authority rests with **${decisionMaker}**, balancing perspectives across **${protagonists}** inside the ${targetAudience} analytical framing (${tone} rigor).`;
   }
 
-  const questions: string[] = domainContent.questions;
+  const customKeywords = (params.keywords || []).map((k) => k.trim()).filter(Boolean);
+  const variationIdx = (params.variationSeed || Date.now()) % 3;
+
+  if (customKeywords.length > 0) {
+    summary += ` Key analytical themes: ${customKeywords.join(", ")}.`;
+    background += `\n\n### Thematic Anchors & Tag Alignment\nThis case integrates the following core curricular themes selected for ${company}: **${customKeywords.join(" • ")}**.`;
+  }
+
+  // Provide fresh analytical angle when section regeneration is triggered
+  if (params.regenerateSection === "dilemma") {
+    const lenses = [
+      `Board-Level Downside Stress-Test: With macro liquidity tightening across ${region}, ${decisionMaker} must verify break-even solvency under a 20% revenue drawdown scenario.`,
+      `Execution Speed vs. Capital Preservation Trade-Off: Delayed commitment allows rival entrants in ${ind} to lock up distribution, whereas premature scaling risks covenant pressure.`,
+      `Stakeholder Governance Tension: Aligning short-term quarterly margin targets against multi-year structural transformation at ${company}.`,
+    ];
+    challenge += `\n\n### Refined Strategic Tension (${domainAgent.domain} Lens)\n${lenses[variationIdx]}`;
+    decisionPoint = `Refined Mandate: Given ${lenses[variationIdx].split(":")[0].toLowerCase()}, what binding action should ${decisionMaker} recommend to ${company}'s Board regarding "${dilemma}"?`;
+  }
+
+  const keywordFocus = customKeywords.length > 0 ? customKeywords.slice(0, 3).join(", ") : domainAgent.domain;
+  let questions: string[] = [...domainContent.questions];
+  if (params.centralDilemma?.trim() || customKeywords.length > 0 || params.regenerateSection === "questions") {
+    questions = [
+      `Diagnose the root causes at ${company} in ${region} surrounding "${dilemma}", grounding your assessment in ${keywordFocus} metrics from Exhibit 1.`,
+      domainContent.questions[1] || `Quantify the financial and operational trade-offs across the competing alternatives in Exhibit 2.`,
+      domainContent.questions[2] || `As ${decisionMaker}, evaluate the stakeholder risks across ${ind} and justify your preferred strategic option.`,
+      ...(customKeywords.length > 0
+        ? [`Integrate ${customKeywords.join(" and ")} principles to formulate a 180-day risk-mitigated execution roadmap for ${company}.`]
+        : domainContent.questions.slice(3)),
+    ];
+    if (params.regenerateSection === "questions") {
+      const regenLenses = [
+        `Sensitivity Challenge: If input costs in ${ind} rise by 15% next quarter, how does your recommended choice for ${company} change?`,
+        `Counter-Argument Defense: What is the strongest objection against your recommendation from the CFO / Risk Committee, and how do you resolve it quantitatively?`,
+        `90-Day KPI Governance: Define 4 measurable leading indicators ${decisionMaker} must track weekly post-board approval.`,
+      ];
+      questions = [...questions.slice(0, 4), regenLenses[variationIdx]];
+    }
+  }
+
   const objectives: string[] = params.learningObjectives && params.learningObjectives.length > 0
     ? [...params.learningObjectives]
-    : domainContent.objectives;
+    : [...domainContent.objectives];
   const frameworks = domainContent.frameworks;
   const exhibits: CaseExhibit[] = [...domainContent.exhibits];
 
@@ -325,6 +369,19 @@ function generateHighFidelityMockCase(params: GenerateCaseParams): GenerationRes
   const requestedExhibits = params.includeExhibits || ["financials", "market_data", "org_chart"];
   if (requestedExhibits.includes("financials") && !exhibits.some((e) => e.id === "exhibit-2")) {
     exhibits.push(buildDomainTradeoffExhibit(domainAgent.id, company));
+  }
+  if (params.regenerateSection === "exhibits") {
+    exhibits.push({
+      id: `exhibit-sensitivity-${variationIdx + 1}`,
+      title: `Exhibit ${exhibits.length + 1}: ${company} — Scenario Sensitivity & Downside Stress Matrix`,
+      type: "table",
+      description: `Stress-tested outcomes calibrated for ${ind} under Bear, Base, and Bull operating assumptions`,
+      data: [
+        { scenario: "Bear Case (-15% Demand)", revenue_impact: "-12.4%", margin_bps: "-280 bps", recommended_trigger: "Freeze discretionary CapEx; preserve liquidity" },
+        { scenario: "Base Case (Target Plan)", revenue_impact: "+14.0%", margin_bps: "+120 bps", recommended_trigger: "Execute phased Option 3 milestones" },
+        { scenario: "Bull Case (+25% Upside)", revenue_impact: "+26.5%", margin_bps: "+310 bps", recommended_trigger: "Accelerate Tranche 2 capacity rollout" },
+      ],
+    });
   }
   if (requestedExhibits.includes("org_chart") && !exhibits.some((e) => e.type === "org_chart")) {
     exhibits.push({

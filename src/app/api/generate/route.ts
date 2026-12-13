@@ -132,7 +132,7 @@ export async function POST(req: NextRequest) {
     }
 
     // 2b. Monthly generation quota check per user (students with default limit 0 are unlimited)
-    let quota = mockStore.checkUserGenerationQuota(userId);
+    const quota = mockStore.checkUserGenerationQuota(userId);
     if (user.role !== "student" || getStudentDailyGenerationLimit() > 0) {
       if (!quota.allowed) {
         const isExternal = quota.user_type === "external";
@@ -280,7 +280,9 @@ export async function POST(req: NextRequest) {
       complexity: Math.min(10, Math.max(1, Number(complexity) || 7)),
       targetLength: targetLength as "short" | "medium" | "comprehensive",
       sourceNotes: String(sourceNotes || "").trim(),
+      keywords: Array.isArray(body.keywords) ? body.keywords.map(String) : undefined,
       regenerateSection: sectionToRegenerate,
+      variationSeed: Date.now(),
     };
 
     // 4. Generate Case with Engine (Server Only - API key is never exposed)

@@ -479,60 +479,87 @@ export async function GET(
     doc.text(metaText, margin + 4, y + 7.5);
     y += 18;
 
+    const drawWrappedBlock = (textStr: string, fontSize = 9.5, lineHeight = 5, xOffset = margin) => {
+      doc.setFontSize(fontSize);
+      doc.setTextColor(...textRgb);
+      const lines = doc.splitTextToSize(textStr || "", contentWidth - (xOffset - margin));
+      for (const line of lines) {
+        checkPageBreak(lineHeight + 2);
+        doc.text(line, xOffset, y);
+        y += lineHeight;
+      }
+      y += 4;
+    };
+
     // 4. Executive Summary
-    checkPageBreak(30);
+    checkPageBreak(20);
     doc.setFontSize(12);
     doc.setTextColor(...primaryRgb);
     doc.text("Executive Summary", margin, y);
     y += 6;
-
-    doc.setFontSize(9.5);
-    doc.setTextColor(...textRgb);
-    const summaryLines = doc.splitTextToSize(content.summary, contentWidth);
-    doc.text(summaryLines, margin, y);
-    y += summaryLines.length * 5 + 8;
+    drawWrappedBlock(content.summary);
 
     // 5. Background & Context
-    checkPageBreak(35);
+    checkPageBreak(20);
     doc.setFontSize(12);
     doc.setTextColor(...primaryRgb);
     doc.text("Background & Institutional Context", margin, y);
     y += 6;
-
-    doc.setFontSize(9.5);
-    doc.setTextColor(...textRgb);
-    const bgLines = doc.splitTextToSize(content.background, contentWidth);
-    doc.text(bgLines, margin, y);
-    y += bgLines.length * 5 + 8;
+    drawWrappedBlock(content.background);
 
     // 6. Operational Challenge
-    checkPageBreak(35);
+    checkPageBreak(20);
     doc.setFontSize(12);
     doc.setTextColor(...primaryRgb);
     doc.text("The Operational & Market Challenge", margin, y);
     y += 6;
+    drawWrappedBlock(content.challenge);
 
-    doc.setFontSize(9.5);
-    doc.setTextColor(...textRgb);
-    const challengeLines = doc.splitTextToSize(content.challenge, contentWidth);
-    doc.text(challengeLines, margin, y);
-    y += challengeLines.length * 5 + 8;
+    // 7. Key Data & Exhibits
+    if (Array.isArray(content.key_data) && content.key_data.length > 0) {
+      checkPageBreak(24);
+      doc.setFontSize(12);
+      doc.setTextColor(...primaryRgb);
+      doc.text("Key Quantitative Metrics", margin, y);
+      y += 6;
+      for (const row of content.key_data) {
+        const lineStr = `• ${row.metric}: ${row.value} (${row.period || "Current"})${row.notes ? ` — ${row.notes}` : ""}`;
+        drawWrappedBlock(lineStr, 9, 4.5, margin + 2);
+      }
+    }
 
-    // 7. Decision Point
-    checkPageBreak(25);
+    if (Array.isArray(content.exhibits) && content.exhibits.length > 0) {
+      for (const ex of content.exhibits) {
+        checkPageBreak(24);
+        doc.setFontSize(11);
+        doc.setTextColor(...primaryRgb);
+        doc.text(ex.title || "Case Exhibit", margin, y);
+        y += 5;
+        if (ex.description) {
+          drawWrappedBlock(ex.description, 8.5, 4.2, margin);
+        }
+        if (Array.isArray(ex.data)) {
+          for (const item of ex.data.slice(0, 12)) {
+            const rowSummary = Object.entries(item)
+              .map(([k, v]) => `${k}: ${v}`)
+              .join("  |  ");
+            drawWrappedBlock(rowSummary, 8.2, 4.2, margin + 2);
+          }
+        }
+        y += 2;
+      }
+    }
+
+    // 8. Decision Point
+    checkPageBreak(20);
     doc.setFontSize(12);
     doc.setTextColor(...primaryRgb);
     doc.text("The Strategic Decision Point", margin, y);
     y += 6;
+    drawWrappedBlock(content.decision_point, 10, 5.2);
 
-    doc.setFontSize(10);
-    doc.setTextColor(...textRgb);
-    const decisionLines = doc.splitTextToSize(content.decision_point, contentWidth);
-    doc.text(decisionLines, margin, y);
-    y += decisionLines.length * 5.5 + 8;
-
-    // 8. Discussion Questions
-    checkPageBreak(40);
+    // 9. Discussion Questions
+    checkPageBreak(24);
     doc.setFontSize(12);
     doc.setTextColor(...primaryRgb);
     doc.text("Classroom Discussion Questions", margin, y);
@@ -544,9 +571,39 @@ export async function GET(
       checkPageBreak(12);
       const qText = `${idx + 1}. ${q}`;
       const qLines = doc.splitTextToSize(qText, contentWidth - 4);
-      doc.text(qLines, margin + 2, y);
-      y += qLines.length * 4.5 + 2.5;
+      for (const qLine of qLines) {
+        checkPageBreak(5);
+        doc.text(qLine, margin + 2, y);
+        y += 4.5;
+      }
+      y += 2.5;
     });
+
+    // 10. Faculty-Only Confidential Teaching Note (strictly excluded in Student Handouts)
+    if (!isStudentHandout && content.teaching_note) {
+      checkPageBreak(28);
+      y += 4;
+      doc.setFontSize(12);
+      doc.setTextColor(...accentRgb);
+      doc.text("Faculty Teaching Note (Confidential)", margin, y);
+      y += 6;
+
+      if (Array.isArray(content.teaching_note.objectives) && content.teaching_note.objectives.length > 0) {
+        drawWrappedBlock(
+          `Learning Objectives:\n${content.teaching_note.objectives.map((o: string) => `- ${o}`).join("\n")}`,
+          9,
+          4.5
+        );
+      }
+
+      if (Array.isArray(content.teaching_note.class_flow)) {
+        for (const flow of content.teaching_note.class_flow) {
+          const ans = flow.expected_response || flow.model_answer || "";
+          const flowText = `${flow.phase} (${flow.duration_minutes}m): ${flow.activity}${ans ? `\nModel Answer Key: ${ans}` : ""}`;
+          drawWrappedBlock(flowText, 8.8, 4.4, margin + 2);
+        }
+      }
+    }
 
     const totalPages = doc.getNumberOfPages();
     const dateStr = new Date().toLocaleDateString("en-IN");
