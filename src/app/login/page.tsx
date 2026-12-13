@@ -11,6 +11,7 @@ import {
   COLLEGE_NAME_WITH_SHORT,
   COLLEGE_SHORT,
   APP_NAME,
+  ENABLE_DEMO_PERSONA_SWITCHER,
 } from "@/config/college";
 import {
   Lock,
@@ -138,38 +139,40 @@ export default function LoginPage() {
             </p>
           </div>
 
-          {/* Quick Persona Access for Evaluators */}
-          <div className="p-3.5 rounded-2xl bg-primary-soft/60 border border-border space-y-2">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-accent">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>One-Click Test Persona:</span>
+          {/* Quick Persona Access (Hidden when NEXT_PUBLIC_ENABLE_DEMO_MODE=false) */}
+          {ENABLE_DEMO_PERSONA_SWITCHER && (
+            <div className="p-3.5 rounded-2xl bg-primary-soft/60 border border-border space-y-2">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-accent">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>One-Click Test Persona:</span>
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {demoUsers.map((u) => {
+                  const personaName = u.role === "admin" ? "Admin" : u.role === "faculty" ? "Faculty" : "Student";
+                  return (
+                    <button
+                      key={u.role}
+                      type="button"
+                      onClick={() => {
+                        setEmail(u.email);
+                        setPassword("");
+                        handleQuickDemoLogin(u.email);
+                      }}
+                      className="p-2.5 rounded-xl border border-border bg-surface text-center hover:border-accent hover:bg-primary-soft/40 transition-all shadow-xs group"
+                      title={`Sign in as ${personaName} (${u.email})`}
+                    >
+                      <span className="text-[11px] font-bold block uppercase text-text group-hover:text-accent">
+                        {u.role}
+                      </span>
+                      <span className="text-[10px] text-muted block font-semibold">
+                        {personaName}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              {demoUsers.map((u) => {
-                const personaName = u.role === "admin" ? "Admin" : u.role === "faculty" ? "Faculty" : "Student";
-                return (
-                  <button
-                    key={u.role}
-                    type="button"
-                    onClick={() => {
-                      setEmail(u.email);
-                      setPassword("");
-                      handleQuickDemoLogin(u.email);
-                    }}
-                    className="p-2.5 rounded-xl border border-border bg-surface text-center hover:border-accent hover:bg-primary-soft/40 transition-all shadow-xs group"
-                    title={`Sign in as ${personaName} (${u.email})`}
-                  >
-                    <span className="text-[11px] font-bold block uppercase text-text group-hover:text-accent">
-                      {u.role}
-                    </span>
-                    <span className="text-[10px] text-muted block font-semibold">
-                      {personaName}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          )}
 
           {error && (
             <div className="p-3 rounded-xl border border-danger/30 bg-danger/15 text-danger text-xs flex items-center gap-2">

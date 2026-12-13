@@ -146,7 +146,7 @@ export default function PricingPage() {
       id: "monthly" as const,
       name: "Continuing Education Monthly",
       price: "₹99",
-      period: "per month (Razorpay Test Mode)",
+      period: "per month",
       description: "Monthly access to updated curriculum cases, peer discussions, and active portfolio sharing.",
       features: [
         "Unlocks full /library and /trending cases",
@@ -314,7 +314,7 @@ export default function PricingPage() {
                 2
               </span>
               <h2 className="font-serif text-xl font-bold text-text">
-                Alumni Continuing Education (Razorpay TEST Mode)
+                Alumni Continuing Education Plans
               </h2>
             </div>
             <span className="text-xs text-muted hidden sm:inline">

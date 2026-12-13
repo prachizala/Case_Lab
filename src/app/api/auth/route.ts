@@ -454,21 +454,12 @@ export async function POST(req: NextRequest) {
 
     if (action === "demo-login") {
       const targetEmail = (email || "").toLowerCase().trim();
-      const officialDemoAccounts = [
-        "admin@shantibschool.edu.in",
-        "faculty@shantibschool.edu.in",
-        "student@shantibschool.edu.in",
-        "neha.sharma@shantibschool.edu.in",
-        "reena.paswan@shantibschool.edu.in",
-        "prachi.z24bca@shantibschool.edu.in",
-      ];
-      const isOfficialDemo = officialDemoAccounts.includes(targetEmail);
       const isDemoModeDisabled = process.env.NEXT_PUBLIC_ENABLE_DEMO_MODE === "false";
 
-      // Allowed in dev, demo environments, or for official evaluation personas
-      if (isDemoModeDisabled && !isOfficialDemo) {
+      // Strictly blocked whenever demo mode is disabled
+      if (isDemoModeDisabled) {
         return NextResponse.json(
-          { error: "One-click demo persona access is restricted to development and evaluation environments." },
+          { error: "One-click demo persona access is disabled in production." },
           { status: 403 }
         );
       }
@@ -493,18 +484,12 @@ export async function POST(req: NextRequest) {
 
     if (action === "switch-role") {
       const targetUserId = body.userId;
-      const allowedDemoUserIds = [
-        "usr-admin-1",
-        "usr-faculty-1",
-        "usr-student-1",
-      ];
-      const isOfficialDemoUser = allowedDemoUserIds.includes(targetUserId);
       const isDemoModeDisabled = process.env.NEXT_PUBLIC_ENABLE_DEMO_MODE === "false";
 
-      // Allows quick switching between Admin, Faculty, and Student personas for evaluators
-      if (isDemoModeDisabled && !isOfficialDemoUser) {
+      // Strictly disabled whenever demo mode is disabled
+      if (isDemoModeDisabled) {
         return NextResponse.json(
-          { error: "Persona switching is strictly restricted to development and demo modes." },
+          { error: "Persona switching is strictly disabled in production mode." },
           { status: 403 }
         );
       }

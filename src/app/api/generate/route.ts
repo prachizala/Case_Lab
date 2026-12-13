@@ -243,8 +243,8 @@ export async function POST(req: NextRequest) {
       warnings.push("Curricular Alert: No learning objectives configured. Add at least 1 outcome to align with institutional assessment standards.");
     }
 
-    // Explicit test hook: if client requests bad JSON simulation to test retry state
-    if (simulateBadJson) {
+    // Explicit test hook (disabled in production): simulate bad JSON retry state
+    if (simulateBadJson && process.env.NODE_ENV !== "production") {
       return NextResponse.json(
         {
           error: "AI_JSON_PARSE_ERROR: AI response was malformed and could not be parsed into a teaching case. Please retry.",
