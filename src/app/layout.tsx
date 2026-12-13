@@ -38,7 +38,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased selection:bg-accent/20 selection:text-accent">
+      <body className="antialiased selection:bg-primary/20 selection:text-primary">
         {children}
       </body>
     </html>

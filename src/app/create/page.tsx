@@ -172,18 +172,18 @@ function getDomainIcon(name: string) {
 function ActiveDomainAgentCard({ domainName }: { domainName?: string }) {
   const agent = getDomainAgent(domainName);
   return (
-    <div className="mt-3 p-3.5 rounded-xl border border-accent/30 bg-accent/5 dark:bg-accent/10 space-y-2.5 transition-all">
+    <div className="mt-3 p-3.5 rounded-xl border border-primary/25 bg-primary-soft/60 dark:bg-primary/10 space-y-2.5 transition-all">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
           </span>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-accent flex items-center gap-1.5">
-            <Bot className="w-3.5 h-3.5 text-accent" />
+          <span className="text-[11px] font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+            <Bot className="w-3.5 h-3.5 text-primary" />
             Active Domain Specialist Agent
           </span>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-accent text-white shadow-sm">
+          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary text-white shadow-sm">
             {agent.badge}
           </span>
         </div>
@@ -203,7 +203,7 @@ function ActiveDomainAgentCard({ domainName }: { domainName?: string }) {
       </div>
 
       {/* Key Frameworks & Decision Maker */}
-      <div className="pt-2 border-t border-accent/20 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+      <div className="pt-2 border-t border-primary/15 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
         <div>
           <span className="font-semibold text-text block mb-1">Domain Analytical Frameworks:</span>
           <div className="flex flex-wrap gap-1">

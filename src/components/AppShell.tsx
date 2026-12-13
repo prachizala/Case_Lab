@@ -238,7 +238,7 @@ export function AppShell({ children }: AppShellProps) {
   const activeBreadcrumbTitle = activeNavItem?.label || "Workspace";
 
   return (
-    <div className="min-h-screen bg-background text-text flex flex-col transition-colors selection:bg-accent selection:text-white">
+    <div className="min-h-screen bg-background text-text flex flex-col transition-colors selection:bg-primary/20 selection:text-primary">
       {/* 1. SIGNATURE TOP ACCENT GRADIENT LINE (Navy to Gold to Red) */}
       <div className="signature-gold-line sticky top-0 z-50 shrink-0" />
 
