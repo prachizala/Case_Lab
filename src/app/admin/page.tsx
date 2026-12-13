@@ -3569,68 +3569,50 @@ export default function AdminPage() {
                 </div>
 
                 {/* HR Gold */}
-                <div className="p-4 rounded-xl border border-warning/30 bg-warning/5 space-y-3">
+                <div className="p-4 rounded-xl border border-success/30 bg-success/5 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-accent/15 text-accent border border-accent/20">
                       HR
                     </span>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-warning/20 text-warning border border-warning/30">
-                      <AlertCircle className="w-3 h-3" />
-                      Pending Approval
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-success/20 text-success border border-success/30">
+                      <CheckCircle2 className="w-3 h-3" />
+                      Approved Gold
                     </span>
                   </div>
                   <div>
                     <h4 className="font-serif font-bold text-sm text-text">
-                      Resolving Attrition and Engagement Crisis at NexaCorp BPO
+                      Talent Friction and Performance Overhaul at AuraTek Retail Solutions
                     </h4>
                     <p className="text-[11px] text-muted mt-1 leading-relaxed">
-                      Workforce retention, BARS appraisal system, and Herzberg two-factor motivation structure.
+                      Approved HR gold benchmark covering attrition diagnostics, BARS vs 360-degree appraisal, Herzberg Two-Factor, and Theory X/Y.
                     </p>
                   </div>
-                  <div className="flex items-center justify-between border-t border-border/50 pt-2">
-                    <span className="text-[10px] font-mono text-muted">
-                      reference/gold/hr_pending.json
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => alert("HR Gold reference approved for prompt few-shot library.")}
-                      className="px-2.5 py-1 rounded-lg bg-accent text-white text-[11px] font-bold hover:opacity-90"
-                    >
-                      Approve
-                    </button>
+                  <div className="text-[10px] font-mono text-muted border-t border-border/50 pt-2">
+                    reference/gold/hr_approved.json
                   </div>
                 </div>
 
                 {/* Marketing Gold */}
-                <div className="p-4 rounded-xl border border-warning/30 bg-warning/5 space-y-3">
+                <div className="p-4 rounded-xl border border-success/30 bg-success/5 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-accent/15 text-accent border border-accent/20">
                       MARKETING
                     </span>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-warning/20 text-warning border border-warning/30">
-                      <AlertCircle className="w-3 h-3" />
-                      Pending Approval
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-success/20 text-success border border-success/30">
+                      <CheckCircle2 className="w-3 h-3" />
+                      Approved Gold
                     </span>
                   </div>
                   <div>
                     <h4 className="font-serif font-bold text-sm text-text">
-                      D2C Market Entry and Positioning for Vedika Herbals
+                      Repositioning and Omnichannel Scaling at NourishRoots Organics
                     </h4>
                     <p className="text-[11px] text-muted mt-1 leading-relaxed">
-                      STP strategy, marketing mix (4Ps/4Cs), and canonical positioning statement formula.
+                      Approved Marketing gold benchmark covering STP strategy, 4Ps mix, channel conflict, and canonical positioning statement template.
                     </p>
                   </div>
-                  <div className="flex items-center justify-between border-t border-border/50 pt-2">
-                    <span className="text-[10px] font-mono text-muted">
-                      reference/gold/marketing_pending.json
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => alert("Marketing Gold reference approved for prompt few-shot library.")}
-                      className="px-2.5 py-1 rounded-lg bg-accent text-white text-[11px] font-bold hover:opacity-90"
-                    >
-                      Approve
-                    </button>
+                  <div className="text-[10px] font-mono text-muted border-t border-border/50 pt-2">
+                    reference/gold/marketing_approved.json
                   </div>
                 </div>
               </div>

@@ -28,8 +28,8 @@ async function runFeedbackAndSyllabusTests() {
   assert(metrics1.overallAvg >= 4.0, `Overall average rating is positive (found: ${metrics1.overallAvg})`);
   assert(metrics1.avgByDept.finance === 5.0, `Finance average rating is 5.0 (found: ${metrics1.avgByDept.finance})`);
   assert(metrics1.goldExamplesStatus.finance.status === "approved", "Finance gold example is marked approved");
-  assert(metrics1.goldExamplesStatus.hr.status === "pending_approval", "HR gold example is marked pending_approval");
-  assert(metrics1.goldExamplesStatus.marketing.status === "pending_approval", "Marketing gold example is marked pending_approval");
+  assert(metrics1.goldExamplesStatus.hr.status === "approved", "HR gold example is marked approved");
+  assert(metrics1.goldExamplesStatus.marketing.status === "approved", "Marketing gold example is marked approved");
 
   // --- TEST 2: Adding Faculty Feedback & Gold Reference Nomination ---
   console.log("\n--- TEST 2: Adding Faculty Evaluation ---");

@@ -133,14 +133,14 @@ class CasePackFeedbackStore {
           file: "reference/gold/finance_approved.json",
         },
         hr: {
-          title: "Resolving Attrition and Engagement Crisis at NexaCorp BPO",
-          status: "pending_approval",
-          file: "reference/gold/hr_pending.json",
+          title: "Talent Friction and Performance Overhaul at AuraTek Retail Solutions",
+          status: "approved",
+          file: "reference/gold/hr_approved.json",
         },
         marketing: {
-          title: "D2C Market Entry and Positioning for Vedika Herbals",
-          status: "pending_approval",
-          file: "reference/gold/marketing_pending.json",
+          title: "Repositioning and Omnichannel Scaling at NourishRoots Organics",
+          status: "approved",
+          file: "reference/gold/marketing_approved.json",
         },
       },
     };
